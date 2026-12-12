@@ -76,9 +76,9 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="./assets/main-DLSrFzFL.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/index-CK_TVc5X.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DGo72HnD.css">
+    <script type="module" crossorigin src="./assets/main-CKm0jmo3.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/index-Lk5JyFl4.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CjjC_wxo.css">
   </head>
   <body>
     <!-- BARRA DE NAVEGAÇÃO -->
@@ -219,320 +219,315 @@
 </aside>
 
 
-    <!-- HERO DO PORTAL -->
-    <header class="hero container">
-      <div class="hero-badge portal-hero-badge">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <polyline points="12 6 12 12 14 14"></polyline>
-        </svg>
-        Planejamento & Finanças
-      </div>
-      <h1 class="hero-title portal-title">
-        Simuladores & <span class="hero-title-gradient">Calculadoras Inteligentes</span>
-      </h1>
-      <p class="hero-subtitle portal-subtitle">
-        Ferramentas visuais e intuitivas para você planejar seu patrimônio, traçar metas claras e acelerar sua independência financeira.
-      </p>
-    </header>
-
-    <main class="container">
-      <!-- BANNER MOBILE (Aparece apenas no mobile onde os cards são substituídos pelo menu) -->
-      <div class="mobile-portal-banner">
-        <div class="mobile-portal-banner-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
+    <main class="container portal-shell">
+      <!-- TOPO COMPACTO -->
+      <header class="portal-header">
+        <div class="portal-header-copy">
+          <div class="hero-badge portal-hero-badge">
+            <span class="badge-dot"></span>
+            Suíte Financeira
+          </div>
+          <h1 class="portal-title">
+            Ferramentas diretas para <span class="hero-title-gradient">decisões financeiras</span>
+          </h1>
+          <p class="portal-subtitle">
+            Escolha uma calculadora abaixo ou pesquise pelo que precisa simular.
+          </p>
         </div>
-        <h3 style="font-family: var(--font-display); font-size: 19px; font-weight: 750; color: var(--ink); margin: 0.85rem 0 0.35rem;">
-          Acesse as Calculadoras no Menu
-        </h3>
-        <p style="font-size: 13.5px; color: var(--muted); margin: 0 0 1.25rem; max-width: 380px; line-height: 1.55;">
-          Toque no botão abaixo ou no menu ☰ no topo para escolher entre <strong>Juros Compostos</strong>, <strong>Reserva de Emergência</strong>, <strong>Imposto de Renda</strong>, <strong>FIIs</strong>, <strong>Financiamento</strong>, <strong>Margem de Lucro</strong> ou <strong>Regra 50/30/20</strong>.
-        </p>
-        <button type="button" id="banner-open-menu-btn" class="btn btn-primary" style="width: 100%; max-width: 320px; justify-content: center; gap: 8px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
+      </header>
+
+      <!-- CONTROLES: BUSCA INSTANTÂNEA + FILTROS POR CATEGORIA (STICKY NO MOBILE) -->
+      <section class="portal-controls" aria-label="Buscar e filtrar calculadoras">
+        <div class="portal-search-box">
+          <svg class="portal-search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <span>Abrir Menu de Ferramentas</span>
-        </button>
-      </div>
-
-      <!-- GRID DE CARDS COM AS FERRAMENTAS (Exibido no Desktop) -->
-      <section class="portal-grid" aria-label="Ferramentas Disponíveis">
-        <!-- Card 1: Calculadora de Juros Compostos -->
-        <a href="./juros-compostos/" class="glass-panel tool-card">
-          <div class="tool-card-top">
-            <div class="tool-card-icon-wrapper">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
-                <polyline points="16 7 22 7 22 13"></polyline>
-              </svg>
-            </div>
-            <div>
-              <h2 class="tool-card-title">Calculadora de Juros Compostos</h2>
-              <p class="tool-card-desc" style="margin-top: 0.5rem;">
-                Simule o poder multiplicador do tempo e dos aportes regulares. Visualize a curva exponencial em gráficos interativos e projeções mês a mês.
-              </p>
-            </div>
-            <div class="tool-badges">
-              <span class="tool-badge">Juros sobre Juros</span>
-              <span class="tool-badge">Aportes Mensais</span>
-              <span class="tool-badge">Gráficos Chart.js</span>
-              <span class="tool-badge">Tabela Mês a Mês</span>
-            </div>
-          </div>
-          <div class="tool-card-cta">
-            <span>Acessar Simulador</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
+          <input
+            type="search"
+            id="portal-search-input"
+            class="portal-search-input"
+            placeholder="Buscar calculadora (juros, IR, FII, 50/30/20...)"
+            aria-label="Buscar calculadora financeira"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button
+            type="button"
+            id="portal-search-clear"
+            class="portal-search-clear"
+            aria-label="Limpar busca"
+            hidden
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
-          </div>
-        </a>
+          </button>
+          <kbd class="portal-search-kbd" aria-hidden="true">/</kbd>
+        </div>
 
-        <!-- Card 2: Calculadora de Reserva de Emergência -->
-        <a href="./reserva-emergencia/" class="glass-panel tool-card">
-          <div class="tool-card-top">
-            <div class="tool-card-icon-wrapper">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <div>
-              <h2 class="tool-card-title">Calculadora de Reserva de Emergência</h2>
-              <p class="tool-card-desc" style="margin-top: 0.5rem;">
-                Estime o valor de proteção ideal com base na sua estabilidade de renda (CLT, Servidor Público ou Autônomo) e veja em quantos meses atingirá a meta.
-              </p>
-            </div>
-            <div class="tool-badges">
-              <span class="tool-badge">3, 6 ou 12 Meses</span>
-              <span class="tool-badge">Custo Fixo</span>
-              <span class="tool-badge">Capacidade de Poupança</span>
-              <span class="tool-badge">Meta de Segurança</span>
-            </div>
-          </div>
-          <div class="tool-card-cta">
-            <span>Acessar Simulador</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </div>
-        </a>
-
-        <!-- Card 3: Calculadora de Imposto de Renda -->
-        <a href="./imposto-de-renda/" class="glass-panel tool-card">
-          <div class="tool-card-top">
-            <div class="tool-card-icon-wrapper">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                <line x1="2" y1="10" x2="22" y2="10"></line>
-                <line x1="7" y1="15" x2="7.01" y2="15"></line>
-                <line x1="11" y1="15" x2="13" y2="15"></line>
-              </svg>
-            </div>
-            <div>
-              <h2 class="tool-card-title">Calculadora de Imposto de Renda</h2>
-              <p class="tool-card-desc" style="margin-top: 0.5rem;">
-                Calcule o imposto que será retido na fonte (IRRF) a partir da sua renda bruta, considerando dependentes, pensão, saúde e despesas com ensino.
-              </p>
-            </div>
-            <div class="tool-badges">
-              <span class="tool-badge">Tabela Progressiva</span>
-              <span class="tool-badge">Dependentes</span>
-              <span class="tool-badge">Deduções Legais</span>
-              <span class="tool-badge">Alíquota Efetiva</span>
-            </div>
-          </div>
-          <div class="tool-card-cta">
-            <span>Acessar Simulador</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </div>
-        </a>
-
-        <!-- Card 4: Simulador de Fundos Imobiliários -->
-        <a href="./fundos-imobiliarios/" class="glass-panel tool-card">
-          <div class="tool-card-top">
-            <div class="tool-card-icon-wrapper">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
-                <line x1="9" y1="22" x2="9" y2="22.01"></line>
-                <line x1="15" y1="22" x2="15" y2="22.01"></line>
-                <line x1="9" y1="6" x2="9" y2="6.01"></line>
-                <line x1="15" y1="6" x2="15" y2="6.01"></line>
-                <line x1="9" y1="10" x2="9" y2="10.01"></line>
-                <line x1="15" y1="10" x2="15" y2="10.01"></line>
-                <line x1="9" y1="14" x2="9" y2="14.01"></line>
-                <line x1="15" y1="14" x2="15" y2="14.01"></line>
-              </svg>
-            </div>
-            <div>
-              <h2 class="tool-card-title">Simulador de Fundos Imobiliários</h2>
-              <p class="tool-card-desc" style="margin-top: 0.5rem;">
-                Simule o efeito bola de neve reinvestindo dividendos mensais isentos de IR. Veja a projeção de 2 anos e o Número Mágico para o fundo comprar cotas sozinho.
-              </p>
-            </div>
-            <div class="tool-badges">
-              <span class="tool-badge">Renda Passiva</span>
-              <span class="tool-badge">Bola de Neve</span>
-              <span class="tool-badge">Magic Number</span>
-              <span class="tool-badge">Isento de IR</span>
-            </div>
-          </div>
-          <div class="tool-card-cta">
-            <span>Acessar Simulador</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </div>
-        </a>
-
-        <!-- Card 5: Financiamento com Prestações Fixas -->
-        <a href="./financiamento/" class="glass-panel tool-card">
-          <div class="tool-card-top">
-            <div class="tool-card-icon-wrapper">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 21h18"></path>
-                <path d="M3 10h18"></path>
-                <path d="M5 6l7-3 7 3"></path>
-                <path d="M4 10v11"></path>
-                <path d="M20 10v11"></path>
-                <path d="M8 14v4"></path>
-                <path d="M12 14v4"></path>
-                <path d="M16 14v4"></path>
-              </svg>
-            </div>
-            <div>
-              <h2 class="tool-card-title">Financiamento (Prestações Fixas)</h2>
-              <p class="tool-card-desc" style="margin-top: 0.5rem;">
-                Simulador oficial do Banco Central (Tabela Price). Preencha 3 dados para descobrir a prestação, a taxa de juros real, o valor financiado ou o prazo.
-              </p>
-            </div>
-            <div class="tool-badges">
-              <span class="tool-badge">Tabela Price</span>
-              <span class="tool-badge">Banco Central</span>
-              <span class="tool-badge">CDC & Veículos</span>
-              <span class="tool-badge">Amortização</span>
-            </div>
-          </div>
-          <div class="tool-card-cta">
-            <span>Acessar Simulador</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </div>
-        </a>
-
-        <!-- Card 6: Calculadora de Margem de Lucro e Markup -->
-        <a href="./margem-de-lucro/" class="glass-panel tool-card">
-          <div class="tool-card-top">
-            <div class="tool-card-icon-wrapper">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="5" x2="5" y2="19"></line>
-                <circle cx="6.5" cy="6.5" r="2.5"></circle>
-                <circle cx="17.5" cy="17.5" r="2.5"></circle>
-              </svg>
-            </div>
-            <div>
-              <h2 class="tool-card-title">Margem de Lucro & Markup</h2>
-              <p class="tool-card-desc" style="margin-top: 0.5rem;">
-                Precifique produtos com segurança: calcule a margem de lucro real sobre as vendas, o markup multiplicador e simule faixas de preço de 10% a 80%.
-              </p>
-            </div>
-            <div class="tool-badges">
-              <span class="tool-badge">Margem de Venda</span>
-              <span class="tool-badge">Markup Multiplicador</span>
-              <span class="tool-badge">Lucro Bruto</span>
-              <span class="tool-badge">Precificação</span>
-            </div>
-          </div>
-          <div class="tool-card-cta">
-            <span>Acessar Simulador</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </div>
-        </a>
-
-        <!-- Card 7: Calculadora 50/30/20 -->
-        <a href="./regra-50-30-20/" class="glass-panel tool-card">
-          <div class="tool-card-top">
-            <div class="tool-card-icon-wrapper">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
-                <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
-              </svg>
-            </div>
-            <div>
-              <h2 class="tool-card-title">Regra 50/30/20 de Orçamento</h2>
-              <p class="tool-card-desc" style="margin-top: 0.5rem;">
-                Divida seu salário em 50% para necessidades, 30% para desejos e 20% para investimentos. Cadastre gastos reais e veja a projeção em 12 meses.
-              </p>
-            </div>
-            <div class="tool-badges">
-              <span class="tool-badge">Necessidades 50%</span>
-              <span class="tool-badge">Desejos 30%</span>
-              <span class="tool-badge">Investimentos 20%</span>
-              <span class="tool-badge">Projeção 1 Ano</span>
-            </div>
-          </div>
-          <div class="tool-card-cta">
-            <span>Acessar Simulador</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </div>
-        </a>
+        <div id="portal-filters" class="portal-filters" role="tablist" aria-label="Categorias de calculadoras">
+          <button type="button" class="portal-filter-pill active" data-category="todas" role="tab" aria-selected="true">
+            <span>Todas</span>
+            <span class="filter-count" data-count-for="todas">7</span>
+          </button>
+          <button type="button" class="portal-filter-pill" data-category="investimentos" role="tab" aria-selected="false">
+            <span>Investimentos</span>
+            <span class="filter-count" data-count-for="investimentos">2</span>
+          </button>
+          <button type="button" class="portal-filter-pill" data-category="orcamento" role="tab" aria-selected="false">
+            <span>Orçamento</span>
+            <span class="filter-count" data-count-for="orcamento">2</span>
+          </button>
+          <button type="button" class="portal-filter-pill" data-category="credito-negocios" role="tab" aria-selected="false">
+            <span>Crédito &amp; Negócios</span>
+            <span class="filter-count" data-count-for="credito-negocios">3</span>
+          </button>
+        </div>
       </section>
 
-      <!-- SEÇÃO DE VANTAGENS -->
-      <section class="portal-features-section" aria-label="Vantagens">
-        <div class="portal-features-grid">
-          <div class="portal-feature-item feature-card">
-            <h4>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
-              100% Gratuito & Direto
-            </h4>
-            <p>Sem cadastros ou limites de cálculo. Faça simulações imediatas a qualquer hora no seu dispositivo.</p>
+      <!-- WORKBENCH HÍBRIDO: TRILHO CANIVETE (ESQUERDA) + PALCO PROTAGONISTA (DIREITA) -->
+      <section class="portal-hub" aria-label="Catálogo de Simuladores e Calculadoras">
+        <!-- LADO ESQUERDO: TRILHO COMPACTO COM LINKS REAIS (SEO + ACESSO EM 1 CLIQUE) -->
+        <div class="tool-rail">
+          <div id="tool-rail-scroll" class="tool-rail-scroll">
+            <nav id="tool-rail-list" class="tool-rail-list" aria-label="Lista de calculadoras">
+              <!-- 01: Juros Compostos -->
+              <a href="./juros-compostos/" class="tool-rail-item is-active" data-tool-id="juros-compostos" data-category="investimentos">
+                <span class="tool-rail-index">01</span>
+                <span class="tool-rail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                    <polyline points="16 7 22 7 22 13"></polyline>
+                  </svg>
+                </span>
+                <span class="tool-rail-body">
+                  <span class="tool-rail-name">Juros Compostos</span>
+                  <span class="tool-rail-tagline">Projeção patrimonial com aportes mensais e curva exponencial</span>
+                </span>
+                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+
+              <!-- 02: Reserva de Emergência -->
+              <a href="./reserva-emergencia/" class="tool-rail-item" data-tool-id="reserva-emergencia" data-category="orcamento">
+                <span class="tool-rail-index">02</span>
+                <span class="tool-rail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                </span>
+                <span class="tool-rail-body">
+                  <span class="tool-rail-name">Reserva de Emergência</span>
+                  <span class="tool-rail-tagline">Meta ideal de segurança para CLT, Servidor ou Autônomo</span>
+                </span>
+                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+
+              <!-- 03: Imposto de Renda -->
+              <a href="./imposto-de-renda/" class="tool-rail-item" data-tool-id="imposto-de-renda" data-category="credito-negocios">
+                <span class="tool-rail-index">03</span>
+                <span class="tool-rail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                    <line x1="7" y1="15" x2="7.01" y2="15"></line>
+                    <line x1="11" y1="15" x2="13" y2="15"></line>
+                  </svg>
+                </span>
+                <span class="tool-rail-body">
+                  <span class="tool-rail-name">Imposto de Renda</span>
+                  <span class="tool-rail-tagline">Retenção na fonte, INSS, deduções legais e alíquota efetiva</span>
+                </span>
+                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+
+              <!-- 04: Fundos Imobiliários -->
+              <a href="./fundos-imobiliarios/" class="tool-rail-item" data-tool-id="fundos-imobiliarios" data-category="investimentos">
+                <span class="tool-rail-index">04</span>
+                <span class="tool-rail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                    <line x1="9" y1="22" x2="9" y2="22.01"></line>
+                    <line x1="15" y1="22" x2="15" y2="22.01"></line>
+                    <line x1="9" y1="6" x2="9" y2="6.01"></line>
+                    <line x1="15" y1="6" x2="15" y2="6.01"></line>
+                    <line x1="9" y1="10" x2="9" y2="10.01"></line>
+                    <line x1="15" y1="10" x2="15" y2="10.01"></line>
+                    <line x1="9" y1="14" x2="9" y2="14.01"></line>
+                    <line x1="15" y1="14" x2="15" y2="14.01"></line>
+                  </svg>
+                </span>
+                <span class="tool-rail-body">
+                  <span class="tool-rail-name">Fundos Imobiliários</span>
+                  <span class="tool-rail-tagline">Efeito bola de neve, dividendos isentos e Magic Number</span>
+                </span>
+                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+
+              <!-- 05: Financiamento Price -->
+              <a href="./financiamento/" class="tool-rail-item" data-tool-id="financiamento" data-category="credito-negocios">
+                <span class="tool-rail-index">05</span>
+                <span class="tool-rail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18"></path>
+                    <path d="M3 10h18"></path>
+                    <path d="M5 6l7-3 7 3"></path>
+                    <path d="M4 10v11"></path>
+                    <path d="M20 10v11"></path>
+                    <path d="M8 14v4"></path>
+                    <path d="M12 14v4"></path>
+                    <path d="M16 14v4"></path>
+                  </svg>
+                </span>
+                <span class="tool-rail-body">
+                  <span class="tool-rail-name">Financiamento Price</span>
+                  <span class="tool-rail-tagline">Tabela Price (Banco Central) com resolução de 4 variáveis</span>
+                </span>
+                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+
+              <!-- 06: Margem de Lucro -->
+              <a href="./margem-de-lucro/" class="tool-rail-item" data-tool-id="margem-de-lucro" data-category="credito-negocios">
+                <span class="tool-rail-index">06</span>
+                <span class="tool-rail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="5" x2="5" y2="19"></line>
+                    <circle cx="6.5" cy="6.5" r="2.5"></circle>
+                    <circle cx="17.5" cy="17.5" r="2.5"></circle>
+                  </svg>
+                </span>
+                <span class="tool-rail-body">
+                  <span class="tool-rail-name">Margem de Lucro</span>
+                  <span class="tool-rail-tagline">Formação de preço de venda, lucro bruto e tabela de faixas</span>
+                </span>
+                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+
+              <!-- 07: Regra 50/30/20 -->
+              <a href="./regra-50-30-20/" class="tool-rail-item" data-tool-id="regra-50-30-20" data-category="orcamento">
+                <span class="tool-rail-index">07</span>
+                <span class="tool-rail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                    <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                  </svg>
+                </span>
+                <span class="tool-rail-body">
+                  <span class="tool-rail-name">Regra 50/30/20</span>
+                  <span class="tool-rail-tagline">Divisão equilibrada do salário, lista de gastos e PDF A4</span>
+                </span>
+                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+            </nav>
+
+            <!-- ESTADO VAZIO QUANDO A BUSCA NÃO ENCONTRA RESULTADOS -->
+            <div id="portal-empty-state" class="portal-empty-state" hidden>
+              <p class="portal-empty-title">Nenhuma calculadora encontrada</p>
+              <p class="portal-empty-desc">Tente outro termo como "juros", "IR", "parcela" ou "50/30/20".</p>
+              <button type="button" id="portal-reset-filters" class="btn btn-secondary portal-empty-btn">
+                Limpar filtros
+              </button>
+            </div>
           </div>
 
-          <div class="portal-feature-item feature-card">
-            <h4>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--positive)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-              Privacidade Garantida
-            </h4>
-            <p>Seus dados financeiros não são transmitidos para a internet. Todos os cálculos ocorrem localmente no navegador.</p>
-          </div>
-
-          <div class="portal-feature-item feature-card">
-            <h4>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                <line x1="8" y1="21" x2="16" y2="21"></line>
-                <line x1="12" y1="17" x2="12" y2="21"></line>
-              </svg>
-              Design Limpo & Responsivo
-            </h4>
-            <p>Visual moderno e elegante alinhado com a identidade do ecossistema, com suporte completo a modo escuro e claro.</p>
+          <!-- RODAPÉ DO TRILHO (CONTADOR DINÂMICO + DICA DE TECLADO) -->
+          <div class="tool-rail-footer">
+            <span id="portal-rail-count">7 ferramentas</span>
+            <span class="tool-rail-keys" aria-hidden="true">↑ ↓ navegar · Enter abrir</span>
           </div>
         </div>
+
+        <!-- LADO DIREITO: PALCO PROTAGONISTA DINÂMICO (DESKTOP > 900px) -->
+        <aside class="portal-stage" aria-label="Detalhes da calculadora selecionada">
+          <div id="portal-stage-content" class="portal-stage-content" aria-live="polite">
+            <div class="stage-meta">
+              <span id="stage-category" class="stage-category-tag">Investimentos</span>
+              <span id="stage-counter" class="stage-counter">01 / 07</span>
+            </div>
+
+            <div class="stage-heading">
+              <h2 id="stage-title" class="stage-title">Calculadora de Juros Compostos</h2>
+              <p id="stage-description" class="stage-description">
+                Simule o efeito multiplicador do tempo e dos aportes recorrentes. Compare o capital investido com os juros acumulados em gráficos interativos e tabela detalhada.
+              </p>
+            </div>
+
+            <div id="stage-preview" class="stage-preview-wrap">
+              <div class="stage-specimen specimen-curve" aria-hidden="true">
+                <div class="specimen-header">
+                  <span class="specimen-label">Evolução Exponencial</span>
+                  <span class="specimen-metric">Juros + Aportes</span>
+                </div>
+                <svg class="specimen-svg" viewBox="0 0 420 76" fill="none">
+                  <defs>
+                    <linearGradient id="sp-curve-fill-init" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="currentColor" stop-opacity="0.22" />
+                      <stop offset="100%" stop-color="currentColor" stop-opacity="0.01" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M 8 68 L 408 46" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4" />
+                  <path d="M 8 68 C 125 66, 255 52, 408 10 L 408 72 L 8 72 Z" fill="url(#sp-curve-fill-init)" />
+                  <path d="M 8 68 C 125 66, 255 52, 408 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="408" cy="10" r="4.5" fill="var(--lime-dark)" stroke="var(--card-bg)" stroke-width="2" />
+                </svg>
+              </div>
+            </div>
+
+            <ul id="stage-highlights" class="stage-highlights">
+              <li>Aporte inicial, aportes mensais e taxas mensais ou anuais</li>
+              <li>Gráficos de composição patrimonial e evolução ao longo do tempo</li>
+              <li>Tabela completa com alternância mês a mês e ano a ano</li>
+            </ul>
+
+            <div class="stage-footer">
+              <a id="stage-cta" href="./juros-compostos/" class="btn btn-primary stage-cta-btn">
+                <span>Abrir Calculadora</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <span class="stage-privacy-note">Cálculo instantâneo no navegador</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- LINHA DISCRETA DE CONFIANÇA -->
+      <section class="portal-trust-strip" aria-label="Garantias do projeto">
+        <span class="trust-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          100% Gratuito
+        </span>
+        <span class="trust-sep" aria-hidden="true">•</span>
+        <span class="trust-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Cálculo local no navegador
+        </span>
+        <span class="trust-sep" aria-hidden="true">•</span>
+        <span class="trust-item">Sem cadastro ou anúncios</span>
+        <span class="trust-sep" aria-hidden="true">•</span>
+        <span class="trust-item">Código aberto</span>
       </section>
     </main>
 
