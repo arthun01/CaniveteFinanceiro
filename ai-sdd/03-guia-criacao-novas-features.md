@@ -147,13 +147,13 @@ Garanta que a classe `.active` esteja aplicada apenas no link da página atual.
 
 ---
 
-## Passo 8: Adicionar o Card no Portal (`index.html`)
-Insira o novo cartão de acesso no grid de ferramentas do portal (`.portal-tools-grid`):
-- Ícone temático representativo.
-- Título claro da ferramenta.
-- Breve descrição de valor para o usuário.
-- Pílula/Badge de categoria (ex: "Crédito & Imóveis", "Planejamento").
-- Link para a pasta da ferramenta.
+## Passo 8: Registrar a Nova Calculadora no Portal (`src/data/portalTools.ts` + `index.html`)
+A Home utiliza a arquitetura escalável **Command Hub + Palco Canivete** (detalhada em [`features/10-refatoracao-home.md`](./features/10-refatoracao-home.md)). Para adicionar uma nova ferramenta (8ª, 9ª, 20ª...):
+1. **Catálogo Tipado (`src/data/portalTools.ts`):**
+   - Adicione um novo objeto em `PORTAL_TOOLS` com `id`, `href`, `title`, `shortTitle`, `category`, `categoryLabel`, `tagline` (1 linha), `description`, `highlights` (até 3 itens), `keywords` (sinônimos de busca) e `previewType`.
+   - Contadores de categoria e numeração (`01 / N`) são atualizados automaticamente.
+2. **Link Estático para SEO (`index.html`):**
+   - Insira 1 bloco `<a href="./<slug>/" class="tool-rail-item" data-tool-id="<slug>" data-category="<categoria>">` dentro de `#tool-rail-list` com ícone SVG limpo, título curto e tagline (1 linha). Isso garante rastreamento estático imediato no Googlebot sem depender de JS.
 
 ---
 

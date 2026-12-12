@@ -155,8 +155,4 @@ export function setupNavbar(): void {
       }, 2500);
     }
   });
-
-  // 4. Botão do Banner Mobile do Portal (se presente na página)
-  const bannerOpenMenuBtn = document.getElementById('banner-open-menu-btn');
-  bannerOpenMenuBtn?.addEventListener('click', openMenu);
 }
