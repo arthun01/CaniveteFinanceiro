@@ -2702,8 +2702,9 @@ dialog.donate-dialog::backdrop {
     margin: 10mm 12mm;
   }
 
-  /* Oculta elementos que não pertencem ao relatório impresso */
+  /* Oculta elementos interativos que não pertencem ao relatório impresso */
   .navbar,
+  .navbar-wrapper,
   include-navbar,
   #mobile-menu,
   .mobile-menu,
@@ -2712,7 +2713,7 @@ dialog.donate-dialog::backdrop {
   aside,
   .mobile-drawer,
   .drawer-backdrop,
-  footer,
+  footer:not(.print-footer),
   include-footer,
   .footer,
   .donate-dialog,
@@ -2721,13 +2722,16 @@ dialog.donate-dialog::backdrop {
   .hero-badge,
   .hero,
   .calculator-form-card,
-  #regra-error-alert,
+  .mode-selector,
+  [id$="-error-alert"],
   .form-actions,
   .btn,
   .btn-demo,
   .btn-add-item,
   .btn-remove-item,
   #btn-clear-items,
+  .table-toggles,
+  .seg,
   .table-scroll-hint,
   .education-section {
     display: none !important;
@@ -2767,10 +2771,10 @@ dialog.donate-dialog::backdrop {
     content: none !important;
   }
 
-  /* Cabeçalho do Relatório Impresso */
+  /* Cabeçalho Executivo do Relatório Impresso */
   .print-header {
-    margin-bottom: 16px !important;
-    padding-bottom: 12px !important;
+    margin-bottom: 14px !important;
+    padding-bottom: 10px !important;
     border-bottom: 2px solid #183f35 !important;
   }
 
@@ -2778,19 +2782,20 @@ dialog.donate-dialog::backdrop {
     display: flex !important;
     justify-content: space-between !important;
     align-items: flex-end !important;
+    gap: 12px !important;
   }
 
   .print-brand-title {
-    font-size: 18pt !important;
+    font-size: 16pt !important;
     font-weight: 800 !important;
     color: #183f35 !important;
     display: block !important;
-    letter-spacing: -0.5px !important;
+    letter-spacing: -0.4px !important;
     line-height: 1.2 !important;
   }
 
   .print-brand-sub {
-    font-size: 10pt !important;
+    font-size: 9.5pt !important;
     color: #475569 !important;
     display: block !important;
     font-weight: 500 !important;
@@ -2799,13 +2804,14 @@ dialog.donate-dialog::backdrop {
 
   .print-meta {
     text-align: right !important;
-    font-size: 9pt !important;
+    font-size: 8.2pt !important;
     color: #1e293b !important;
     font-weight: 600 !important;
     line-height: 1.4 !important;
+    max-width: 58% !important;
   }
 
-  /* Cards e painéis sem vidro, com borda sutil e fundo sólido */
+  /* Cards e painéis sem vidro, com borda limpa e fundo sólido */
   .glass-panel,
   .kpi-card,
   .chart-card,
@@ -2816,32 +2822,49 @@ dialog.donate-dialog::backdrop {
     -webkit-backdrop-filter: none !important;
     border: 1px solid #cbd5e1 !important;
     box-shadow: none !important;
+  }
+
+  .kpi-card,
+  .chart-card,
+  .category-card {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
 
-  /* Grid de KPIs da Regra 50/30/20 */
+  /* KPIs adaptáveis (3 ou 4 colunas conforme a calculadora) */
   .results-section {
-    margin-bottom: 16px !important;
+    margin-bottom: 14px !important;
   }
 
   .results-grid {
     display: grid !important;
-    grid-template-columns: repeat(4, 1fr) !important;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)) !important;
     gap: 8px !important;
   }
 
   .kpi-card {
     padding: 10px 12px !important;
     min-height: auto !important;
+    border-radius: 10px !important;
     border-top-width: 3px !important;
+    color: #0f172a !important;
+  }
+
+  .kpi-card.kpi-final,
+  .kpi-card.balance-card {
+    background: #f8faf8 !important;
+    border-color: #cbd5e1 !important;
+    border-top: 3px solid #183f35 !important;
   }
 
   .kpi-header {
     margin-bottom: 4px !important;
   }
 
-  .kpi-title {
+  .kpi-title,
+  .kpi-card.kpi-final .kpi-title,
+  .kpi-card.balance-card .kpi-title,
+  .balance-label {
     font-size: 8pt !important;
     color: #475569 !important;
   }
@@ -2850,20 +2873,45 @@ dialog.donate-dialog::backdrop {
     display: none !important;
   }
 
-  .kpi-value {
+  .kpi-value,
+  .kpi-card.kpi-final .kpi-value,
+  .kpi-card.balance-card .kpi-value {
     font-size: 13pt !important;
     margin: 4px 0 !important;
     color: #0f172a !important;
   }
 
-  .kpi-footer {
+  .kpi-footer,
+  .kpi-card.kpi-final .kpi-footer,
+  .kpi-card.balance-card .kpi-footer {
     font-size: 7.5pt !important;
     color: #64748b !important;
   }
 
-  /* Seção de Rabiscar Gastos */
+  .lime-chip {
+    background: #edf3eb !important;
+    color: #183f35 !important;
+    border: 1px solid #cbd5e1 !important;
+    font-size: 7pt !important;
+    padding: 2px 6px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    display: inline-block !important;
+  }
+
+  /* Banner de Viabilidade (Margem de Lucro) */
+  .viability-banner {
+    padding: 8px 12px !important;
+    margin-bottom: 10px !important;
+    font-size: 8.5pt !important;
+    border-radius: 8px !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Seção de Rabiscar Gastos (Regra 50/30/20) */
   .scratchpad-section {
-    margin-bottom: 16px !important;
+    margin-bottom: 14px !important;
   }
 
   .section-title-wrapper {
@@ -2950,96 +2998,107 @@ dialog.donate-dialog::backdrop {
     font-weight: 700 !important;
   }
 
-  /* Gráficos na Impressão */
+  /* Gráficos na Impressão (todas as calculadoras) */
   .charts-section {
-    margin-bottom: 16px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .charts-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1.35fr !important;
+    gap: 10px !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
 
   .chart-card {
     padding: 10px 14px !important;
-    margin-bottom: 12px !important;
+    margin-bottom: 10px !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
 
+  .charts-grid .chart-card {
+    margin-bottom: 0 !important;
+  }
+
+  .chart-header {
+    margin-bottom: 8px !important;
+  }
+
   .chart-title {
-    font-size: 10pt !important;
+    font-size: 9.5pt !important;
     color: #0f172a !important;
   }
 
-  /* Oculta os canvases interativos na impressão para evitar distorção do motor do navegador */
-  canvas#chart-pie,
-  canvas#chart-bars {
+  /* Oculta todos os canvases interativos na impressão para evitar distorção */
+  .chart-canvas-wrapper canvas {
     display: none !important;
   }
 
-  /* Exibe os snapshots dos gráficos com proporções 100% naturais e nítidas */
+  /* Exibe os snapshots PNG com proporções 100% naturais e nítidas */
+  .chart-canvas-wrapper {
+    height: auto !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
   .chart-print-img {
     display: block !important;
     object-fit: contain !important;
     margin: 0 auto !important;
-  }
-
-  #chart-pie-wrapper {
-    height: auto !important;
-    max-width: 320px !important;
-    margin: 0 auto !important;
-    text-align: center !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-
-  #chart-pie-print-img {
-    max-height: 200px !important;
-    max-width: 320px !important;
-    width: auto !important;
-    display: block !important;
-  }
-
-  #chart-bars-wrapper {
-    height: auto !important;
-    width: 100% !important;
-    text-align: center !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-
-  #chart-bars-print-img {
-    max-height: 220px !important;
+    max-height: 195px !important;
     max-width: 100% !important;
     width: auto !important;
-    display: block !important;
   }
 
-  /* Tabela de Projeção Anual */
+  .chart-canvas-wrapper.is-pie-wrapper .chart-print-img,
+  #chart-pie-print-img {
+    max-height: 185px !important;
+    max-width: 290px !important;
+  }
+
+  /* Tabelas (Evolução, Amortização, Sensibilidade e Auditoria IRRF) */
   .table-card {
     padding: 10px 12px !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+  }
+
+  .table-header {
+    margin-bottom: 8px !important;
   }
 
   .table-title {
-    font-size: 10.5pt !important;
+    font-size: 10pt !important;
     color: #0f172a !important;
   }
 
+  .table-container,
   .table-wrapper {
     max-height: none !important;
     overflow: visible !important;
     border: none !important;
     box-shadow: none !important;
+    background: transparent !important;
   }
 
-  .evolution-table {
+  .evolution-table,
+  .breakdown-table {
     font-size: 7.5pt !important;
     width: 100% !important;
+    border-collapse: collapse !important;
   }
 
-  .evolution-table th {
+  .evolution-table thead,
+  .breakdown-table thead {
+    display: table-header-group !important;
+  }
+
+  .evolution-table th,
+  .breakdown-table th {
     background: #f1f5f9 !important;
     color: #334155 !important;
     padding: 5px 6px !important;
@@ -3053,7 +3112,8 @@ dialog.donate-dialog::backdrop {
     color: #183f35 !important;
   }
 
-  .evolution-table td {
+  .evolution-table td,
+  .breakdown-table td {
     padding: 4px 6px !important;
     border-bottom: 1px solid #e2e8f0 !important;
     font-size: 7.5pt !important;
@@ -3065,7 +3125,19 @@ dialog.donate-dialog::backdrop {
     color: #183f35 !important;
   }
 
-  .evolution-table tr {
+  .table-row-total td {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+  }
+
+  .table-row-highlight td {
+    background: #edf3eb !important;
+    color: #183f35 !important;
+  }
+
+  .evolution-table tr,
+  .breakdown-table tr {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
@@ -3074,7 +3146,7 @@ dialog.donate-dialog::backdrop {
   .print-footer {
     display: flex !important;
     justify-content: space-between !important;
-    margin-top: 16px !important;
+    margin-top: 14px !important;
     padding-top: 8px !important;
     border-top: 1px solid #cbd5e1 !important;
     font-size: 7pt !important;

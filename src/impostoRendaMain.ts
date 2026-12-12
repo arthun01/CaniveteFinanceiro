@@ -1,4 +1,5 @@
 import { setupNavbar } from './utils/navbar';
+import { setupPdfExport } from './utils/pdfExport';
 import {
   attachCurrencyMask,
   parseCurrencyInput,
@@ -254,6 +255,18 @@ function init(): void {
   });
 
   btnClear?.addEventListener('click', clearAll);
+
+  // Configura Exportação em PDF Executivo (A4)
+  setupPdfExport({
+    subtitle: 'Apuração de Imposto de Renda Retido na Fonte (IRRF)',
+    ensureCalculated: () => {
+      if (!currentResult) executeSimulation(false);
+    },
+    getSummary: () => {
+      const input = readFormInputs();
+      return `Renda Bruta: ${formatCurrency(input.grossSalary)} • Dependentes: ${input.dependentsCount}`;
+    },
+  });
 
   // Inicializa animações de entrada
   impostoRendaAnimManager.initEntranceAnimations();

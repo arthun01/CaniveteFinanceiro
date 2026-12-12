@@ -4,6 +4,7 @@ import { calculateEmergencyReserve } from './services/reservaCalculator';
 import { reservaChartManager } from './charts/reservaChartManager';
 import { reservaAnimManager } from './animations/reservaAnimManager';
 import { setupNavbar } from './utils/navbar';
+import { setupPdfExport } from './utils/pdfExport';
 import type {
   WorkModel,
   ReservaInput,
@@ -180,6 +181,35 @@ function init(): void {
       const preferYearly = currentGrouping === 'years' || currentResult.monthlyRecords.length > 36;
       reservaChartManager.updateCharts(currentResult, preferYearly);
     }
+  });
+
+  // Configura Exportação em PDF Executivo (A4)
+  setupPdfExport({
+    subtitle: 'Planejamento de Reserva de Emergência',
+    ensureCalculated: () => {
+      if (!currentResult) executeSimulation();
+    },
+    getSummary: () => {
+      const input = getFormData();
+      const perfilMap: Record<WorkModel, string> = {
+        clt: 'CLT (6m)',
+        servidor_publico: 'Servidor Público (3m)',
+        autonomo: 'Autônomo/MEI (12m)',
+      };
+      return `Perfil: ${perfilMap[input.workModel]} • Custo Fixo: ${formatCurrency(input.monthlyExpenses)} • Aporte: ${formatCurrency(input.monthlySavings)}/mês`;
+    },
+    renderChartsForPrint: () => {
+      if (currentResult) {
+        const preferYearly = currentGrouping === 'years' || currentResult.monthlyRecords.length > 36;
+        reservaChartManager.renderChartsForPrint(currentResult, preferYearly);
+      }
+    },
+    restoreChartsAfterPrint: () => {
+      if (currentResult) {
+        const preferYearly = currentGrouping === 'years' || currentResult.monthlyRecords.length > 36;
+        reservaChartManager.updateCharts(currentResult, preferYearly);
+      }
+    },
   });
 
   // Executa simulação inicial com valores zerados

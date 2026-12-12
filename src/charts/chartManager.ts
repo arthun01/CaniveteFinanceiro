@@ -28,8 +28,13 @@ export class ChartManager {
   private barChart: Chart | null = null;
 
   public updateCharts(result: SimulationResult, preferYearly = false): void {
-    this.renderProportionChart(result);
-    this.renderEvolutionChart(result, preferYearly);
+    this.renderProportionChart(result, false);
+    this.renderEvolutionChart(result, preferYearly, false);
+  }
+
+  public renderChartsForPrint(result: SimulationResult, preferYearly = false): void {
+    this.renderProportionChart(result, true);
+    this.renderEvolutionChart(result, preferYearly, true);
   }
 
   private isDarkMode(): boolean {
@@ -39,7 +44,7 @@ export class ChartManager {
   /**
    * 1. Gráfico de Rosca: Total Investido vs Total em Juros
    */
-  private renderProportionChart(result: SimulationResult): void {
+  private renderProportionChart(result: SimulationResult, forceLight = false): void {
     const canvas = document.getElementById('chart-pie') as HTMLCanvasElement;
     if (!canvas) return;
 
@@ -47,7 +52,7 @@ export class ChartManager {
       this.pieChart.destroy();
     }
 
-    const isDark = this.isDarkMode();
+    const isDark = forceLight ? false : this.isDarkMode();
     const total = result.totalFinal || 1;
     const pctInvested = ((result.totalInvested / total) * 100).toFixed(1);
     const pctInterest = ((result.totalInterest / total) * 100).toFixed(1);
@@ -77,6 +82,7 @@ export class ChartManager {
         responsive: true,
         maintainAspectRatio: false,
         cutout: '70%',
+        animation: forceLight ? false : undefined,
         plugins: {
           legend: {
             position: 'bottom',
@@ -116,7 +122,7 @@ export class ChartManager {
   /**
    * 2. Gráfico de Barras Empilhadas: Evolução Temporal
    */
-  private renderEvolutionChart(result: SimulationResult, preferYearly: boolean): void {
+  private renderEvolutionChart(result: SimulationResult, preferYearly: boolean, forceLight = false): void {
     const canvas = document.getElementById('chart-evolution') as HTMLCanvasElement;
     if (!canvas) return;
 
@@ -124,7 +130,7 @@ export class ChartManager {
       this.barChart.destroy();
     }
 
-    const isDark = this.isDarkMode();
+    const isDark = forceLight ? false : this.isDarkMode();
     const useYearly = preferYearly || result.totalMonths > 36;
     let labels: string[] = [];
     let investedData: number[] = [];
@@ -173,6 +179,7 @@ export class ChartManager {
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        animation: forceLight ? false : undefined,
         interaction: {
           mode: 'index',
           intersect: false,

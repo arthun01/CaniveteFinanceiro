@@ -28,8 +28,13 @@ export class ReservaChartManager {
   private barChart: Chart | null = null;
 
   public updateCharts(result: ReservaResult, preferYearly = false): void {
-    this.renderProportionChart(result);
-    this.renderEvolutionChart(result, preferYearly);
+    this.renderProportionChart(result, false);
+    this.renderEvolutionChart(result, preferYearly, false);
+  }
+
+  public renderChartsForPrint(result: ReservaResult, preferYearly = false): void {
+    this.renderProportionChart(result, true);
+    this.renderEvolutionChart(result, preferYearly, true);
   }
 
   private isDarkMode(): boolean {
@@ -39,7 +44,7 @@ export class ReservaChartManager {
   /**
    * 1. Gráfico de Rosca: Alocação do Salário Mensal
    */
-  private renderProportionChart(result: ReservaResult): void {
+  private renderProportionChart(result: ReservaResult, forceLight = false): void {
     const canvas = document.getElementById('chart-pie') as HTMLCanvasElement;
     if (!canvas) return;
 
@@ -47,7 +52,7 @@ export class ReservaChartManager {
       this.pieChart.destroy();
     }
 
-    const isDark = this.isDarkMode();
+    const isDark = forceLight ? false : this.isDarkMode();
     const expenses = result.input.monthlyExpenses;
     const savings = result.input.monthlySavings;
     const freeMargin = Math.max(0, result.input.monthlySalary - expenses - savings);
@@ -75,6 +80,7 @@ export class ReservaChartManager {
         responsive: true,
         maintainAspectRatio: false,
         cutout: '70%',
+        animation: forceLight ? false : undefined,
         plugins: {
           legend: {
             position: 'bottom',
@@ -114,7 +120,7 @@ export class ReservaChartManager {
   /**
    * 2. Gráfico de Barras: Acúmulo do Saldo até a Meta
    */
-  private renderEvolutionChart(result: ReservaResult, preferYearly: boolean): void {
+  private renderEvolutionChart(result: ReservaResult, preferYearly: boolean, forceLight = false): void {
     const canvas = document.getElementById('chart-evolution') as HTMLCanvasElement;
     if (!canvas) return;
 
@@ -122,7 +128,7 @@ export class ReservaChartManager {
       this.barChart.destroy();
     }
 
-    const isDark = this.isDarkMode();
+    const isDark = forceLight ? false : this.isDarkMode();
     const useYearly = preferYearly || result.monthlyRecords.length > 36;
     let labels: string[] = [];
     let dataValues: number[] = [];
@@ -163,6 +169,7 @@ export class ReservaChartManager {
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        animation: forceLight ? false : undefined,
         scales: {
           x: {
             grid: {

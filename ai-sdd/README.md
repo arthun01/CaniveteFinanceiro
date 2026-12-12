@@ -40,6 +40,7 @@ Documentações completas das ferramentas atualmente em produção:
 - **[`features/08-margem-de-lucro.md`](./features/08-margem-de-lucro.md):** Calculadora de Margem de Lucro e Markup, formação de preço de venda, tabela de sensibilidade (10% a 80%) e gráfico de composição Custo vs Lucro.
 - **[`features/09-regra-50-30-20.md`](./features/09-regra-50-30-20.md):** Calculadora da Regra 50/30/20 de Orçamento Pessoal, lista interativa para rabiscar gastos, gráfico de barras agrupadas (meta x realizado) e projeção de 12 meses com destaque em investimentos.
 - **[`features/10-refatoracao-home.md`](./features/10-refatoracao-home.md):** Refatoração visual da Home (`index.html`) para o modelo híbrido **Command Hub + Palco Interativo "Canivete"**, com busca instantânea, filtros por categoria, mini-previews visuais, escalabilidade para 20+ ferramentas e experiência mobile direta em 1 toque.
+- **[`features/11-exportacao-pdf-unificada.md`](./features/11-exportacao-pdf-unificada.md):** Padronização da **Exportação em PDF Executivo (A4 Nativo)** em todas as 7 calculadoras via `src/utils/pdfExport.ts`, snapshots nítidos dos gráficos Chart.js em modo claro e folha de estilos `@media print` unificada.
 
 ---
 

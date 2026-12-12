@@ -1,4 +1,5 @@
 import { setupNavbar } from './utils/navbar';
+import { setupPdfExport } from './utils/pdfExport';
 import { attachCurrencyMask, parseCurrencyInput, parsePercentageInput, parseIntegerInput } from './utils/masks';
 import { formatCurrency } from './utils/formatters';
 import { calcularFii } from './services/fiiCalculator';
@@ -199,6 +200,32 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   btnClear?.addEventListener('click', resetForm);
+
+  // Configura Exportação em PDF Executivo (A4)
+  setupPdfExport({
+    subtitle: 'Simulador de Fundos Imobiliários (Efeito Bola de Neve)',
+    ensureCalculated: () => {
+      if (!currentResult) runCalculation();
+    },
+    getSummary: () => {
+      const ticker = tickerInput.value.trim().toUpperCase();
+      const cota = parseCurrencyInput(valorCotaInput.value);
+      const dy = dyInput.value.trim() || '0';
+      const prazo = prazoSelect?.value || '24';
+      const prefix = ticker ? `${ticker} • ` : '';
+      return `${prefix}Cota: ${formatCurrency(cota)} • DY: ${dy}%/mês • Prazo: ${prazo} meses`;
+    },
+    renderChartsForPrint: () => {
+      if (currentResult) {
+        chartManager.renderChartsForPrint(currentResult);
+      }
+    },
+    restoreChartsAfterPrint: () => {
+      if (currentResult) {
+        chartManager.updateChart(currentResult);
+      }
+    },
+  });
 
   // Re-renderizar gráfico se alternar Dark/Light mode
   const observer = new MutationObserver(() => {

@@ -21,7 +21,11 @@ export class MargemLucroChartManager {
   private pieChart: Chart | null = null;
 
   public updateChart(result: MargemLucroResult): void {
-    this.renderProportionChart(result);
+    this.renderProportionChart(result, false);
+  }
+
+  public renderChartsForPrint(result?: MargemLucroResult): void {
+    this.renderProportionChart(result, true);
   }
 
   private isDarkMode(): boolean {
@@ -31,7 +35,7 @@ export class MargemLucroChartManager {
   /**
    * Gráfico de Rosca / Donut: Custo de Compra vs Lucro Bruto
    */
-  public renderProportionChart(result?: MargemLucroResult): void {
+  public renderProportionChart(result?: MargemLucroResult, forceLight = false): void {
     const canvas = document.getElementById('chart-pie') as HTMLCanvasElement;
     if (!canvas) return;
 
@@ -40,7 +44,7 @@ export class MargemLucroChartManager {
       this.pieChart = null;
     }
 
-    const isDark = this.isDarkMode();
+    const isDark = forceLight ? false : this.isDarkMode();
     const custo = result?.gastoTotalCompra ?? 0;
     const isPrejuizo = (result?.lucroBrutoTotal ?? 0) < 0;
     const isZero = result !== undefined && result !== null && result.lucroBrutoTotal === 0 && custo > 0;
@@ -123,6 +127,7 @@ export class MargemLucroChartManager {
         responsive: true,
         maintainAspectRatio: false,
         cutout: '62%',
+        animation: forceLight ? false : undefined,
         plugins: {
           legend: {
             position: 'bottom',

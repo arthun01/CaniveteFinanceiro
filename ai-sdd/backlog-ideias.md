@@ -9,7 +9,7 @@
 
 | Prioridade | # | Feature | Categoria | Esforço | Impacto |
 | :--- | :---: | :--- | :--- | :---: | :---: |
-| **P0 — Urgente** | 1 | Padronização da Exportação em PDF (A4 Executivo) | Plataforma | Médio | Muito Alto |
+| **P0 — Urgente** | 1 | ~~Padronização da Exportação em PDF (A4 Executivo)~~ *(Concluído)* | Plataforma | Médio | Muito Alto |
 | **P0 — Urgente** | 2 | Link Compartilhável da Simulação (Query Params) | Plataforma | Baixo/Médio | Muito Alto |
 | **P1 — Alta** | 3 | Comparador CLT vs. PJ | Nova Calculadora | Alto | Muito Alto (SEO) |
 | **P1 — Alta** | 4 | Comparador Renda Fixa (CDB vs. LCI/LCA) | Nova Calculadora | Baixo | Alto (SEO) |
@@ -26,8 +26,8 @@
 
 ## P0 — Mais Urgentes (Fundação de Plataforma)
 
-### 1. Padronização da Exportação em PDF Executivo em Todas as Calculadoras
-- **Status Atual:** Implementado apenas na Calculadora da Regra 50/30/20 (`/regra-50-30-20/`).
+### 1. Padronização da Exportação em PDF Executivo em Todas as Calculadoras *(Concluído)*
+- **Status Atual:** Implementado e padronizado em todas as 7 calculadoras via [`src/utils/pdfExport.ts`](../src/utils/pdfExport.ts) e [`features/11-exportacao-pdf-unificada.md`](./features/11-exportacao-pdf-unificada.md).
 - **Proposta:** Levar o botão **"Exportar PDF"** (via `@media print` nativo + snapshots de gráficos em alta resolução) para todas as outras 6 calculadoras existentes e transformá-lo em padrão obrigatório para futuras ferramentas.
 - **Escopo Técnico:**
   - Criar utilitário reutilizável `src/utils/pdfExport.ts` (atualização de cabeçalho com data/hora e parâmetros base, preparação de imagens dos gráficos Chart.js em paleta clara e gatilho de `window.print()` com suporte a `beforeprint`/`afterprint`).

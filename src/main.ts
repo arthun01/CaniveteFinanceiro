@@ -4,6 +4,7 @@ import { calculateCompoundInterest } from './services/calculator';
 import { chartManager } from './charts/chartManager';
 import { animManager } from './animations/animManager';
 import { setupNavbar } from './utils/navbar';
+import { setupPdfExport } from './utils/pdfExport';
 import {
   RateFrequency,
   PeriodType,
@@ -197,7 +198,33 @@ function init(): void {
   // 4. Inicia animações de entrada GSAP
   animManager.initEntranceAnimations();
 
-  // 5. Redesenha gráficos ao alternar o tema
+  // 5. Configura Exportação em PDF Executivo (A4)
+  setupPdfExport({
+    subtitle: 'Simulação de Juros Compostos',
+    ensureCalculated: () => {
+      if (!currentResult) executeSimulation();
+    },
+    getSummary: () => {
+      const input = getFormData();
+      const rateLabel = input.rateFrequency === 'yearly' ? '% a.a.' : '% a.m.';
+      const periodLabel = input.periodType === 'years' ? 'anos' : 'meses';
+      return `Inicial: ${formatCurrency(input.initialValue)} • Mensal: ${formatCurrency(input.monthlyDeposit)} • ${input.interestRate}${rateLabel} • ${input.period} ${periodLabel}`;
+    },
+    renderChartsForPrint: () => {
+      if (currentResult) {
+        const preferYearly = currentTableGrouping === 'years' || currentResult.totalMonths > 36;
+        chartManager.renderChartsForPrint(currentResult, preferYearly);
+      }
+    },
+    restoreChartsAfterPrint: () => {
+      if (currentResult) {
+        const preferYearly = currentTableGrouping === 'years' || currentResult.totalMonths > 36;
+        chartManager.updateCharts(currentResult, preferYearly);
+      }
+    },
+  });
+
+  // 6. Redesenha gráficos ao alternar o tema
   window.addEventListener('theme-changed', () => {
     if (currentResult) {
       const preferYearly = currentTableGrouping === 'years' || currentResult.totalMonths > 36;

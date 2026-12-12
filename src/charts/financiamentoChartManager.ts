@@ -21,7 +21,11 @@ export class FinanciamentoChartManager {
   private pieChart: Chart | null = null;
 
   public updateChart(result: FinanciamentoResult): void {
-    this.renderProportionChart(result);
+    this.renderProportionChart(result, false);
+  }
+
+  public renderChartsForPrint(result?: FinanciamentoResult): void {
+    this.renderProportionChart(result, true);
   }
 
   private isDarkMode(): boolean {
@@ -31,7 +35,7 @@ export class FinanciamentoChartManager {
   /**
    * Gráfico de Rosca / Donut: Valor Financiado vs Juros Pagos
    */
-  public renderProportionChart(result?: FinanciamentoResult): void {
+  public renderProportionChart(result?: FinanciamentoResult, forceLight = false): void {
     const canvas = document.getElementById('chart-pie') as HTMLCanvasElement;
     if (!canvas) return;
 
@@ -40,7 +44,7 @@ export class FinanciamentoChartManager {
       this.pieChart = null;
     }
 
-    const isDark = this.isDarkMode();
+    const isDark = forceLight ? false : this.isDarkMode();
     const financiado = result?.valorFinanciado ?? 0;
     const juros = result?.totalJuros ?? 0;
     const total = financiado + juros;
@@ -88,6 +92,7 @@ export class FinanciamentoChartManager {
         responsive: true,
         maintainAspectRatio: false,
         cutout: '62%',
+        animation: forceLight ? false : undefined,
         plugins: {
           legend: {
             position: 'bottom',

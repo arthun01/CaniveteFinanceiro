@@ -1,4 +1,5 @@
 import { setupNavbar } from './utils/navbar';
+import { setupPdfExport } from './utils/pdfExport';
 import {
   attachCurrencyMask,
   parseCurrencyInput,
@@ -491,6 +492,35 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   btnClear.addEventListener('click', resetForm);
+
+  // Configura Exportação em PDF Executivo (A4)
+  setupPdfExport({
+    subtitle: 'Precificação Comercial • Margem de Lucro & Markup',
+    validate: () => {
+      if (!currentResult) {
+        runCalculation();
+      }
+      if (!currentResult) {
+        showError('Informe os valores e calcule a margem de lucro antes de exportar o PDF.');
+        return false;
+      }
+      return true;
+    },
+    getSummary: () => {
+      if (!currentResult) return 'Margem de Lucro & Markup';
+      return `Qtd: ${currentResult.quantidade} un. • Custo Unit.: ${formatCurrency(currentResult.valorCompraUnitario)} • Venda Unit.: ${formatCurrency(currentResult.valorVendaUnitario)}`;
+    },
+    renderChartsForPrint: () => {
+      chartManager.renderChartsForPrint(currentResult ?? undefined);
+    },
+    restoreChartsAfterPrint: () => {
+      if (currentResult) {
+        chartManager.updateChart(currentResult);
+      } else {
+        chartManager.renderProportionChart(undefined);
+      }
+    },
+  });
 
   // Escuta alteração de tema para atualizar o gráfico
   window.addEventListener('theme-changed', () => {

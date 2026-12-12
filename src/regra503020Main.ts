@@ -1,4 +1,5 @@
 import { setupNavbar } from './utils/navbar';
+import { setupPdfExport } from './utils/pdfExport';
 import {
   attachCurrencyMask,
   parseCurrencyInput,
@@ -340,88 +341,6 @@ function carregarExemploPratico(): void {
 }
 
 /**
- * Atualiza os metadados do cabeçalho exclusivo para impressão / PDF
- */
-function updatePrintHeader(result: Regra503020Result): void {
-  const dateEl = document.getElementById('print-date');
-  const rendaEl = document.getElementById('print-renda-info');
-
-  if (dateEl) {
-    const now = new Date();
-    const dataStr = now.toLocaleDateString('pt-BR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    });
-    const horaStr = now.toLocaleTimeString('pt-BR', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-    dateEl.textContent = `Emissão: ${dataStr} às ${horaStr}`;
-  }
-
-  if (rendaEl) {
-    rendaEl.textContent = `Renda Líquida Base: ${formatCurrency(result.rendaLiquida)}`;
-  }
-}
-
-/**
- * Prepara e captura os gráficos como imagens de alta resolução para impressão
- */
-function prepareChartsForPrint(result: Regra503020Result): void {
-  chartManager.renderChartsForPrint(result);
-
-  const pieImg = document.getElementById('chart-pie-print-img') as HTMLImageElement;
-  const barsImg = document.getElementById('chart-bars-print-img') as HTMLImageElement;
-
-  const pieData = chartManager.getPieChartImage();
-  if (pieImg && pieData) {
-    pieImg.src = pieData;
-  }
-
-  const barsData = chartManager.getBarChartImage();
-  if (barsImg && barsData) {
-    barsImg.src = barsData;
-  }
-}
-
-/**
- * Dispara o diálogo nativo de impressão e exportação em PDF (A4 Executivo)
- */
-function handleExportPdf(): void {
-  const renda = parseCurrencyInput(rendaInput.value);
-  if (renda <= 0) {
-    showError('Por favor, informe sua renda líquida mensal antes de exportar o relatório em PDF.');
-    rendaInput.focus();
-    return;
-  }
-
-  hideError();
-
-  if (!currentResult) {
-    runCalculation(false);
-  }
-
-  const activeResult = currentResult;
-  if (activeResult) {
-    updatePrintHeader(activeResult);
-    prepareChartsForPrint(activeResult);
-  }
-
-  // Pequeno timeout de 100ms para permitir ao browser pintar o canvas antes do diálogo de impressão
-  setTimeout(() => {
-    window.print();
-
-    // Restaura os gráficos com o tema ativo do usuário após a impressão
-    if (activeResult) {
-      setTimeout(() => {
-        chartManager.updateCharts(activeResult);
-      }, 400);
-    }
-  }, 100);
-}
-
-/**
  * Limpa todos os itens de gastos das 3 categorias mantendo a renda
  */
 function limparItensGastos(): void {
@@ -510,24 +429,36 @@ document.addEventListener('DOMContentLoaded', () => {
   btnDemo.addEventListener('click', carregarExemploPratico);
   btnClearItems.addEventListener('click', limparItensGastos);
 
-  const btnExportPdf = document.getElementById('btn-export-pdf');
-  btnExportPdf?.addEventListener('click', handleExportPdf);
-
-  // Sincroniza metadados e gráficos ao acionar impressão nativa do navegador (ex: Ctrl+P / Cmd+P)
-  window.addEventListener('beforeprint', () => {
-    if (!currentResult && parseCurrencyInput(rendaInput.value) > 0) {
-      runCalculation(false);
-    }
-    if (currentResult) {
-      updatePrintHeader(currentResult);
-      prepareChartsForPrint(currentResult);
-    }
-  });
-
-  window.addEventListener('afterprint', () => {
-    if (currentResult) {
-      chartManager.updateCharts(currentResult);
-    }
+  // Configura Exportação em PDF Executivo Unificada (A4)
+  setupPdfExport({
+    subtitle: 'Planejamento Orçamentário • Regra 50/30/20',
+    validate: () => {
+      const renda = parseCurrencyInput(rendaInput.value);
+      if (renda <= 0) {
+        showError('Por favor, informe sua renda líquida mensal antes de exportar o relatório em PDF.');
+        rendaInput.focus();
+        return false;
+      }
+      hideError();
+      return true;
+    },
+    ensureCalculated: () => {
+      if (!currentResult && parseCurrencyInput(rendaInput.value) > 0) {
+        runCalculation(false);
+      }
+    },
+    getSummary: () =>
+      `Renda Líquida Base: ${formatCurrency(currentResult?.rendaLiquida ?? parseCurrencyInput(rendaInput.value))}`,
+    renderChartsForPrint: () => {
+      if (currentResult) {
+        chartManager.renderChartsForPrint(currentResult);
+      }
+    },
+    restoreChartsAfterPrint: () => {
+      if (currentResult) {
+        chartManager.updateCharts(currentResult);
+      }
+    },
   });
 
   // Escuta alteração de tema para atualizar as cores dos gráficos

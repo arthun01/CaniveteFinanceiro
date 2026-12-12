@@ -1,4 +1,5 @@
 import { setupNavbar } from './utils/navbar';
+import { setupPdfExport } from './utils/pdfExport';
 import {
   attachCurrencyMask,
   parseCurrencyInput,
@@ -6,7 +7,7 @@ import {
   parseIntegerInput,
   formatCurrencyInputValue,
 } from './utils/masks';
-import { formatCurrency } from './utils/formatters';
+import { formatCurrency, formatPercent } from './utils/formatters';
 import { resolverFinanciamento } from './services/financiamentoCalculator';
 import { FinanciamentoChartManager } from './charts/financiamentoChartManager';
 import { financiamentoAnimManager } from './animations/financiamentoAnimManager';
@@ -305,6 +306,35 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   btnClear.addEventListener('click', resetForm);
+
+  // Configura Exportação em PDF Executivo (A4)
+  setupPdfExport({
+    subtitle: 'Simulador de Financiamento • Prestações Fixas (Price)',
+    validate: () => {
+      if (!currentResult) {
+        runCalculation();
+      }
+      if (!currentResult) {
+        showError('Preencha 3 campos e calcule o financiamento antes de exportar o PDF.');
+        return false;
+      }
+      return true;
+    },
+    getSummary: () => {
+      if (!currentResult) return 'Financiamento Price';
+      return `Financiado: ${formatCurrency(currentResult.valorFinanciado)} • ${currentResult.meses}x de ${formatCurrency(currentResult.valorPrestacao)} • ${formatPercent(currentResult.taxaJurosMensal, 2)} a.m.`;
+    },
+    renderChartsForPrint: () => {
+      chartManager.renderChartsForPrint(currentResult ?? undefined);
+    },
+    restoreChartsAfterPrint: () => {
+      if (currentResult) {
+        chartManager.updateChart(currentResult);
+      } else {
+        chartManager.renderProportionChart(undefined);
+      }
+    },
+  });
 
   // Escuta alteração de tema para redesenhar o gráfico com as cores adequadas
   window.addEventListener('theme-changed', () => {
