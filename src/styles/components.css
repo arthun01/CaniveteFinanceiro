@@ -2689,6 +2689,64 @@ dialog.donate-dialog::backdrop {
 }
 
 /* ==========================================================================
+   FEEDBACK DE LINK COMPARTILHÁVEL (BOTÃO COPIADO + TOAST DISCRETO)
+   ========================================================================== */
+.btn.is-copied {
+  background: var(--green-soft) !important;
+  color: var(--green) !important;
+  border-color: var(--green) !important;
+}
+
+[data-theme="dark"] .btn.is-copied {
+  background: rgba(215, 245, 139, 0.14) !important;
+  color: var(--lime) !important;
+  border-color: var(--lime) !important;
+}
+
+.share-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: var(--green);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(16, 42, 35, 0.24);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.share-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-theme="dark"] .share-toast {
+  background: var(--lime);
+  color: #0c1512;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 640px) {
+  .share-toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
    ESTILOS GLOBAIS DE IMPRESSÃO / EXPORTAÇÃO PDF (@media print)
    ========================================================================== */
 .print-only,
@@ -2733,6 +2791,7 @@ dialog.donate-dialog::backdrop {
   .table-toggles,
   .seg,
   .table-scroll-hint,
+  .share-toast,
   .education-section {
     display: none !important;
   }

@@ -1,10 +1,16 @@
-import { attachCurrencyMask, parseCurrencyInput } from './utils/masks';
+import { attachCurrencyMask, formatCurrencyInputValue, parseCurrencyInput } from './utils/masks';
 import { formatCurrency, formatPercent } from './utils/formatters';
 import { calculateEmergencyReserve } from './services/reservaCalculator';
 import { reservaChartManager } from './charts/reservaChartManager';
 import { reservaAnimManager } from './animations/reservaAnimManager';
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
+import {
+  clearShareParamsFromUrl,
+  readNumberParam,
+  readStringParam,
+  setupShareUrl,
+} from './utils/shareUrl';
 import type {
   WorkModel,
   ReservaInput,
@@ -127,6 +133,7 @@ function clearAll(): void {
   reservaAnimManager.animateReset();
   if (tableBody) tableBody.innerHTML = '';
   reservaChartManager.destroy();
+  clearShareParamsFromUrl();
 }
 
 function setupTableToggles(): void {
@@ -212,8 +219,62 @@ function init(): void {
     },
   });
 
-  // Executa simulação inicial com valores zerados
-  executeSimulation();
+  // Configura Link Compartilhável (Query Params)
+  const hydratedFromUrl = setupShareUrl({
+    getParams: () => {
+      const input = getFormData();
+      return {
+        perfil: input.workModel,
+        salario: input.monthlySalary,
+        custos: input.monthlyExpenses,
+        aporte: input.monthlySavings,
+        atual: input.currentSavings ?? 0,
+        tabela: currentGrouping,
+      };
+    },
+    applyParams: (params) => {
+      const perfil = readStringParam(params, 'perfil');
+      const salario = readNumberParam(params, 'salario');
+      const custos = readNumberParam(params, 'custos');
+      const aporte = readNumberParam(params, 'aporte');
+      const atual = readNumberParam(params, 'atual');
+      const tabela = readStringParam(params, 'tabela');
+
+      let changed = false;
+      if (perfil === 'clt' || perfil === 'servidor_publico' || perfil === 'autonomo') {
+        workModelSelect.value = perfil;
+        changed = true;
+      }
+      if (salario !== null) {
+        salaryInput.value = formatCurrencyInputValue(salario);
+        changed = true;
+      }
+      if (custos !== null) {
+        expensesInput.value = formatCurrencyInputValue(custos);
+        changed = true;
+      }
+      if (aporte !== null) {
+        savingsInput.value = formatCurrencyInputValue(aporte);
+        changed = true;
+      }
+      if (atual !== null) {
+        currentSavingsInput.value = formatCurrencyInputValue(atual);
+        changed = true;
+      }
+      if (tabela === 'months' || tabela === 'years') {
+        currentGrouping = tabela;
+        toggleMonthlyBtn?.classList.toggle('active', tabela === 'months');
+        toggleYearlyBtn?.classList.toggle('active', tabela === 'years');
+      }
+      return changed;
+    },
+    onAfterHydrate: () => executeSimulation(),
+  });
+
+  // Executa simulação inicial com valores zerados (se não veio de link compartilhado)
+  if (!hydratedFromUrl) {
+    executeSimulation();
+  }
 }
 
 if (document.readyState === 'loading') {

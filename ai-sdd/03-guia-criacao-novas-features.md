@@ -125,6 +125,7 @@ Conecta os eventos da página ao motor matemático:
 5. Adicione listener de `submit` ou `click` no botão Calcular para atualizar a tela.
 6. Adicione listener no botão Limpar para restaurar os campos.
 7. Conecte a **Exportação em PDF Executivo** importando `setupPdfExport` de `./utils/pdfExport` (e adicione o botão `#btn-export-pdf` em `.form-actions`), conforme [`features/11-exportacao-pdf-unificada.md`](./features/11-exportacao-pdf-unificada.md).
+8. Conecte o **Link Compartilhável via URL** importando `setupShareUrl` e `clearShareParamsFromUrl` de `./utils/shareUrl` (e adicione o botão `#btn-share-link` em `.form-actions`), conforme [`features/12-link-compartilhavel.md`](./features/12-link-compartilhavel.md).
 
 ---
 

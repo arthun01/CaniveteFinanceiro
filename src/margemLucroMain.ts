@@ -1,6 +1,13 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
 import {
+  clearShareParamsFromUrl,
+  readIntParam,
+  readNumberParam,
+  readStringParam,
+  setupShareUrl,
+} from './utils/shareUrl';
+import {
   attachCurrencyMask,
   parseCurrencyInput,
   parsePercentageInput,
@@ -459,6 +466,7 @@ function resetForm(): void {
   chartManager.renderProportionChart(undefined);
   resetSensitivityTable();
 
+  clearShareParamsFromUrl();
   setMode(currentMode);
   custoInput.focus();
 }
@@ -520,6 +528,58 @@ document.addEventListener('DOMContentLoaded', () => {
         chartManager.renderProportionChart(undefined);
       }
     },
+  });
+
+  // Configura Link Compartilhável (Query Params)
+  setupShareUrl({
+    validate: () => {
+      if (!currentResult) {
+        runCalculation();
+      }
+      if (!currentResult) {
+        showError('Informe os valores e calcule a precificação antes de compartilhar o link.');
+        return false;
+      }
+      return true;
+    },
+    getParams: () => ({
+      modo: currentMode,
+      qtd: parseIntegerInput(qtdInput.value) || 1,
+      custo: parseCurrencyInput(custoInput.value) || null,
+      venda: currentMode === 'venda' ? parseCurrencyInput(vendaInput.value) || null : null,
+      pct: currentMode !== 'venda' ? parsePercentageInput(pctInput.value) || null : null,
+    }),
+    applyParams: (params) => {
+      const modo = readStringParam(params, 'modo') as ModoCalculoMargem | null;
+      const qtd = readIntParam(params, 'qtd');
+      const custo = readNumberParam(params, 'custo');
+      const venda = readNumberParam(params, 'venda');
+      const pct = readNumberParam(params, 'pct');
+
+      let changed = false;
+      if (modo && ['venda', 'margem', 'markup'].includes(modo)) {
+        setMode(modo);
+        changed = true;
+      }
+      if (qtd !== null && qtd > 0) {
+        qtdInput.value = String(qtd);
+        changed = true;
+      }
+      if (custo !== null && custo > 0) {
+        custoInput.value = formatCurrencyInputValue(custo);
+        changed = true;
+      }
+      if (venda !== null && venda > 0) {
+        vendaInput.value = formatCurrencyInputValue(venda);
+        changed = true;
+      }
+      if (pct !== null && pct > 0) {
+        pctInput.value = String(pct).replace('.', ',');
+        changed = true;
+      }
+      return changed;
+    },
+    onAfterHydrate: () => runCalculation(),
   });
 
   // Escuta alteração de tema para atualizar o gráfico

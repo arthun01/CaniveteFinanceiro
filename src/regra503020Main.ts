@@ -1,6 +1,12 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
 import {
+  clearShareParamsFromUrl,
+  readNumberParam,
+  readStringParam,
+  setupShareUrl,
+} from './utils/shareUrl';
+import {
   attachCurrencyMask,
   parseCurrencyInput,
   formatCurrencyInputValue,
@@ -388,6 +394,7 @@ function resetForm(): void {
 
   chartManager.renderProportionChart(undefined);
   chartManager.renderComparisonBarChart(undefined);
+  clearShareParamsFromUrl();
 
   rendaInput.focus();
 }
@@ -459,6 +466,72 @@ document.addEventListener('DOMContentLoaded', () => {
         chartManager.updateCharts(currentResult);
       }
     },
+  });
+
+  // Configura Link Compartilhável (Query Params — inclui renda + itens cadastrados nas 3 listas)
+  const encodeItems = (container: HTMLElement): string | null => {
+    const items = coletarItens(container);
+    if (items.length === 0) return null;
+    return JSON.stringify(items.map((it) => [it.descricao, Number(it.valor.toFixed(2))]));
+  };
+
+  const hydrateItems = (container: HTMLElement, raw: string | null): boolean => {
+    if (!raw) return false;
+    try {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return false;
+      container.innerHTML = '';
+      let added = false;
+      parsed.forEach((entry) => {
+        if (Array.isArray(entry) && entry.length >= 2) {
+          const desc = typeof entry[0] === 'string' ? entry[0].slice(0, 80) : '';
+          const val = Number(entry[1]);
+          if (Number.isFinite(val) && val >= 0) {
+            criarLinhaItem(container, desc, val);
+            added = true;
+          }
+        }
+      });
+      return added;
+    } catch {
+      return false;
+    }
+  };
+
+  setupShareUrl({
+    validate: () => {
+      const renda = parseCurrencyInput(rendaInput.value);
+      if (renda <= 0) {
+        showError('Por favor, informe sua renda líquida mensal antes de compartilhar o link.');
+        rendaInput.focus();
+        return false;
+      }
+      hideError();
+      return true;
+    },
+    getParams: () => ({
+      renda: parseCurrencyInput(rendaInput.value),
+      fixos: encodeItems(listFixos),
+      var: encodeItems(listVariaveis),
+      inv: encodeItems(listInvestimentos),
+    }),
+    applyParams: (params) => {
+      const renda = readNumberParam(params, 'renda');
+      const fRaw = readStringParam(params, 'fixos');
+      const vRaw = readStringParam(params, 'var');
+      const iRaw = readStringParam(params, 'inv');
+
+      let changed = false;
+      if (renda !== null && renda > 0) {
+        rendaInput.value = formatCurrencyInputValue(renda);
+        changed = true;
+      }
+      if (hydrateItems(listFixos, fRaw)) changed = true;
+      if (hydrateItems(listVariaveis, vRaw)) changed = true;
+      if (hydrateItems(listInvestimentos, iRaw)) changed = true;
+      return changed;
+    },
+    onAfterHydrate: () => runCalculation(true),
   });
 
   // Escuta alteração de tema para atualizar as cores dos gráficos

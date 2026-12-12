@@ -1,6 +1,19 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
-import { attachCurrencyMask, parseCurrencyInput, parsePercentageInput, parseIntegerInput } from './utils/masks';
+import {
+  clearShareParamsFromUrl,
+  readIntParam,
+  readNumberParam,
+  readStringParam,
+  setupShareUrl,
+} from './utils/shareUrl';
+import {
+  attachCurrencyMask,
+  formatCurrencyInputValue,
+  parseCurrencyInput,
+  parsePercentageInput,
+  parseIntegerInput,
+} from './utils/masks';
 import { formatCurrency } from './utils/formatters';
 import { calcularFii } from './services/fiiCalculator';
 import { FiiChartManager } from './charts/fiiChartManager';
@@ -157,6 +170,7 @@ function resetForm(): void {
   if (prazoSelect) prazoSelect.value = '24';
   if (badgePrazo) badgePrazo.textContent = '24 Meses';
 
+  clearShareParamsFromUrl();
   runCalculation();
 }
 
@@ -235,6 +249,62 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-  // Executa o cálculo inicial com campos zerados
-  runCalculation();
+  // Configura Link Compartilhável (Query Params)
+  const hydratedFromUrl = setupShareUrl({
+    getParams: () => ({
+      ticker: tickerInput.value.trim().toUpperCase() || null,
+      dy: parsePercentageInput(dyInput.value) || null,
+      cota: parseCurrencyInput(valorCotaInput.value) || null,
+      ini: parseIntegerInput(cotasIniciaisInput.value) || null,
+      mes: parseIntegerInput(cotasMensaisInput.value) || null,
+      prazo: prazoSelect?.value || '24',
+    }),
+    applyParams: (params) => {
+      const ticker = readStringParam(params, 'ticker');
+      const dy = readNumberParam(params, 'dy');
+      const cota = readNumberParam(params, 'cota');
+      const ini = readIntParam(params, 'ini');
+      const mes = readIntParam(params, 'mes');
+      const prazo = readIntParam(params, 'prazo');
+
+      let changed = false;
+      if (ticker !== null) {
+        tickerInput.value = ticker.toUpperCase();
+        changed = true;
+      }
+      if (dy !== null) {
+        dyInput.value = String(dy).replace('.', ',');
+        changed = true;
+      }
+      if (cota !== null) {
+        valorCotaInput.value = formatCurrencyInputValue(cota);
+        changed = true;
+      }
+      if (ini !== null) {
+        cotasIniciaisInput.value = String(ini);
+        changed = true;
+      }
+      if (mes !== null) {
+        cotasMensaisInput.value = String(mes);
+        changed = true;
+      }
+      if (prazo !== null && prazoSelect) {
+        const optionExists = Array.from(prazoSelect.options).some(
+          (opt) => opt.value === String(prazo)
+        );
+        if (optionExists) {
+          prazoSelect.value = String(prazo);
+          if (badgePrazo) badgePrazo.textContent = `${prazo} Meses`;
+          changed = true;
+        }
+      }
+      return changed;
+    },
+    onAfterHydrate: () => runCalculation(),
+  });
+
+  // Executa o cálculo inicial com campos zerados (se não veio de link compartilhado)
+  if (!hydratedFromUrl) {
+    runCalculation();
+  }
 });

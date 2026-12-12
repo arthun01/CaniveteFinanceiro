@@ -1,7 +1,14 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
 import {
+  clearShareParamsFromUrl,
+  readIntParam,
+  readNumberParam,
+  setupShareUrl,
+} from './utils/shareUrl';
+import {
   attachCurrencyMask,
+  formatCurrencyInputValue,
   parseCurrencyInput,
   parseIntegerInput,
 } from './utils/masks';
@@ -229,6 +236,7 @@ function clearAll(): void {
   attachCurrencyMask(alimonyInput, 0);
   attachCurrencyMask(medicalInput, 0);
 
+  clearShareParamsFromUrl();
   executeSimulation(false);
 }
 
@@ -271,8 +279,55 @@ function init(): void {
   // Inicializa animações de entrada
   impostoRendaAnimManager.initEntranceAnimations();
 
-  // Simulação inicial com campos zerados
-  executeSimulation(false);
+  // Configura Link Compartilhável (Query Params)
+  const hydratedFromUrl = setupShareUrl({
+    getParams: () => {
+      const input = readFormInputs();
+      return {
+        renda: input.grossSalary,
+        dep: input.dependentsCount,
+        ensino: input.educationExpenses > 0 ? input.educationExpenses : null,
+        pensao: input.alimonyExpenses > 0 ? input.alimonyExpenses : null,
+        saude: input.medicalExpenses > 0 ? input.medicalExpenses : null,
+      };
+    },
+    applyParams: (params) => {
+      const renda = readNumberParam(params, 'renda');
+      const dep = readIntParam(params, 'dep');
+      const ensino = readNumberParam(params, 'ensino');
+      const pensao = readNumberParam(params, 'pensao');
+      const saude = readNumberParam(params, 'saude');
+
+      let changed = false;
+      if (renda !== null) {
+        grossSalaryInput.value = formatCurrencyInputValue(renda);
+        changed = true;
+      }
+      if (dep !== null) {
+        dependentsInput.value = String(dep);
+        changed = true;
+      }
+      if (ensino !== null) {
+        educationInput.value = formatCurrencyInputValue(ensino);
+        changed = true;
+      }
+      if (pensao !== null) {
+        alimonyInput.value = formatCurrencyInputValue(pensao);
+        changed = true;
+      }
+      if (saude !== null) {
+        medicalInput.value = formatCurrencyInputValue(saude);
+        changed = true;
+      }
+      return changed;
+    },
+    onAfterHydrate: () => executeSimulation(true),
+  });
+
+  // Simulação inicial com campos zerados (se não veio de link compartilhado)
+  if (!hydratedFromUrl) {
+    executeSimulation(false);
+  }
 }
 
 if (document.readyState === 'loading') {

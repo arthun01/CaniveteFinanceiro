@@ -10,7 +10,7 @@
 | Prioridade | # | Feature | Categoria | Esforço | Impacto |
 | :--- | :---: | :--- | :--- | :---: | :---: |
 | **P0 — Urgente** | 1 | ~~Padronização da Exportação em PDF (A4 Executivo)~~ *(Concluído)* | Plataforma | Médio | Muito Alto |
-| **P0 — Urgente** | 2 | Link Compartilhável da Simulação (Query Params) | Plataforma | Baixo/Médio | Muito Alto |
+| **P0 — Urgente** | 2 | ~~Link Compartilhável da Simulação (Query Params)~~ *(Concluído)* | Plataforma | Baixo/Médio | Muito Alto |
 | **P1 — Alta** | 3 | Comparador CLT vs. PJ | Nova Calculadora | Alto | Muito Alto (SEO) |
 | **P1 — Alta** | 4 | Comparador Renda Fixa (CDB vs. LCI/LCA) | Nova Calculadora | Baixo | Alto (SEO) |
 | **P1 — Alta** | 5 | Amortização Extraordinária & SAC vs. Price | Evolução | Médio | Alto |
@@ -37,8 +37,8 @@
 
 ---
 
-### 2. Link Compartilhável da Simulação (via Query Params na URL)
-- **Proposta:** Adicionar um botão discreto **"Compartilhar"** (ou **"Copiar link da simulação"**) ao lado das ações principais em cada calculadora.
+### 2. Link Compartilhável da Simulação (via Query Params na URL) *(Concluído)*
+- **Status Atual:** Implementado e padronizado em todas as 7 calculadoras via [`src/utils/shareUrl.ts`](../src/utils/shareUrl.ts) e [`features/12-link-compartilhavel.md`](./features/12-link-compartilhavel.md).
 - **Como Funciona (100% Estático / Zero Backend):**
   - Ao clicar, serializa os valores preenchidos na URL via `URLSearchParams` (ex.: `/juros-compostos/?inicial=5000&mensal=800&taxa=10&periodo=10&unidade=anos`).
   - Copia o link para a área de transferência com feedback visual (*"Link copiado"*).

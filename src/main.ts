@@ -1,10 +1,17 @@
-import { attachCurrencyMask, parseCurrencyInput } from './utils/masks';
+import { attachCurrencyMask, formatCurrencyInputValue, parseCurrencyInput } from './utils/masks';
 import { formatCurrency } from './utils/formatters';
 import { calculateCompoundInterest } from './services/calculator';
 import { chartManager } from './charts/chartManager';
 import { animManager } from './animations/animManager';
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
+import {
+  clearShareParamsFromUrl,
+  readIntParam,
+  readNumberParam,
+  readStringParam,
+  setupShareUrl,
+} from './utils/shareUrl';
 import {
   RateFrequency,
   PeriodType,
@@ -138,6 +145,7 @@ function clearAll(): void {
   animManager.animateReset();
   if (tableBody) tableBody.innerHTML = '';
   chartManager.destroy();
+  clearShareParamsFromUrl();
 }
 
 /**
@@ -232,8 +240,68 @@ function init(): void {
     }
   });
 
-  // 6. Executa a primeira simulação inicial
-  executeSimulation();
+  // 7. Configura Link Compartilhável (Query Params) e hidrata se houver parâmetros na URL
+  const hydratedFromUrl = setupShareUrl({
+    getParams: () => {
+      const input = getFormData();
+      return {
+        inicial: input.initialValue,
+        mensal: input.monthlyDeposit,
+        taxa: input.interestRate,
+        freq: input.rateFrequency,
+        prazo: input.period,
+        un: input.periodType,
+        tabela: currentTableGrouping,
+      };
+    },
+    applyParams: (params) => {
+      const inicial = readNumberParam(params, 'inicial');
+      const mensal = readNumberParam(params, 'mensal');
+      const taxa = readNumberParam(params, 'taxa');
+      const freq = readStringParam(params, 'freq');
+      const prazo = readIntParam(params, 'prazo');
+      const un = readStringParam(params, 'un');
+      const tabela = readStringParam(params, 'tabela');
+
+      let changed = false;
+      if (inicial !== null) {
+        initialValueInput.value = formatCurrencyInputValue(inicial);
+        changed = true;
+      }
+      if (mensal !== null) {
+        monthlyDepositInput.value = formatCurrencyInputValue(mensal);
+        changed = true;
+      }
+      if (taxa !== null) {
+        interestRateInput.value = String(taxa);
+        changed = true;
+      }
+      if (freq === 'monthly' || freq === 'yearly') {
+        rateFrequencySelect.value = freq;
+        changed = true;
+      }
+      if (prazo !== null && prazo > 0) {
+        periodInput.value = String(prazo);
+        changed = true;
+      }
+      if (un === 'months' || un === 'years') {
+        periodTypeSelect.value = un;
+        changed = true;
+      }
+      if (tabela === 'months' || tabela === 'years') {
+        currentTableGrouping = tabela;
+        toggleMonthlyBtn?.classList.toggle('active', tabela === 'months');
+        toggleYearlyBtn?.classList.toggle('active', tabela === 'years');
+      }
+      return changed;
+    },
+    onAfterHydrate: () => executeSimulation(),
+  });
+
+  // 8. Executa a primeira simulação inicial (caso não tenha sido hidratada da URL)
+  if (!hydratedFromUrl) {
+    executeSimulation();
+  }
 }
 
 // Inicializa quando o DOM estiver pronto

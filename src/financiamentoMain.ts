@@ -1,6 +1,13 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
 import {
+  clearShareParamsFromUrl,
+  readIntParam,
+  readNumberParam,
+  readStringParam,
+  setupShareUrl,
+} from './utils/shareUrl';
+import {
   attachCurrencyMask,
   parseCurrencyInput,
   parsePercentageInput,
@@ -275,6 +282,7 @@ function resetForm(): void {
     `;
   }
 
+  clearShareParamsFromUrl();
   setMode('prestacao');
 }
 
@@ -334,6 +342,58 @@ document.addEventListener('DOMContentLoaded', () => {
         chartManager.renderProportionChart(undefined);
       }
     },
+  });
+
+  // Configura Link Compartilhável (Query Params)
+  setupShareUrl({
+    validate: () => {
+      if (!currentResult) {
+        runCalculation();
+      }
+      if (!currentResult) {
+        showError('Preencha 3 campos e calcule o financiamento antes de compartilhar o link.');
+        return false;
+      }
+      return true;
+    },
+    getParams: () => ({
+      modo: currentMode,
+      meses: currentMode === 'meses' ? null : parseIntegerInput(mesesInput.value) || null,
+      juros: currentMode === 'juros' ? null : parsePercentageInput(jurosInput.value) || null,
+      prestacao: currentMode === 'prestacao' ? null : parseCurrencyInput(prestacaoInput.value) || null,
+      financiado: currentMode === 'financiado' ? null : parseCurrencyInput(financiadoInput.value) || null,
+    }),
+    applyParams: (params) => {
+      const modo = readStringParam(params, 'modo') as ModoFinanciamento | null;
+      const meses = readIntParam(params, 'meses');
+      const juros = readNumberParam(params, 'juros');
+      const prestacao = readNumberParam(params, 'prestacao');
+      const financiado = readNumberParam(params, 'financiado');
+
+      let changed = false;
+      if (modo && ['prestacao', 'juros', 'meses', 'financiado'].includes(modo)) {
+        setMode(modo);
+        changed = true;
+      }
+      if (meses !== null && meses > 0) {
+        mesesInput.value = String(meses);
+        changed = true;
+      }
+      if (juros !== null && juros > 0) {
+        jurosInput.value = String(juros).replace('.', ',');
+        changed = true;
+      }
+      if (prestacao !== null && prestacao > 0) {
+        prestacaoInput.value = formatCurrencyInputValue(prestacao);
+        changed = true;
+      }
+      if (financiado !== null && financiado > 0) {
+        financiadoInput.value = formatCurrencyInputValue(financiado);
+        changed = true;
+      }
+      return changed;
+    },
+    onAfterHydrate: () => runCalculation(),
   });
 
   // Escuta alteração de tema para redesenhar o gráfico com as cores adequadas
