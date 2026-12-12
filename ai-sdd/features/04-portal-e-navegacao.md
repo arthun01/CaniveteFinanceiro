@@ -30,11 +30,12 @@ Presente em **todas as páginas** do projeto (`index.html` e subpáginas):
 - Drawer deslizante que lista todas as ferramentas, atalho para apoiar o projeto e link externo.
 - Fecha automaticamente ao clicar em qualquer link interno ou no backdrop.
 
-### 2.3 Grid de Ferramentas do Portal (`.portal-tools-grid`)
-Cards ricos no `index.html`:
-- **Card Juros Compostos:** Ícone de crescimento exponencial, badge "Investimentos", resumo e link direto.
-- **Card Reserva de Emergência:** Ícone de escudo, badge "Segurança Financeira", resumo e link direto.
-- **Card Imposto de Renda:** Ícone de documento fiscal, badge "Tributos", resumo e link direto.
+### 2.3 Hub de Ferramentas do Portal (`.portal-hub` — Command Hub & Palco Canivete)
+> *Refatorado integralmente conforme [`features/10-refatoracao-home.md`](./10-refatoracao-home.md).*
+- **Busca Instantânea & Filtros:** Input com normalização de acentos, atalho `/` no teclado e pills dinâmicos por categoria (`Todas`, `Investimentos`, `Orçamento`, `Crédito & Negócios`).
+- **Desktop (`> 900px`):** Split-view de altura contida (`clamp(445px, 60vh, 520px)`) com trilho numerado scrollável à esquerda (`.tool-rail`) e **Palco Protagonista** dinâmico à direita (`.portal-stage`) exibindo mini-previews visuais SVG/CSS, destaques e CTA direto.
+- **Mobile (`<= 900px`):** Acesso direto em 1 toque na Home com busca e filtros *sticky* e lista compacta unificada (substituindo o antigo banner do menu).
+- **Linha Discreta de Confiança (`.portal-trust-strip`):** Substitui os 3 cards de vantagens por uma linha única e enxuta acima do rodapé.
 
 ---
 
