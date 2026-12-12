@@ -22,6 +22,7 @@
 | **[`03-guia-criacao-novas-features.md`](./03-guia-criacao-novas-features.md)** | **Checklist passo a passo** para implementar uma nova calculadora do zero até o deploy. | **Sempre que for criar uma nova funcionalidade.** |
 | **[`04-padroes-de-codigo.md`](./04-padroes-de-codigo.md)** | Padrões de código TypeScript: motores matemáticos puros, máscaras monetárias, ciclo de vida do Chart.js e acessibilidade. | Ao programar serviços, controladores e manipulação de DOM. |
 | **[`roadmap-backlog.md`](./roadmap-backlog.md)** | Ideias e especificações prévias de calculadoras futuras (SAC x Price, CLT x PJ, CDB x LCI/LCA, FIRE). | Ao escolher a próxima funcionalidade a ser implementada. |
+| **[`backlog-ideias.md`](./backlog-ideias.md)** | **Backlog priorizado (P0 a P3)** de evoluções de plataforma (PDF em todas, Link compartilhável) e novas calculadoras. | **Ao planejar os próximos ciclos de desenvolvimento.** |
 
 ---
 
