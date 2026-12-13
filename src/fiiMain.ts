@@ -2,6 +2,7 @@ import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
 import { setupShareCardImage } from './utils/shareCardImage';
 import { setupScenarioCompare, type ScenarioCompareController } from './utils/scenarioCompare';
+import { setupPresetChips } from './utils/uiPolish';
 import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
@@ -349,6 +350,55 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     },
   });
+
+  // Chips de Exemplos Rápidos (1 clique)
+  setupPresetChips([
+    {
+      label: 'MXRF11 · Base R$ 10',
+      apply: () => {
+        tickerInput.value = 'MXRF11';
+        dyInput.value = '11,5';
+        valorCotaInput.value = formatCurrencyInputValue(10);
+        cotasIniciaisInput.value = '50';
+        cotasMensaisInput.value = '20';
+        if (prazoSelect) prazoSelect.value = '24';
+        if (badgePrazo) badgePrazo.textContent = '24 Meses';
+        dySliderCtrl?.syncFromInput();
+        cotasMensaisSliderCtrl?.syncFromInput();
+        runCalculation();
+      },
+    },
+    {
+      label: 'HGLG11 · Logística',
+      apply: () => {
+        tickerInput.value = 'HGLG11';
+        dyInput.value = '9,2';
+        valorCotaInput.value = formatCurrencyInputValue(158);
+        cotasIniciaisInput.value = '15';
+        cotasMensaisInput.value = '3';
+        if (prazoSelect) prazoSelect.value = '36';
+        if (badgePrazo) badgePrazo.textContent = '36 Meses';
+        dySliderCtrl?.syncFromInput();
+        cotasMensaisSliderCtrl?.syncFromInput();
+        runCalculation();
+      },
+    },
+    {
+      label: 'Bola de Neve · 60 meses',
+      apply: () => {
+        tickerInput.value = 'KNCR11';
+        dyInput.value = '12,4';
+        valorCotaInput.value = formatCurrencyInputValue(102);
+        cotasIniciaisInput.value = '30';
+        cotasMensaisInput.value = '5';
+        if (prazoSelect) prazoSelect.value = '60';
+        if (badgePrazo) badgePrazo.textContent = '60 Meses';
+        dySliderCtrl?.syncFromInput();
+        cotasMensaisSliderCtrl?.syncFromInput();
+        runCalculation();
+      },
+    },
+  ]);
 
   // Re-renderizar gráfico se alternar Dark/Light mode
   const observer = new MutationObserver(() => {

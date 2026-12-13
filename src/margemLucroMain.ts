@@ -1,6 +1,7 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
 import { setupShareCardImage } from './utils/shareCardImage';
+import { setupPresetChips } from './utils/uiPolish';
 import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
@@ -611,6 +612,41 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     },
   });
+
+  // Chips de Exemplos Rápidos (1 clique)
+  setupPresetChips([
+    {
+      label: 'Produto R$ 45 → R$ 99',
+      apply: () => {
+        setMode('venda');
+        qtdInput.value = '10';
+        custoInput.value = formatCurrencyInputValue(45);
+        vendaInput.value = formatCurrencyInputValue(99);
+        runCalculation();
+      },
+    },
+    {
+      label: 'Meta 40% de Margem',
+      apply: () => {
+        setMode('margem');
+        qtdInput.value = '1';
+        custoInput.value = formatCurrencyInputValue(60);
+        pctInput.value = '40';
+        pctSliderCtrl?.syncFromInput();
+        runCalculation();
+      },
+    },
+    {
+      label: 'Simular Prejuízo',
+      apply: () => {
+        setMode('venda');
+        qtdInput.value = '5';
+        custoInput.value = formatCurrencyInputValue(80);
+        vendaInput.value = formatCurrencyInputValue(65);
+        runCalculation();
+      },
+    },
+  ]);
 
   // Configura Link Compartilhável (Query Params)
   setupShareUrl({

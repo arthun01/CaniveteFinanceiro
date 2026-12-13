@@ -7,6 +7,7 @@ import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
 import { setupShareCardImage } from './utils/shareCardImage';
 import { setupScenarioCompare, type ScenarioCompareController } from './utils/scenarioCompare';
+import { setupPresetChips } from './utils/uiPolish';
 import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
@@ -381,6 +382,49 @@ function init(): void {
       };
     },
   });
+
+  // 5d. Chips de Exemplos Rápidos (1 clique)
+  setupPresetChips([
+    {
+      label: 'R$ 500/mês · 10 anos',
+      apply: () => {
+        initialValueInput.value = formatCurrencyInputValue(1000);
+        monthlyDepositInput.value = formatCurrencyInputValue(500);
+        interestRateInput.value = '12';
+        rateFrequencySelect.value = 'yearly';
+        periodInput.value = '10';
+        periodTypeSelect.value = 'years';
+        syncSliders();
+        executeSimulation();
+      },
+    },
+    {
+      label: 'Rumo ao 1º Milhão',
+      apply: () => {
+        initialValueInput.value = formatCurrencyInputValue(10000);
+        monthlyDepositInput.value = formatCurrencyInputValue(1500);
+        interestRateInput.value = '12';
+        rateFrequencySelect.value = 'yearly';
+        periodInput.value = '18';
+        periodTypeSelect.value = 'years';
+        syncSliders();
+        executeSimulation();
+      },
+    },
+    {
+      label: 'Longo Prazo · 30 anos',
+      apply: () => {
+        initialValueInput.value = formatCurrencyInputValue(5000);
+        monthlyDepositInput.value = formatCurrencyInputValue(1000);
+        interestRateInput.value = '11';
+        rateFrequencySelect.value = 'yearly';
+        periodInput.value = '30';
+        periodTypeSelect.value = 'years';
+        syncSliders();
+        executeSimulation();
+      },
+    },
+  ]);
 
   // 6. Redesenha gráficos ao alternar o tema
   window.addEventListener('theme-changed', () => {

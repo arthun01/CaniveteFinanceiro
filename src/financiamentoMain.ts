@@ -2,6 +2,7 @@ import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
 import { setupShareCardImage } from './utils/shareCardImage';
 import { setupScenarioCompare, type ScenarioCompareController } from './utils/scenarioCompare';
+import { setupPresetChips } from './utils/uiPolish';
 import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
@@ -485,6 +486,46 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     },
   });
+
+  // Chips de Exemplos Rápidos (1 clique)
+  setupPresetChips([
+    {
+      label: 'Veículo R$ 60 mil · 48x',
+      apply: () => {
+        setMode('prestacao');
+        financiadoInput.value = formatCurrencyInputValue(60000);
+        mesesInput.value = '48';
+        jurosInput.value = '1,69';
+        mesesSliderCtrl?.syncFromInput();
+        jurosSliderCtrl?.syncFromInput();
+        runCalculation();
+      },
+    },
+    {
+      label: 'Imóvel R$ 300 mil · 240x',
+      apply: () => {
+        setMode('prestacao');
+        financiadoInput.value = formatCurrencyInputValue(300000);
+        mesesInput.value = '240';
+        jurosInput.value = '0,89';
+        mesesSliderCtrl?.syncFromInput();
+        jurosSliderCtrl?.syncFromInput();
+        runCalculation();
+      },
+    },
+    {
+      label: 'Descobrir Juros Embutidos',
+      apply: () => {
+        setMode('juros');
+        financiadoInput.value = formatCurrencyInputValue(20000);
+        mesesInput.value = '24';
+        prestacaoInput.value = formatCurrencyInputValue(1090);
+        mesesSliderCtrl?.syncFromInput();
+        jurosSliderCtrl?.syncFromInput();
+        runCalculation();
+      },
+    },
+  ]);
 
   // Configura Link Compartilhável (Query Params)
   setupShareUrl({

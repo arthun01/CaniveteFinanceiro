@@ -6,6 +6,7 @@ import { reservaAnimManager } from './animations/reservaAnimManager';
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
 import { setupShareCardImage } from './utils/shareCardImage';
+import { setupPresetChips } from './utils/uiPolish';
 import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
@@ -291,6 +292,46 @@ function init(): void {
   };
 
   salaryInput.addEventListener('change', syncSavingsSlider);
+
+  // Chips de Exemplos Rápidos (1 clique)
+  setupPresetChips([
+    {
+      label: 'CLT · Custo R$ 3.500',
+      apply: () => {
+        workModelSelect.value = 'clt';
+        salaryInput.value = formatCurrencyInputValue(5000);
+        expensesInput.value = formatCurrencyInputValue(3500);
+        savingsInput.value = formatCurrencyInputValue(1000);
+        currentSavingsInput.value = formatCurrencyInputValue(2000);
+        syncSavingsSlider();
+        executeSimulation();
+      },
+    },
+    {
+      label: 'Autônomo · Custo R$ 5.000',
+      apply: () => {
+        workModelSelect.value = 'autonomo';
+        salaryInput.value = formatCurrencyInputValue(8000);
+        expensesInput.value = formatCurrencyInputValue(5000);
+        savingsInput.value = formatCurrencyInputValue(1800);
+        currentSavingsInput.value = formatCurrencyInputValue(5000);
+        syncSavingsSlider();
+        executeSimulation();
+      },
+    },
+    {
+      label: 'Servidor · Custo R$ 4.000',
+      apply: () => {
+        workModelSelect.value = 'servidor_publico';
+        salaryInput.value = formatCurrencyInputValue(6500);
+        expensesInput.value = formatCurrencyInputValue(4000);
+        savingsInput.value = formatCurrencyInputValue(1500);
+        currentSavingsInput.value = formatCurrencyInputValue(0);
+        syncSavingsSlider();
+        executeSimulation();
+      },
+    },
+  ]);
 
   // Configura Link Compartilhável (Query Params)
   const hydratedFromUrl = setupShareUrl({

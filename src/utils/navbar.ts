@@ -2,6 +2,7 @@
  * Gerenciador de Navegação: Menu Hambúrguer Mobile, Dark Mode e Command Palette Global
  */
 import { setupCommandPalette } from './commandPalette';
+import { setupGlobalUiPolish } from './uiPolish';
 
 export type Theme = 'light' | 'dark';
 
@@ -229,4 +230,7 @@ export function setupNavbar(): void {
 
   // 4. Command Palette Global (Ctrl+K / ⌘K)
   setupCommandPalette();
+
+  // 5. Polimentos Visuais Globais (Sticky Glass Navbar, Breadcrumb, Menu Exportar, Scroll Shadows)
+  setupGlobalUiPolish();
 }

@@ -1,6 +1,7 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
 import { setupShareCardImage } from './utils/shareCardImage';
+import { setupPresetChips } from './utils/uiPolish';
 import {
   clearShareParamsFromUrl,
   readIntParam,
@@ -322,6 +323,43 @@ function init(): void {
 
   // Inicializa animações de entrada
   impostoRendaAnimManager.initEntranceAnimations();
+
+  // Chips de Exemplos Rápidos (1 clique)
+  setupPresetChips([
+    {
+      label: 'Salário R$ 4.500',
+      apply: () => {
+        grossSalaryInput.value = formatCurrencyInputValue(4500);
+        dependentsInput.value = '0';
+        educationInput.value = formatCurrencyInputValue(0);
+        alimonyInput.value = formatCurrencyInputValue(0);
+        medicalInput.value = formatCurrencyInputValue(0);
+        executeSimulation(true);
+      },
+    },
+    {
+      label: 'Salário R$ 7.500 + 1 dep.',
+      apply: () => {
+        grossSalaryInput.value = formatCurrencyInputValue(7500);
+        dependentsInput.value = '1';
+        educationInput.value = formatCurrencyInputValue(0);
+        alimonyInput.value = formatCurrencyInputValue(0);
+        medicalInput.value = formatCurrencyInputValue(0);
+        executeSimulation(true);
+      },
+    },
+    {
+      label: 'Salário R$ 15.000 + 2 dep.',
+      apply: () => {
+        grossSalaryInput.value = formatCurrencyInputValue(15000);
+        dependentsInput.value = '2';
+        educationInput.value = formatCurrencyInputValue(0);
+        alimonyInput.value = formatCurrencyInputValue(0);
+        medicalInput.value = formatCurrencyInputValue(450);
+        executeSimulation(true);
+      },
+    },
+  ]);
 
   // Configura Link Compartilhável (Query Params)
   const hydratedFromUrl = setupShareUrl({
