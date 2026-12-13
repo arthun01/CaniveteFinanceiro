@@ -118,34 +118,32 @@ export default defineConfig({
 
 ## Passo 5: Criar o Controlador de Tela (`src/<feature>Main.ts`)
 Conecta os eventos da página ao motor matemático:
-1. Importe `initNavbar` de `./utils/navbar`.
-2. Importe formatadores de `./utils/formatters` (`formatCurrency`, `parseCurrency`, etc.).
+1. Importe `setupNavbar` de `./utils/navbar` (ativa automaticamente tema circular, menu mobile, modal Pix, Command Palette `Ctrl+K`, sticky glass navbar, breadcrumb, menu `Compartilhar / Exportar ▾` e scroll fade das tabelas).
+2. Importe formatadores de `./utils/formatters` (`formatCurrency`, `formatPercent`, etc.) e máscaras de `./utils/masks`.
 3. Aplique máscaras de digitação em tempo real em inputs monetários.
-4. Execute o cálculo inicial com dados de exemplo pré-preenchidos.
-5. Adicione listener de `submit` ou `click` no botão Calcular para atualizar a tela.
-6. Adicione listener no botão Limpar para restaurar os campos.
-7. Conecte a **Exportação em PDF Executivo** importando `setupPdfExport` de `./utils/pdfExport` (e adicione o botão `#btn-export-pdf` em `.form-actions`), conforme [`features/11-exportacao-pdf-unificada.md`](./features/11-exportacao-pdf-unificada.md).
-8. Conecte o **Link Compartilhável via URL** importando `setupShareUrl` e `clearShareParamsFromUrl` de `./utils/shareUrl` (e adicione o botão `#btn-share-link` em `.form-actions`), conforme [`features/12-link-compartilhavel.md`](./features/12-link-compartilhavel.md).
+4. Conecte os botões de saída padrão em `.form-actions` (serão agrupados automaticamente no popover `Compartilhar / Exportar ▾`):
+   - **Link Compartilhável (`#btn-share-link`):** `setupShareUrl` e `clearShareParamsFromUrl` de `./utils/shareUrl` ([`features/12-link-compartilhavel.md`](./features/12-link-compartilhavel.md)).
+   - **Imagem Resumo PNG (`#btn-share-card`):** `setupShareCardImage` de `./utils/shareCardImage` ([`features/13-evolucao-ux-ui-onda-p1.md`](./features/13-evolucao-ux-ui-onda-p1.md)).
+   - **PDF Executivo A4 (`#btn-export-pdf`):** `setupPdfExport` de `./utils/pdfExport` ([`features/11-exportacao-pdf-unificada.md`](./features/11-exportacao-pdf-unificada.md)).
+5. Adicione 2 a 3 cenários prontos em 1 clique usando `setupPresetChips` de `./utils/uiPolish`.
+6. Para campos de experimentação contínua (taxas, prazos, aportes, percentuais), integre `bindTactileSlider` de `./utils/tactileSlider` passando `instant = true` para o `ChartManager`.
+7. Para simuladores de projeção, integre `setupScenarioCompare` de `./utils/scenarioCompare` para habilitar o modo **Comparar Cenário A vs. B**.
 
 ---
 
 ## Passo 6: Gráficos Chart.js (Se Aplicável)
 Se a ferramenta incluir gráficos:
 - Crie `src/charts/<feature>ChartManager.ts`.
-- Mantenha referência da instância do gráfico e chame `.destroy()` antes de recriar.
-- Leia cores dinamicamente das variáveis CSS ou use o helper de tema para atualizar quando o usuário alternar Dark/Light mode.
+- Aceite `instant = false` no método de atualização (`animation: forceLight || instant ? false : undefined`) para evitar *flickering* ao arrastar sliders a 60fps.
+- Exponha `renderChartsForPrint(...)` em paleta clara para captura PNG nítida na exportação A4.
+- Leia cores dinamicamente das variáveis CSS e atualize ao escutar o evento `theme-changed`.
 
 ---
 
-## Passo 7: Sincronizar o Navbar em Todas as Páginas
-Atualize o menu desktop e o menu gaveta mobile em:
-1. `index.html` (Portal)
-2. `juros-compostos/index.html`
-3. `reserva-emergencia/index.html`
-4. `imposto-de-renda/index.html`
-5. A nova página recém-criada
-
-Garanta que a classe `.active` esteja aplicada apenas no link da página atual.
+## Passo 7: Sincronizar o Navbar (`src/partials/navbar.html` + `vite.config.ts`)
+O projeto utiliza injeção de partials via plugin Vite (`<include-navbar />` e `<include-footer />`):
+1. Adicione o link da nova calculadora uma única vez em `src/partials/navbar.html` com `href="{{root}}/<slug>/"`, `class="mobile-nav-link {{active-<slug>}}"` e `data-nav="<slug>"`.
+2. Registre a detecção de `activePage` para `<slug>` em `vite.config.ts` (o breadcrumb, a marcação `.active` e a Command Palette passam a reconhecer a página automaticamente).
 
 ---
 

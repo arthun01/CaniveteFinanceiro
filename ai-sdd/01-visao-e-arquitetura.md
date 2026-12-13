@@ -68,18 +68,40 @@ calculadora_juros_compostos/
 │   └── index.html              # Markup semântico da página da calculadora
 │
 ├── src/
+│   ├── partials/               # Partials HTML injetados via plugin Vite
+│   │   ├── navbar.html         # Barra superior global, gatilho Ctrl+K e menu mobile
+│   │   └── footer.html         # Rodapé global e modal "Apoie o Projeto" (Pix)
+│   │
+│   ├── data/                   # Catálogos tipados de produto
+│   │   └── portalTools.ts      # Metadados, keywords e mini-previews das 7 ferramentas
+│   │
 │   ├── types/                  # Interfaces e tipos do TypeScript por domínio
 │   │   ├── finance.ts          # Tipos de juros compostos
 │   │   ├── reserva.ts          # Tipos de reserva de emergência
-│   │   └── impostoRenda.ts     # Tipos de imposto de renda
+│   │   ├── impostoRenda.ts     # Tipos de imposto de renda
+│   │   ├── fii.ts              # Tipos de fundos imobiliários
+│   │   ├── financiamento.ts    # Tipos de financiamento Price
+│   │   ├── margemLucro.ts      # Tipos de margem de lucro e markup
+│   │   └── regra503020.ts      # Tipos da regra 50/30/20
 │   │
 │   ├── services/               # LÓGICA PURA — Regras matemáticas sem DOM
 │   │   ├── calculator.ts       # Motor de juros compostos
 │   │   ├── reservaCalculator.ts# Motor de reserva
-│   │   └── impostoRendaCalculator.ts # Motor de INSS e IRRF
+│   │   ├── impostoRendaCalculator.ts # Motor de INSS e IRRF
+│   │   ├── fiiCalculator.ts    # Motor de FIIs e Magic Number
+│   │   ├── financiamentoCalculator.ts # Motor Tabela Price (Banco Central)
+│   │   ├── margemLucroCalculator.ts # Motor de margem/markup e sensibilidade
+│   │   └── regra503020Calculator.ts # Motor de orçamento 50/30/20
 │   │
 │   ├── utils/                  # Utilitários globais reutilizáveis
-│   │   ├── navbar.ts           # Orquestrador da navbar, mobile menu e modal apoie
+│   │   ├── navbar.ts           # Navbar, tema circular (View Transitions), menu mobile e Pix
+│   │   ├── commandPalette.ts   # Command Palette global (Ctrl+K / ⌘K) em glassmorphism
+│   │   ├── uiPolish.ts         # Sticky glass navbar, breadcrumb, menu exportar, presets e scroll fade
+│   │   ├── pdfExport.ts        # Exportação executiva em PDF A4 unificada
+│   │   ├── shareUrl.ts         # Link compartilhável via Query Params + toast
+│   │   ├── shareCardImage.ts   # Gerador local em <canvas> de PNG 1:1 (WhatsApp) e 9:16 (Stories)
+│   │   ├── tactileSlider.ts    # Sliders táteis bidirecionais a 60fps (rAF)
+│   │   ├── scenarioCompare.ts  # Comparador ao vivo Cenário A vs. B com deltas semânticos
 │   │   ├── formatters.ts       # Formatador de BRL, percentuais e períodos
 │   │   └── masks.ts            # Máscaras de digitação em tempo real (R$, %, número)
 │   │

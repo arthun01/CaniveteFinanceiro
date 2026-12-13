@@ -115,6 +115,7 @@
 
 ### 9. Modo "Comparar Cenário A vs. B" com Delta Visual ao Vivo *(Concluído)*
 - **Status Atual:** Implementado via utilitário reutilizável [`src/utils/scenarioCompare.ts`](../src/utils/scenarioCompare.ts), estilização Light/Dark em [`src/styles/components.css`](../src/styles/components.css), integração nos 3 simuladores de projeção (`juros-compostos`, `financiamento`, `fundos-imobiliarios`) e atalho contextual na Command Palette (`Ctrl+K`). Exibe deltas numéricos e percentuais em tempo real (60fps com sliders) e polaridade semântica inteligente (ex.: menos juros no Financiamento = verde positivo).
+- **Pacote Complementar de Polimento Visual Global *(Concluído)*:** Documentado em [`features/13-evolucao-ux-ui-onda-p1.md`](./features/13-evolucao-ux-ui-onda-p1.md) — inclui menu compacto `Compartilhar / Exportar ▾`, chips de *Exemplos Rápidos* em 1 clique, breadcrumb nas 7 subpáginas, navbar sticky translúcida, sufixos sem quebra de linha, KPI cards uniformes e scroll fade lateral em tabelas mobile (`src/utils/uiPolish.ts`).
 - **Onde atua:** Simuladores de projeção (`juros-compostos`, `financiamento`, `fundos-imobiliarios`).
 - **Proposta:**
   - Botão discreto **"Fixar Cenário A"** que congela os KPIs atuais em memória local como referência e libera o usuário para alterar aportes, taxa ou prazo no **Cenário B**.

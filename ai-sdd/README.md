@@ -42,6 +42,7 @@ Documentações completas das ferramentas atualmente em produção:
 - **[`features/10-refatoracao-home.md`](./features/10-refatoracao-home.md):** Refatoração visual da Home (`index.html`) para o modelo híbrido **Command Hub + Palco Interativo "Canivete"**, com busca instantânea, filtros por categoria, mini-previews visuais, escalabilidade para 20+ ferramentas e experiência mobile direta em 1 toque.
 - **[`features/11-exportacao-pdf-unificada.md`](./features/11-exportacao-pdf-unificada.md):** Padronização da **Exportação em PDF Executivo (A4 Nativo)** em todas as 7 calculadoras via `src/utils/pdfExport.ts`, snapshots nítidos dos gráficos Chart.js em modo claro e folha de estilos `@media print` unificada.
 - **[`features/12-link-compartilhavel.md`](./features/12-link-compartilhavel.md):** **Link Compartilhável de Simulação via Query Params** em todas as 7 calculadoras (`src/utils/shareUrl.ts`), com hidratação automática na abertura, limpeza da URL ao resetar e canonical SEO preservada.
+- **[`features/13-evolucao-ux-ui-onda-p1.md`](./features/13-evolucao-ux-ui-onda-p1.md):** **Onda P1 de UX/UI + Polimento Visual Global** — Palco animado + spotlight, transição circular de tema + dot-grid, micro-interações de marca, sliders táteis 60fps (`tactileSlider.ts`), Command Palette global `Ctrl+K` (`commandPalette.ts`), Card Resumo PNG para WhatsApp/Stories (`shareCardImage.ts`), Comparador Cenário A vs. B (`scenarioCompare.ts`) e Polimento Global (`uiPolish.ts`: menu exportar, sticky glass navbar, breadcrumb, presets e scroll fade).
 
 ---
 

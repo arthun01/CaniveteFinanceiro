@@ -147,6 +147,19 @@ Exibição dos valores calculados:
 - Backdrop com desfoque: `background: rgba(16, 45, 40, 0.55); backdrop-filter: blur(6px);`.
 - Fechamento nativo por clique no backdrop ou tecla ESC via script unificado `navbar.ts`.
 
+### 3.8 Padrões da Onda P1 & Polimento Global (`components.css` + `src/utils/`)
+- **Navbar Sticky Translúcida (`.navbar-wrapper.is-scrolled .navbar`):** fixa no topo com `backdrop-filter: blur(16px)` ao rolar (`scrollY > 18`), oculta na impressão.
+- **Transição Circular de Tema + Textura Dot-Grid:** alternância via `document.startViewTransition` (`clip-path: circle(...)`) e fundo editorial `body::before` (respeita `prefers-reduced-motion` e oculto em `@media print`).
+- **Breadcrumb Minimalista (`.page-breadcrumb`):** injetado automaticamente acima do Hero das subpáginas (`Início / Categoria / Calculadora`).
+- **Sliders Táteis 60fps (`.tactile-slider-wrap`, `.tactile-slider`):** trilha preenchida dinâmica via `--slider-pct`, verde floresta no Light Mode e `--lime` no Dark Mode.
+- **Chips de Exemplos Rápidos (`.preset-chips-bar`, `.preset-chip`):** pílulas de 1 clique acima de `.form-actions` para demonstrar a calculadora preenchida instantaneamente.
+- **Menu Compacto de Saída (`.action-dropdown`):** agrupa `Copiar Link`, `Imagem PNG` e `Exportar PDF` em popover translúcido preservando os IDs originais (`#btn-share-link`, `#btn-share-card`, `#btn-export-pdf`).
+- **Command Palette Global (`.cmd-palette-backdrop`, `.cmd-palette-modal`):** modal glassmorphism `Ctrl+K` / `⌘K` com borda gradiente mascarada em Dark Mode e busca sem acentos.
+- **Modal de Card PNG Local (`.share-card-backdrop`, `.share-card-modal`):** pré-visualização e exportação de cartões `1080×1080` (WhatsApp/Feed) e `1080×1920` (Stories) desenhados em `<canvas>`.
+- **Comparador Cenário A vs. B (`.scenario-bar`, `.kpi-delta-badge`):** barra discreta no topo dos resultados + badges de delta ao vivo (`.is-positive`, `.is-negative`, `.is-neutral`, `.is-same`) com contraste calibrado também sobre cards protagonistas escuros.
+- **Scroll Fade em Tabelas (`.table-scroll-frame.has-scroll-right` / `.has-scroll-left`):** degradê lateral sutil indicando colunas roláveis no mobile.
+- **Sufixos de Input (`.input-suffix`):** sempre em linha única (`white-space: nowrap; flex-shrink: 0;`).
+
 ---
 
 ## 4. 📱 Estratégia de Responsividade (Mobile-First)
