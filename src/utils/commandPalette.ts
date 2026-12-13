@@ -28,6 +28,7 @@ const TOOL_ICONS: Record<string, string> = {
 const ACTION_ICONS = {
   pdf: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`,
   image: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`,
+  compare: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="17" x2="12" y2="22"></line><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"></path></svg>`,
   share: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>`,
   clear: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`,
   themeDark: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`,
@@ -231,6 +232,48 @@ export function setupCommandPalette(): void {
         run: () => {
           closePalette();
           window.setTimeout(() => shareCardBtn.click(), 50);
+        },
+      });
+    }
+
+    const pinScenarioBtn = document.getElementById('btn-pin-scenario') as HTMLButtonElement | null;
+    const clearScenarioBtn = document.getElementById('btn-clear-scenario') as HTMLButtonElement | null;
+    if (pinScenarioBtn && !pinScenarioBtn.hidden) {
+      const title = 'Fixar Cenário A para Comparação';
+      const subtitle = 'Congelar os resultados atuais e comparar deltas ao vivo no Cenário B';
+      items.push({
+        id: 'action-pin-scenario',
+        group: 'acoes',
+        title,
+        subtitle,
+        badge: 'A vs. B',
+        iconSvg: ACTION_ICONS.compare,
+        titleNorm: normalizeText(title),
+        searchText: normalizeText(
+          `${title} ${subtitle} comparar cenario a b fixar delta diferenca referencia`
+        ),
+        run: () => {
+          closePalette();
+          pinScenarioBtn.click();
+        },
+      });
+    } else if (clearScenarioBtn && !clearScenarioBtn.hidden) {
+      const title = 'Encerrar Comparação Cenário A vs. B';
+      const subtitle = 'Desfixar o Cenário A e ocultar os badges de diferença';
+      items.push({
+        id: 'action-clear-scenario',
+        group: 'acoes',
+        title,
+        subtitle,
+        badge: 'A vs. B',
+        iconSvg: ACTION_ICONS.compare,
+        titleNorm: normalizeText(title),
+        searchText: normalizeText(
+          `${title} ${subtitle} comparar cenario a b encerrar limpar desfixar`
+        ),
+        run: () => {
+          closePalette();
+          clearScenarioBtn.click();
         },
       });
     }

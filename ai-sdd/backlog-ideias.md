@@ -17,7 +17,7 @@
 | **P1 — Alta (UX/UI)** | 6 | ~~Sliders Táteis com Cálculo "Ao Vivo" (Live Feedback)~~ *(Concluído)* | Design & UX | Médio | Muito Alto (Uso) |
 | **P1 — Alta (UX/UI)** | 7 | ~~Command Palette Global (`Ctrl+K` / `⌘K`) em Todas as Páginas~~ *(Concluído)* | Design & UX | Médio | Muito Alto (App Feel) |
 | **P1 — Alta (UX/UI)** | 8 | ~~Card Resumo em PNG para WhatsApp / Stories (Canvas Local)~~ *(Concluído)* | Design & UX | Médio | Muito Alto (Viral) |
-| **P1 — Alta (UX/UI)** | 9 | Modo "Comparar Cenário A vs. B" com Delta Visual ao Vivo | Design & UX | Médio | Muito Alto (Decisão) |
+| **P1 — Alta (UX/UI)** | 9 | ~~Modo "Comparar Cenário A vs. B" com Delta Visual ao Vivo~~ *(Concluído)* | Design & UX | Médio | Muito Alto (Decisão) |
 | **P2 — Expansão** | 10 | Comparador CLT vs. PJ | Nova Calculadora | Alto | Muito Alto (SEO) |
 | **P2 — Expansão** | 11 | Comparador Renda Fixa (CDB vs. LCI/LCA) | Nova Calculadora | Baixo | Alto (SEO) |
 | **P2 — Expansão** | 12 | Amortização Extraordinária & SAC vs. Price | Evolução | Médio | Alto |
@@ -113,7 +113,8 @@
 
 ---
 
-### 9. Modo "Comparar Cenário A vs. B" com Delta Visual ao Vivo
+### 9. Modo "Comparar Cenário A vs. B" com Delta Visual ao Vivo *(Concluído)*
+- **Status Atual:** Implementado via utilitário reutilizável [`src/utils/scenarioCompare.ts`](../src/utils/scenarioCompare.ts), estilização Light/Dark em [`src/styles/components.css`](../src/styles/components.css), integração nos 3 simuladores de projeção (`juros-compostos`, `financiamento`, `fundos-imobiliarios`) e atalho contextual na Command Palette (`Ctrl+K`). Exibe deltas numéricos e percentuais em tempo real (60fps com sliders) e polaridade semântica inteligente (ex.: menos juros no Financiamento = verde positivo).
 - **Onde atua:** Simuladores de projeção (`juros-compostos`, `financiamento`, `fundos-imobiliarios`).
 - **Proposta:**
   - Botão discreto **"Fixar Cenário A"** que congela os KPIs atuais em memória local como referência e libera o usuário para alterar aportes, taxa ou prazo no **Cenário B**.

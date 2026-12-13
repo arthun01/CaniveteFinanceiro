@@ -1,6 +1,7 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
 import { setupShareCardImage } from './utils/shareCardImage';
+import { setupScenarioCompare, type ScenarioCompareController } from './utils/scenarioCompare';
 import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
@@ -46,6 +47,7 @@ const subtextCotasRendimento = document.getElementById('kpi-cotas-sub') as HTMLE
 let currentResult: FiiResult | null = null;
 let dySliderCtrl: TactileSliderController | null = null;
 let cotasMensaisSliderCtrl: TactileSliderController | null = null;
+let scenarioCompare: ScenarioCompareController | null = null;
 
 function getInputs(): FiiInput {
   const ticker = tickerInput.value.trim() || 'FII';
@@ -157,6 +159,9 @@ function updateUI(result: FiiResult, instant = false): void {
 
   // 4. Renderiza Tabela de evolução
   renderTable(result);
+
+  // 5. Atualiza deltas de comparação Cenário A vs. B ao vivo
+  scenarioCompare?.update();
 }
 
 function runCalculation(instant = false): void {
@@ -178,6 +183,7 @@ function resetForm(): void {
   cotasMensaisSliderCtrl?.syncFromInput();
 
   clearShareParamsFromUrl();
+  scenarioCompare?.clear();
   runCalculation();
 }
 
@@ -300,6 +306,46 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
         paramsLine: `${currentResult.ticker.toUpperCase()} • Cota: ${formatCurrency(inputs.valorCota)} • DY: ${inputs.dividendYieldAnual}% a.a. • Prazo: ${inputs.prazoMeses} meses`,
         fileSlug: 'fundos-imobiliarios',
+      };
+    },
+  });
+
+  // Configura Comparador Cenário A vs. B com Delta Visual ao Vivo
+  scenarioCompare = setupScenarioCompare({
+    ensureCalculated: () => {
+      if (!currentResult) runCalculation();
+    },
+    getSnapshot: () => {
+      if (!currentResult) return null;
+      const inputs = getInputs();
+      return {
+        summary: `${currentResult.ticker.toUpperCase()} • Cota ${formatCurrency(inputs.valorCota)} • DY ${inputs.dividendYieldAnual}% a.a. • +${inputs.cotasAporteMensal} cotas/mês (${inputs.prazoMeses}m)`,
+        metrics: [
+          {
+            elementId: 'kpi-patrimonio',
+            value: currentResult.patrimonioFinal,
+            format: 'currency',
+            betterWhen: 'higher',
+          },
+          {
+            elementId: 'kpi-rendimento-mensal',
+            value: currentResult.rendimentoMensalFinal,
+            format: 'currencyPerMonth',
+            betterWhen: 'higher',
+          },
+          {
+            elementId: 'kpi-cotas-rendimento',
+            value: currentResult.cotasReinvestidas,
+            format: 'quotas',
+            betterWhen: 'higher',
+          },
+          {
+            elementId: 'kpi-magic-number',
+            value: currentResult.magicNumber,
+            format: 'quotas',
+            betterWhen: 'lower',
+          },
+        ],
       };
     },
   });

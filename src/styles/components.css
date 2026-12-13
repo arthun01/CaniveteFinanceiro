@@ -725,6 +725,255 @@
   }
 }
 
+/* =========================================================================
+   MODO COMPARAR CENÁRIO A vs. B (Barra Discreta + Badges de Delta ao Vivo)
+   ========================================================================= */
+.scenario-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: var(--card-bg);
+  border: 1px dashed var(--line);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scenario-bar.is-active {
+  border-style: solid;
+  border-color: rgba(24, 63, 53, 0.28);
+  background: linear-gradient(135deg, rgba(215, 245, 139, 0.22), rgba(24, 63, 53, 0.04));
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .scenario-bar {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+[data-theme="dark"] .scenario-bar.is-active {
+  border-color: rgba(215, 245, 139, 0.34);
+  background: linear-gradient(135deg, rgba(215, 245, 139, 0.11), rgba(24, 63, 53, 0.16));
+}
+
+.scenario-bar-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.scenario-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--card-bg-daily);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.scenario-bar.is-active .scenario-pill {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--lime);
+}
+
+[data-theme="dark"] .scenario-bar.is-active .scenario-pill {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #0e1a15;
+}
+
+.scenario-summary {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.scenario-bar.is-active .scenario-summary {
+  color: var(--ink);
+}
+
+.scenario-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.share-card-modal-actions .btn[hidden] {
+  display: none;
+}
+
+.scenario-btn[hidden] {
+  display: none;
+}
+
+.scenario-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card-bg-daily);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+.scenario-btn:hover {
+  background: var(--green-soft);
+  border-color: rgba(24, 63, 53, 0.28);
+  color: var(--green);
+}
+
+.scenario-btn:active {
+  transform: scale(0.97);
+}
+
+.scenario-btn-pin {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.scenario-btn-pin:hover {
+  background: var(--green-2);
+  border-color: var(--green-2);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .scenario-btn-pin {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #0e1a15;
+}
+
+[data-theme="dark"] .scenario-btn-pin:hover {
+  background: #e3f9a8;
+  border-color: #e3f9a8;
+  color: #0e1a15;
+}
+
+[data-theme="dark"] .scenario-btn:not(.scenario-btn-pin):hover {
+  color: var(--lime);
+  border-color: rgba(215, 245, 139, 0.32);
+}
+
+.scenario-btn-ghost {
+  background: transparent;
+}
+
+/* Badges de Delta Ao Vivo nos KPI Cards */
+.kpi-delta-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: -2px;
+  margin-bottom: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.kpi-delta-badge[hidden] {
+  display: none;
+}
+
+.kpi-delta-badge.is-positive {
+  background: rgba(22, 163, 74, 0.12);
+  border-color: rgba(22, 163, 74, 0.24);
+  color: #15803d;
+}
+
+.kpi-delta-badge.is-negative {
+  background: rgba(225, 29, 72, 0.1);
+  border-color: rgba(225, 29, 72, 0.22);
+  color: #be123c;
+}
+
+.kpi-delta-badge.is-neutral,
+.kpi-delta-badge.is-same {
+  background: var(--card-bg-daily);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+[data-theme="dark"] .kpi-delta-badge.is-positive {
+  background: rgba(215, 245, 139, 0.14);
+  border-color: rgba(215, 245, 139, 0.3);
+  color: var(--lime);
+}
+
+[data-theme="dark"] .kpi-delta-badge.is-negative {
+  background: rgba(251, 113, 133, 0.14);
+  border-color: rgba(251, 113, 133, 0.3);
+  color: #fda4af;
+}
+
+/* Contraste aprimorado sobre os cards protagonistas escuros (.kpi-final / .balance-card) */
+.kpi-card.kpi-final .kpi-delta-badge.is-positive,
+.kpi-card.balance-card .kpi-delta-badge.is-positive {
+  background: rgba(215, 245, 139, 0.18);
+  border-color: rgba(215, 245, 139, 0.38);
+  color: #d7f58b;
+}
+
+.kpi-card.kpi-final .kpi-delta-badge.is-negative,
+.kpi-card.balance-card .kpi-delta-badge.is-negative {
+  background: rgba(251, 113, 133, 0.18);
+  border-color: rgba(251, 113, 133, 0.4);
+  color: #fecdd3;
+}
+
+.kpi-card.kpi-final .kpi-delta-badge.is-neutral,
+.kpi-card.kpi-final .kpi-delta-badge.is-same,
+.kpi-card.balance-card .kpi-delta-badge.is-neutral,
+.kpi-card.balance-card .kpi-delta-badge.is-same {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 720px) {
+  .scenario-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .scenario-bar-actions {
+    width: 100%;
+  }
+
+  .scenario-bar-actions .scenario-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
 .btn-donate {
   display: inline-flex;
   align-items: center;
@@ -3864,6 +4113,8 @@ dialog.donate-dialog::backdrop {
   .cmd-palette-backdrop,
   .cmd-trigger-btn,
   .share-card-backdrop,
+  .scenario-bar:not(.is-active),
+  .scenario-bar-actions,
   .education-section {
     display: none !important;
   }

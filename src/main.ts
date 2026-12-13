@@ -6,6 +6,7 @@ import { animManager } from './animations/animManager';
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
 import { setupShareCardImage } from './utils/shareCardImage';
+import { setupScenarioCompare, type ScenarioCompareController } from './utils/scenarioCompare';
 import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
@@ -42,6 +43,7 @@ const tableBody = document.getElementById('table-body') as HTMLTableSectionEleme
 let currentResult: SimulationResult | null = null;
 let currentTableGrouping: TableGrouping = 'months';
 let syncSliders: () => void = () => {};
+let scenarioCompare: ScenarioCompareController | null = null;
 
 /**
  * Renderiza as linhas da tabela de amortização com base no agrupamento (mês ou ano)
@@ -128,6 +130,9 @@ function executeSimulation(instant = false): void {
 
   // Renderiza tabela
   renderTable(currentResult, currentTableGrouping);
+
+  // Atualiza deltas de comparação Cenário A vs. B ao vivo
+  scenarioCompare?.update();
 }
 
 /**
@@ -149,6 +154,7 @@ function clearAll(): void {
   if (tableBody) tableBody.innerHTML = '';
   chartManager.destroy();
   clearShareParamsFromUrl();
+  scenarioCompare?.clear();
   syncSliders();
 }
 
@@ -336,6 +342,42 @@ function init(): void {
         ],
         paramsLine: `Inicial: ${formatCurrency(input.initialValue)} • Aporte: ${formatCurrency(input.monthlyDeposit)}/mês • Taxa: ${input.interestRate}${rateLabel} • ${input.period} ${periodLabel}`,
         fileSlug: 'juros-compostos',
+      };
+    },
+  });
+
+  // 5c. Configura Comparador Cenário A vs. B com Delta Visual ao Vivo
+  scenarioCompare = setupScenarioCompare({
+    ensureCalculated: () => {
+      if (!currentResult) executeSimulation();
+    },
+    getSnapshot: () => {
+      if (!currentResult) return null;
+      const input = getFormData();
+      const rateLabel = input.rateFrequency === 'yearly' ? '% a.a.' : '% a.m.';
+      const periodLabel = input.periodType === 'years' ? 'anos' : 'meses';
+      return {
+        summary: `Inicial ${formatCurrency(input.initialValue)} • Aporte ${formatCurrency(input.monthlyDeposit)}/mês • ${input.interestRate}${rateLabel} • ${input.period} ${periodLabel}`,
+        metrics: [
+          {
+            elementId: 'kpi-invested',
+            value: currentResult.totalInvested,
+            format: 'currency',
+            betterWhen: 'neutral',
+          },
+          {
+            elementId: 'kpi-interest',
+            value: currentResult.totalInterest,
+            format: 'currency',
+            betterWhen: 'higher',
+          },
+          {
+            elementId: 'kpi-final',
+            value: currentResult.totalFinal,
+            format: 'currency',
+            betterWhen: 'higher',
+          },
+        ],
       };
     },
   });

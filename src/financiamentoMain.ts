@@ -1,6 +1,7 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
 import { setupShareCardImage } from './utils/shareCardImage';
+import { setupScenarioCompare, type ScenarioCompareController } from './utils/scenarioCompare';
 import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
@@ -56,6 +57,7 @@ let currentMode: ModoFinanciamento = 'prestacao';
 let currentResult: FinanciamentoResult | null = null;
 let mesesSliderCtrl: TactileSliderController | null = null;
 let jurosSliderCtrl: TactileSliderController | null = null;
+let scenarioCompare: ScenarioCompareController | null = null;
 
 /**
  * Atualiza o estado da interface ao trocar a variável a ser calculada
@@ -243,6 +245,9 @@ function updateUI(result: FinanciamentoResult, instant = false): void {
 
   // 5. Tabela de Amortização Price
   renderTable(result);
+
+  // 6. Atualiza deltas de comparação Cenário A vs. B ao vivo
+  scenarioCompare?.update();
 }
 
 function runCalculation(instant = false, silentErrors = false): void {
@@ -296,6 +301,7 @@ function resetForm(): void {
   }
 
   clearShareParamsFromUrl();
+  scenarioCompare?.clear();
   setMode('prestacao');
   mesesSliderCtrl?.syncFromInput();
   jurosSliderCtrl?.syncFromInput();
@@ -413,6 +419,69 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
         paramsLine: `Financiado: ${formatCurrency(currentResult.valorFinanciado)} • ${currentResult.cronograma.length}x de ${formatCurrency(currentResult.valorPrestacao)} • ${formatPercent(currentResult.taxaJurosMensal, 2)} a.m.`,
         fileSlug: 'financiamento-price',
+      };
+    },
+  });
+
+  // Configura Comparador Cenário A vs. B com Delta Visual ao Vivo
+  scenarioCompare = setupScenarioCompare({
+    validate: () => {
+      if (!currentResult) {
+        runCalculation();
+      }
+      if (!currentResult) {
+        showError('Preencha 3 campos e calcule o financiamento antes de fixar o Cenário A.');
+        return false;
+      }
+      return true;
+    },
+    getSnapshot: () => {
+      if (!currentResult) return null;
+      const destaqueVal =
+        currentMode === 'prestacao'
+          ? currentResult.valorPrestacao
+          : currentMode === 'financiado'
+            ? currentResult.valorFinanciado
+            : currentMode === 'juros'
+              ? currentResult.taxaJurosMensal
+              : currentResult.meses;
+      const destaqueFormat =
+        currentMode === 'prestacao' || currentMode === 'financiado'
+          ? 'currency'
+          : currentMode === 'juros'
+            ? 'percent'
+            : 'months';
+      const destaquePolarity = currentMode === 'financiado' ? 'neutral' : 'lower';
+
+      return {
+        summary: `Financiado ${formatCurrency(currentResult.valorFinanciado)} • ${currentResult.cronograma.length}x de ${formatCurrency(currentResult.valorPrestacao)} • ${formatPercent(currentResult.taxaJurosMensal, 2)} a.m.`,
+        modeKey: currentMode,
+        metrics: [
+          {
+            elementId: 'kpi-resultado',
+            value: destaqueVal,
+            format: destaqueFormat,
+            betterWhen: destaquePolarity,
+          },
+          {
+            elementId: 'kpi-financiado',
+            value: currentResult.valorFinanciado,
+            format: 'currency',
+            betterWhen: 'neutral',
+          },
+          {
+            elementId: 'kpi-total-pago',
+            value: currentResult.totalPago,
+            format: 'currency',
+            betterWhen: 'lower',
+          },
+          {
+            elementId: 'kpi-total-juros',
+            value: currentResult.totalJuros,
+            format: 'currency',
+            betterWhen: 'lower',
+          },
+        ],
       };
     },
   });
