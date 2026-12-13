@@ -11,7 +11,7 @@
 | :--- | :---: | :--- | :--- | :---: | :---: |
 | **P0 — Concluído** | 1 | ~~Padronização da Exportação em PDF (A4 Executivo)~~ *(Concluído)* | Plataforma | Médio | Muito Alto |
 | **P0 — Concluído** | 2 | ~~Link Compartilhável da Simulação (Query Params)~~ *(Concluído)* | Plataforma | Baixo/Médio | Muito Alto |
-| **P1 — Alta (UX/UI)** | 3 | Palco Interativo da Home "Vivo" (Mini-Previews Animados + Spotlight) | Design & UX | Baixo | Muito Alto (Visual) |
+| **P1 — Alta (UX/UI)** | 3 | ~~Palco Interativo da Home "Vivo" (Mini-Previews Animados + Spotlight)~~ *(Concluído)* | Design & UX | Baixo | Muito Alto (Visual) |
 | **P1 — Alta (UX/UI)** | 4 | Transição Circular no Dark/Light Mode + Textura Dot-Grid Editorial | Design & UX | Baixo | Muito Alto (Visual) |
 | **P1 — Alta (UX/UI)** | 5 | Micro-Interações de Marca (Logo "Canivete" Viva + Acabamento Tátil) | Design & UX | Baixo | Alto (Identidade) |
 | **P1 — Alta (UX/UI)** | 6 | Sliders Táteis com Cálculo "Ao Vivo" (Live Feedback) | Design & UX | Médio | Muito Alto (Uso) |
@@ -53,7 +53,8 @@
 
 > **Foco Estratégico Atual:** A base matemática de 7 calculadoras já está sólida e funcional. Esta onda prioriza o **"fator uau" visual e tátil** — como o usuário sente e interage com a plataforma — mantendo leveza, zero poluição visual e respeito total a `prefers-reduced-motion`.
 
-### 3. Palco Interativo da Home "Vivo" (Mini-Previews Animados + Spotlight Sutil)
+### 3. Palco Interativo da Home "Vivo" (Mini-Previews Animados + Spotlight Sutil) *(Concluído)*
+- **Status Atual:** Implementado em [`src/portalMain.ts`](../src/portalMain.ts), [`src/data/portalTools.ts`](../src/data/portalTools.ts), [`index.html`](../index.html) e [`src/styles/components.css`](../src/styles/components.css).
 - **Onde atua:** Home (`index.html`, `src/portalMain.ts`, `src/data/portalTools.ts`, `src/styles/components.css`).
 - **Proposta:**
   - Animar os 7 mini-previews SVG/CSS via GSAP sempre que o usuário alternar de calculadora no trilho:

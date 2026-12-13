@@ -276,14 +276,15 @@ export function renderToolPreview(previewType: PortalTool['previewType']): strin
           <svg class="specimen-svg" viewBox="0 0 420 76" fill="none">
             <defs>
               <linearGradient id="sp-curve-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="currentColor" stop-opacity="0.22" />
+                <stop offset="0%" stop-color="currentColor" stop-opacity="0.24" />
                 <stop offset="100%" stop-color="currentColor" stop-opacity="0.01" />
               </linearGradient>
             </defs>
-            <path d="M 8 68 L 408 46" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4" />
-            <path d="M 8 68 C 125 66, 255 52, 408 10 L 408 72 L 8 72 Z" fill="url(#sp-curve-fill)" />
-            <path d="M 8 68 C 125 66, 255 52, 408 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-            <circle cx="408" cy="10" r="4.5" fill="var(--lime-dark)" stroke="var(--card-bg)" stroke-width="2" />
+            <path class="specimen-curve-baseline" d="M 8 68 L 408 46" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <path class="specimen-curve-area" d="M 8 68 C 125 66, 255 52, 408 10 L 408 72 L 8 72 Z" fill="url(#sp-curve-fill)" />
+            <path class="specimen-curve-line" d="M 8 68 C 125 66, 255 52, 408 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            <circle class="specimen-curve-pulse" cx="408" cy="10" r="8" fill="var(--lime-dark)" opacity="0.28" />
+            <circle class="specimen-curve-dot" cx="408" cy="10" r="4.5" fill="var(--lime-dark)" stroke="var(--card-bg)" stroke-width="2" />
           </svg>
         </div>
       `;

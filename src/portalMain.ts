@@ -102,6 +102,131 @@ export function initPortal(): void {
     railScroll.classList.toggle('has-scroll-bottom', hasOverflow && !atBottom);
   }
 
+  let previewTimeline: gsap.core.Timeline | null = null;
+
+  function animateStagePreview(previewType: PortalTool['previewType']): void {
+    if (!stagePreview || prefersReducedMotion()) return;
+
+    if (previewTimeline) {
+      previewTimeline.kill();
+      previewTimeline = null;
+    }
+
+    const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+    previewTimeline = tl;
+
+    switch (previewType) {
+      case 'compound-curve': {
+        const line = stagePreview.querySelector<SVGPathElement>('.specimen-curve-line');
+        const area = stagePreview.querySelector<SVGPathElement>('.specimen-curve-area');
+        const dot = stagePreview.querySelector<SVGCircleElement>('.specimen-curve-dot');
+        const pulse = stagePreview.querySelector<SVGCircleElement>('.specimen-curve-pulse');
+
+        if (line) {
+          const length = typeof line.getTotalLength === 'function' ? line.getTotalLength() : 440;
+          gsap.set(line, { strokeDasharray: length, strokeDashoffset: length });
+          tl.to(line, { strokeDashoffset: 0, duration: 0.62, ease: 'power2.out' }, 0);
+        }
+        if (area) {
+          tl.fromTo(area, { opacity: 0 }, { opacity: 1, duration: 0.48 }, 0.14);
+        }
+        if (dot) {
+          tl.fromTo(
+            dot,
+            { scale: 0, transformOrigin: 'center center' },
+            { scale: 1, duration: 0.28, ease: 'back.out(2.2)' },
+            0.44
+          );
+        }
+        if (pulse) {
+          gsap.set(pulse, { opacity: 0, scale: 0.6, transformOrigin: 'center center' });
+          tl.to(
+            pulse,
+            {
+              opacity: 0.28,
+              scale: 1,
+              duration: 0.28,
+              onComplete: () => pulse.classList.add('is-pulsing'),
+            },
+            0.48
+          );
+        }
+        break;
+      }
+
+      case 'emergency-tiers': {
+        const fills = stagePreview.querySelectorAll('.specimen-bar-fill');
+        if (fills.length > 0) {
+          tl.fromTo(
+            fills,
+            { scaleX: 0, transformOrigin: 'left center' },
+            { scaleX: 1, duration: 0.44, stagger: 0.08 }
+          );
+        }
+        break;
+      }
+
+      case 'tax-brackets': {
+        const bars = stagePreview.querySelectorAll('.specimen-col-bar');
+        if (bars.length > 0) {
+          tl.fromTo(
+            bars,
+            { scaleY: 0, transformOrigin: 'bottom center' },
+            { scaleY: 1, duration: 0.38, stagger: 0.055 }
+          );
+        }
+        break;
+      }
+
+      case 'fii-snowball': {
+        const bars = stagePreview.querySelectorAll('.specimen-col-bar');
+        const threshold = stagePreview.querySelector('.specimen-threshold');
+        if (bars.length > 0) {
+          tl.fromTo(
+            bars,
+            { scaleY: 0, transformOrigin: 'bottom center' },
+            { scaleY: 1, duration: 0.36, stagger: 0.042 },
+            0
+          );
+        }
+        if (threshold) {
+          tl.fromTo(
+            threshold,
+            { scaleX: 0, transformOrigin: 'left center', opacity: 0 },
+            { scaleX: 1, opacity: 1, duration: 0.4 },
+            0.16
+          );
+        }
+        break;
+      }
+
+      case 'price-amortization': {
+        const stacks = stagePreview.querySelectorAll('.specimen-stack');
+        if (stacks.length > 0) {
+          tl.fromTo(
+            stacks,
+            { scaleY: 0, transformOrigin: 'bottom center' },
+            { scaleY: 1, duration: 0.38, stagger: 0.05 }
+          );
+        }
+        break;
+      }
+
+      case 'profit-margin':
+      case 'budget-503020': {
+        const segments = stagePreview.querySelectorAll('.split-seg');
+        if (segments.length > 0) {
+          tl.fromTo(
+            segments,
+            { scaleX: 0, transformOrigin: 'left center' },
+            { scaleX: 1, duration: 0.42, stagger: 0.09 }
+          );
+        }
+        break;
+      }
+    }
+  }
+
   function renderStage(tool: PortalTool, animate: boolean): void {
     const order = toolOrderById.get(tool.id) ?? 1;
     const total = PORTAL_TOOLS.length;
@@ -121,9 +246,22 @@ export function initPortal(): void {
     if (animate && stageContent && !prefersReducedMotion()) {
       gsap.fromTo(
         stageContent,
-        { opacity: 0.35, y: 7 },
+        { opacity: 0.45, y: 6 },
         { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out', overwrite: true }
       );
+
+      if (stageHighlights) {
+        const items = stageHighlights.querySelectorAll('li');
+        if (items.length > 0) {
+          gsap.fromTo(
+            items,
+            { opacity: 0, x: -5 },
+            { opacity: 1, x: 0, duration: 0.24, stagger: 0.045, ease: 'power2.out', overwrite: true }
+          );
+        }
+      }
+
+      animateStagePreview(tool.previewType);
     }
   }
 
@@ -355,6 +493,42 @@ export function initPortal(): void {
     }
   });
 
+  // Spotlight radial sutil acompanhando o cursor no Palco Protagonista (somente desktop hover)
+  if (
+    stagePanel &&
+    !prefersReducedMotion() &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  ) {
+    let rafId: number | null = null;
+    let lastX = 0;
+    let lastY = 0;
+
+    stagePanel.addEventListener('pointerenter', () => {
+      stagePanel.classList.add('is-spotlight-active');
+    });
+
+    stagePanel.addEventListener('pointerleave', () => {
+      stagePanel.classList.remove('is-spotlight-active');
+    });
+
+    stagePanel.addEventListener(
+      'pointermove',
+      (e: PointerEvent) => {
+        const rect = stagePanel.getBoundingClientRect();
+        lastX = e.clientX - rect.left;
+        lastY = e.clientY - rect.top;
+
+        if (rafId !== null) return;
+        rafId = window.requestAnimationFrame(() => {
+          stagePanel.style.setProperty('--mx', `${lastX.toFixed(1)}px`);
+          stagePanel.style.setProperty('--my', `${lastY.toFixed(1)}px`);
+          rafId = null;
+        });
+      },
+      { passive: true }
+    );
+  }
+
   // Estado inicial
   if (activeToolId) {
     selectTool(activeToolId, false, false);
@@ -371,6 +545,13 @@ export function initPortal(): void {
       ease: 'power3.out',
       clearProps: 'transform,opacity',
     });
+
+    const initialTool = toolsById.get(activeToolId);
+    if (initialTool && window.innerWidth > 900) {
+      window.setTimeout(() => {
+        animateStagePreview(initialTool.previewType);
+      }, 280);
+    }
   }
 }
 

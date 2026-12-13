@@ -1442,6 +1442,31 @@
   pointer-events: none;
 }
 
+/* Spotlight radial sutil acompanhando o cursor no Palco Protagonista */
+.portal-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(24, 63, 53, 0.06),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.portal-stage.is-spotlight-active::after {
+  opacity: 1;
+}
+
+.portal-stage.is-spotlight-active {
+  border-color: rgba(24, 63, 53, 0.24);
+}
+
 .portal-stage.is-empty {
   opacity: 0.45;
   pointer-events: none;
@@ -1548,6 +1573,39 @@
   width: 100%;
   height: 62px;
   display: block;
+  overflow: visible;
+}
+
+.specimen-curve-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.specimen-curve-pulse.is-pulsing {
+  animation: specimenPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes specimenPulse {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.34;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.06;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specimen-curve-pulse {
+    animation: none;
+    opacity: 0.22;
+  }
+
+  .portal-stage::after {
+    display: none;
+  }
 }
 
 .specimen-tier-list {
@@ -2235,6 +2293,18 @@ dialog.donate-dialog::backdrop {
 
 [data-theme="dark"] .portal-stage::before {
   background: radial-gradient(circle, rgba(215, 245, 139, 0.12) 0%, transparent 70%);
+}
+
+[data-theme="dark"] .portal-stage::after {
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(215, 245, 139, 0.085),
+    transparent 65%
+  );
+}
+
+[data-theme="dark"] .portal-stage.is-spotlight-active {
+  border-color: rgba(215, 245, 139, 0.26);
 }
 
 [data-theme="dark"] .stage-category-tag {
