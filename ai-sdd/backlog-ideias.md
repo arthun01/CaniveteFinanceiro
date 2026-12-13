@@ -13,7 +13,7 @@
 | **P0 — Concluído** | 2 | ~~Link Compartilhável da Simulação (Query Params)~~ *(Concluído)* | Plataforma | Baixo/Médio | Muito Alto |
 | **P1 — Alta (UX/UI)** | 3 | ~~Palco Interativo da Home "Vivo" (Mini-Previews Animados + Spotlight)~~ *(Concluído)* | Design & UX | Baixo | Muito Alto (Visual) |
 | **P1 — Alta (UX/UI)** | 4 | ~~Transição Circular no Dark/Light Mode + Textura Dot-Grid Editorial~~ *(Concluído)* | Design & UX | Baixo | Muito Alto (Visual) |
-| **P1 — Alta (UX/UI)** | 5 | Micro-Interações de Marca (Logo "Canivete" Viva + Acabamento Tátil) | Design & UX | Baixo | Alto (Identidade) |
+| **P1 — Alta (UX/UI)** | 5 | ~~Micro-Interações de Marca (Logo "Canivete" Viva + Acabamento Tátil)~~ *(Concluído)* | Design & UX | Baixo | Alto (Identidade) |
 | **P1 — Alta (UX/UI)** | 6 | Sliders Táteis com Cálculo "Ao Vivo" (Live Feedback) | Design & UX | Médio | Muito Alto (Uso) |
 | **P1 — Alta (UX/UI)** | 7 | Command Palette Global (`Ctrl+K` / `⌘K`) em Todas as Páginas | Design & UX | Médio | Muito Alto (App Feel) |
 | **P1 — Alta (UX/UI)** | 8 | Card Resumo em PNG para WhatsApp / Stories (Canvas Local) | Design & UX | Médio | Muito Alto (Viral) |
@@ -75,7 +75,8 @@
 
 ---
 
-### 5. Micro-Interações de Marca (Logo "Canivete" Viva + Acabamento Tátil)
+### 5. Micro-Interações de Marca (Logo "Canivete" Viva + Acabamento Tátil) *(Concluído)*
+- **Status Atual:** Implementado globalmente em [`src/styles/components.css`](../src/styles/components.css) com respeito integral a `prefers-reduced-motion` e exclusão em `@media print`.
 - **Onde atua:** Global (`src/styles/components.css`).
 - **Proposta:**
   - **Logo Viva:** No hover da marca `CaniveteFinanceiro` na navbar, as duas lâminas inclinadas do ícone (`.logo-icon::before` e `::after`) fazem uma micro-abertura elegante em ângulo, reforçando visualmente o conceito de *canivete*.

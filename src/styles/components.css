@@ -50,6 +50,15 @@
 
 .btn-donate svg {
   color: #e11d48;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-donate:hover svg {
+  transform: scale(1.18);
+}
+
+.btn-donate:active {
+  transform: scale(0.97);
 }
 
 .theme-toggle-btn {
@@ -63,12 +72,24 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+}
+
+.theme-toggle-btn svg {
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .theme-toggle-btn:hover {
   background: var(--green-soft);
   color: var(--green);
+}
+
+.theme-toggle-btn:hover svg {
+  transform: rotate(18deg) scale(1.06);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.94);
 }
 
 .hamburger-btn {
@@ -203,6 +224,7 @@
   gap: 10px;
   color: var(--green);
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .logo-icon {
@@ -211,6 +233,7 @@
   position: relative;
   display: inline-block;
   transform: rotate(22deg);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .logo-icon::before,
@@ -223,12 +246,43 @@
   bottom: 0;
   height: 18px;
   left: 0;
+  transform-origin: 50% 88%;
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
 }
 
 .logo-icon::after {
   left: 11px;
   height: 28px;
   background: var(--lime-dark);
+}
+
+/* Micro-abertura das lâminas do "Canivete" no hover da marca */
+.logo:hover .logo-icon {
+  transform: rotate(22deg) scale(1.04);
+}
+
+.logo:hover .logo-icon::before {
+  transform: rotate(-12deg) translateY(-1px);
+}
+
+.logo:hover .logo-icon::after {
+  transform: rotate(10deg) translateY(-2px);
+}
+
+.logo:active .logo-icon {
+  transform: rotate(22deg) scale(0.96);
+}
+
+[data-theme="dark"] .logo {
+  color: var(--ink);
+}
+
+[data-theme="dark"] .logo-icon::before {
+  background: var(--positive);
+}
+
+[data-theme="dark"] .logo-icon::after {
+  background: var(--lime);
 }
 
 .nav-links {
@@ -433,23 +487,60 @@
   border-radius: 12px;
   border: none;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
   user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn-primary {
   background: var(--green);
   color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
 .btn-primary:hover {
   background: var(--green-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(24, 63, 53, 0.15);
+  box-shadow: 0 6px 18px rgba(24, 63, 53, 0.18);
+}
+
+.btn-primary:hover::after {
+  left: 135%;
 }
 
 .btn-primary:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.985);
+  box-shadow: 0 2px 6px rgba(24, 63, 53, 0.14);
+}
+
+.stage-cta-btn svg {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage-cta-btn:hover svg {
+  transform: translateX(3px);
 }
 
 .btn-secondary {
@@ -460,6 +551,16 @@
 
 .btn-secondary:hover {
   background: #e3ebd7;
+  border-color: rgba(24, 63, 53, 0.22);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.portal-filter-pill:active {
+  transform: scale(0.97);
 }
 
 /* --- RESULTADOS / KPI CARDS --- */
@@ -482,7 +583,17 @@
   flex-direction: column;
   justify-content: space-between;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(24, 63, 53, 0.2);
+}
+
+[data-theme="dark"] .kpi-card:hover {
+  border-color: rgba(215, 245, 139, 0.22);
 }
 
 .kpi-header {
@@ -509,6 +620,11 @@
   justify-content: center;
   background: #eff4e7;
   color: var(--green);
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.kpi-card:hover .kpi-icon {
+  transform: scale(1.07);
 }
 
 .kpi-value {
@@ -526,13 +642,41 @@
   color: var(--muted);
 }
 
-/* Card de Destaque Final: Estilo Hero Balance */
+/* Card de Destaque Final: Estilo Hero Balance + Micro-Reflexo Tátil */
+.kpi-card.kpi-final,
+.kpi-card.balance-card {
+  position: relative;
+  overflow: hidden;
+}
+
 .kpi-card.kpi-final {
   background: var(--green);
   color: #ffffff;
-  position: relative;
-  overflow: hidden;
   border-color: var(--green);
+}
+
+.kpi-card.kpi-final::before,
+.kpi-card.balance-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(215, 245, 139, 0.12) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.kpi-card.kpi-final:hover::before,
+.kpi-card.balance-card:hover::before {
+  left: 135%;
 }
 
 .kpi-card.kpi-final::after {
@@ -546,6 +690,12 @@
   border-radius: 50%;
   box-shadow: 0 0 0 24px rgba(255, 255, 255, 0.02), 0 0 0 48px rgba(255, 255, 255, 0.02);
   pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kpi-card.kpi-final:hover::after,
+.kpi-card.balance-card:hover::after {
+  transform: scale(1.07);
 }
 
 .kpi-card.kpi-final .kpi-title {
@@ -1603,8 +1753,23 @@
     opacity: 0.22;
   }
 
-  .portal-stage::after {
+  .portal-stage::after,
+  .btn-primary::after,
+  .kpi-card.kpi-final::before,
+  .kpi-card.balance-card::before {
     display: none;
+  }
+
+  .logo-icon,
+  .logo-icon::before,
+  .logo-icon::after,
+  .btn,
+  .kpi-card,
+  .kpi-icon,
+  .theme-toggle-btn svg,
+  .btn-donate svg {
+    transition: none !important;
+    transform: none !important;
   }
 }
 
@@ -2406,6 +2571,16 @@ dialog.donate-dialog::backdrop {
 
 [data-theme="dark"] .btn-primary:hover {
   background: #e4f9ab;
+  box-shadow: 0 6px 20px rgba(215, 245, 139, 0.22);
+}
+
+[data-theme="dark"] .btn-primary::after {
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 100%
+  );
 }
 
 [data-theme="dark"] .footer-link {
@@ -2893,7 +3068,9 @@ dialog.donate-dialog::backdrop {
     border: none !important;
   }
 
+  .balance-card::before,
   .balance-card::after,
+  .kpi-final::before,
   .kpi-final::after,
   .kpi-card::after,
   body::before {
