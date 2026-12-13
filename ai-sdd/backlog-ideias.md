@@ -1,6 +1,6 @@
 # Backlog Priorizado de Ideias & Evoluções — CaniveteFinanceiro
 
-> **Objetivo:** Centralizar e priorizar as próximas funcionalidades de plataforma e novas calculadoras do **CaniveteFinanceiro**, respeitando os princípios do projeto (100% estático no GitHub Pages, zero backend, privacidade local no navegador, SEO técnico forte e Design System unificado).  
+> **Objetivo:** Centralizar e priorizar as próximas evoluções de **experiência visual (UX/UI)**, plataforma e novas calculadoras do **CaniveteFinanceiro**, respeitando os princípios do projeto (100% estático no GitHub Pages, zero backend, privacidade local no navegador, SEO técnico forte e Design System unificado).  
 > **Complementa:** [`roadmap-backlog.md`](./roadmap-backlog.md) (especificações iniciais do roadmap original).
 
 ---
@@ -9,50 +9,115 @@
 
 | Prioridade | # | Feature | Categoria | Esforço | Impacto |
 | :--- | :---: | :--- | :--- | :---: | :---: |
-| **P0 — Urgente** | 1 | ~~Padronização da Exportação em PDF (A4 Executivo)~~ *(Concluído)* | Plataforma | Médio | Muito Alto |
-| **P0 — Urgente** | 2 | ~~Link Compartilhável da Simulação (Query Params)~~ *(Concluído)* | Plataforma | Baixo/Médio | Muito Alto |
-| **P1 — Alta** | 3 | Comparador CLT vs. PJ | Nova Calculadora | Alto | Muito Alto (SEO) |
-| **P1 — Alta** | 4 | Comparador Renda Fixa (CDB vs. LCI/LCA) | Nova Calculadora | Baixo | Alto (SEO) |
-| **P1 — Alta** | 5 | Amortização Extraordinária & SAC vs. Price | Evolução | Médio | Alto |
-| **P2 — Média** | 6 | Quitação de Dívidas (Avalanche vs. Bola de Neve) | Nova Calculadora | Médio | Alto |
-| **P2 — Média** | 7 | Alugar vs. Financiar Imóvel | Nova Calculadora | Médio | Alto (Viral) |
-| **P2 — Média** | 8 | Favoritos & Recentes na Home (`localStorage`) | Plataforma | Baixo | Médio |
-| **P3 — Futuro** | 9 | Independência Financeira — FIRE (Regra dos 4%) | Nova Calculadora | Baixo/Médio | Médio/Alto |
-| **P3 — Futuro** | 10 | Divisão Proporcional de Contas (Casal / República) | Nova Calculadora | Baixo | Médio (Diferencial) |
-| **P3 — Futuro** | 11 | Férias, 13º Salário & Rescisão CLT | Nova Calculadora | Médio/Alto | Muito Alto (SEO) |
-| **P3 — Futuro** | 12 | Custo em Tempo de Vida ("Vale a Pena Comprar?") | Nova Calculadora | Baixo | Médio (Viral) |
+| **P0 — Concluído** | 1 | ~~Padronização da Exportação em PDF (A4 Executivo)~~ *(Concluído)* | Plataforma | Médio | Muito Alto |
+| **P0 — Concluído** | 2 | ~~Link Compartilhável da Simulação (Query Params)~~ *(Concluído)* | Plataforma | Baixo/Médio | Muito Alto |
+| **P1 — Alta (UX/UI)** | 3 | Palco Interativo da Home "Vivo" (Mini-Previews Animados + Spotlight) | Design & UX | Baixo | Muito Alto (Visual) |
+| **P1 — Alta (UX/UI)** | 4 | Transição Circular no Dark/Light Mode + Textura Dot-Grid Editorial | Design & UX | Baixo | Muito Alto (Visual) |
+| **P1 — Alta (UX/UI)** | 5 | Micro-Interações de Marca (Logo "Canivete" Viva + Acabamento Tátil) | Design & UX | Baixo | Alto (Identidade) |
+| **P1 — Alta (UX/UI)** | 6 | Sliders Táteis com Cálculo "Ao Vivo" (Live Feedback) | Design & UX | Médio | Muito Alto (Uso) |
+| **P1 — Alta (UX/UI)** | 7 | Command Palette Global (`Ctrl+K` / `⌘K`) em Todas as Páginas | Design & UX | Médio | Muito Alto (App Feel) |
+| **P1 — Alta (UX/UI)** | 8 | Card Resumo em PNG para WhatsApp / Stories (Canvas Local) | Design & UX | Médio | Muito Alto (Viral) |
+| **P1 — Alta (UX/UI)** | 9 | Modo "Comparar Cenário A vs. B" com Delta Visual ao Vivo | Design & UX | Médio | Muito Alto (Decisão) |
+| **P2 — Expansão** | 10 | Comparador CLT vs. PJ | Nova Calculadora | Alto | Muito Alto (SEO) |
+| **P2 — Expansão** | 11 | Comparador Renda Fixa (CDB vs. LCI/LCA) | Nova Calculadora | Baixo | Alto (SEO) |
+| **P2 — Expansão** | 12 | Amortização Extraordinária & SAC vs. Price | Evolução | Médio | Alto |
+| **P2 — Expansão** | 13 | Quitação de Dívidas (Avalanche vs. Bola de Neve) | Nova Calculadora | Médio | Alto |
+| **P2 — Expansão** | 14 | Alugar vs. Financiar Imóvel | Nova Calculadora | Médio | Alto (Viral) |
+| **P2 — Expansão** | 15 | Favoritos & Recentes na Home (`localStorage`) | Plataforma | Baixo | Médio |
+| **P3 — Futuro** | 16 | Independência Financeira — FIRE (Regra dos 4%) | Nova Calculadora | Baixo/Médio | Médio/Alto |
+| **P3 — Futuro** | 17 | Divisão Proporcional de Contas (Casal / República) | Nova Calculadora | Baixo | Médio (Diferencial) |
+| **P3 — Futuro** | 18 | Férias, 13º Salário & Rescisão CLT | Nova Calculadora | Médio/Alto | Muito Alto (SEO) |
+| **P3 — Futuro** | 19 | Custo em Tempo de Vida ("Vale a Pena Comprar?") | Nova Calculadora | Baixo | Médio (Viral) |
 
 ---
 
-## P0 — Mais Urgentes (Fundação de Plataforma)
+## P0 — Concluídos (Fundação de Plataforma)
 
 ### 1. Padronização da Exportação em PDF Executivo em Todas as Calculadoras *(Concluído)*
 - **Status Atual:** Implementado e padronizado em todas as 7 calculadoras via [`src/utils/pdfExport.ts`](../src/utils/pdfExport.ts) e [`features/11-exportacao-pdf-unificada.md`](./features/11-exportacao-pdf-unificada.md).
-- **Proposta:** Levar o botão **"Exportar PDF"** (via `@media print` nativo + snapshots de gráficos em alta resolução) para todas as outras 6 calculadoras existentes e transformá-lo em padrão obrigatório para futuras ferramentas.
-- **Escopo Técnico:**
-  - Criar utilitário reutilizável `src/utils/pdfExport.ts` (atualização de cabeçalho com data/hora e parâmetros base, preparação de imagens dos gráficos Chart.js em paleta clara e gatilho de `window.print()` com suporte a `beforeprint`/`afterprint`).
-  - Aplicar em: `juros-compostos`, `reserva-emergencia`, `imposto-de-renda`, `fundos-imobiliarios`, `financiamento` e `margem-de-lucro`.
-  - Garantir layout A4 limpo, texto vetorial selecionável e zero dependências externas (0 KB extra de biblioteca).
-- **Por que é P0:** Eleva instantaneamente toda a suíte para um patamar profissional e resolve casos reais (enviar simulação de financiamento, preço/margem ou orçamento para sócio, cliente ou família).
+- **Escopo Entregue:**
+  - Utilitário reutilizável `src/utils/pdfExport.ts` com cabeçalho executivo A4 (data/hora e resumo dos parâmetros), rodapé institucional e snapshots PNG em modo claro dos gráficos Chart.js.
+  - Botão `#btn-export-pdf` integrado nas 7 calculadoras + suporte a `Ctrl+P` / `Cmd+P` e folha `@media print` unificada.
 
 ---
 
 ### 2. Link Compartilhável da Simulação (via Query Params na URL) *(Concluído)*
 - **Status Atual:** Implementado e padronizado em todas as 7 calculadoras via [`src/utils/shareUrl.ts`](../src/utils/shareUrl.ts) e [`features/12-link-compartilhavel.md`](./features/12-link-compartilhavel.md).
-- **Como Funciona (100% Estático / Zero Backend):**
-  - Ao clicar, serializa os valores preenchidos na URL via `URLSearchParams` (ex.: `/juros-compostos/?inicial=5000&mensal=800&taxa=10&periodo=10&unidade=anos`).
-  - Copia o link para a área de transferência com feedback visual (*"Link copiado"*).
-  - Ao abrir uma página com parâmetros na URL, o controlador preenche os campos automaticamente e executa o cálculo no carregamento.
-- **Cuidados de SEO & Privacidade:**
-  - Manter a `<link rel="canonical">` apontando sempre para a URL limpa (sem query params) para evitar duplicação no Google Search Console.
-  - Nenhum dado passa por servidor: tudo trafega apenas no link que o próprio usuário decide compartilhar.
-- **Por que é P0:** Motor orgânico fortíssimo de crescimento (compartilhamento natural no WhatsApp, Telegram e e-mail) com implementação enxuta e reutilizável (`src/utils/shareUrl.ts`).
+- **Escopo Entregue:**
+  - Serialização limpa via `URLSearchParams` em `src/utils/shareUrl.ts` (100% client-side, zero backend), botão `#btn-share-link` com feedback visual + toast discreto, hidratação automática na abertura e limpeza da URL ao resetar.
+  - Preserva `<link rel="canonical">` limpa para SEO no Google Search Console.
 
 ---
 
-## P1 — Alta Prioridade (SEO + Expansão Estratégica)
+## P1 — Alta Prioridade (Design, UX & Acabamento Visual)
 
-### 3. Comparador Salarial: CLT vs. PJ
+> **Foco Estratégico Atual:** A base matemática de 7 calculadoras já está sólida e funcional. Esta onda prioriza o **"fator uau" visual e tátil** — como o usuário sente e interage com a plataforma — mantendo leveza, zero poluição visual e respeito total a `prefers-reduced-motion`.
+
+### 3. Palco Interativo da Home "Vivo" (Mini-Previews Animados + Spotlight Sutil)
+- **Onde atua:** Home (`index.html`, `src/portalMain.ts`, `src/data/portalTools.ts`, `src/styles/components.css`).
+- **Proposta:**
+  - Animar os 7 mini-previews SVG/CSS via GSAP sempre que o usuário alternar de calculadora no trilho:
+    - **Juros Compostos:** curva exponencial desenhada suavemente (`stroke-dashoffset`) + pulso discreto no ponto final;
+    - **FIIs / IRRF / Price:** barras subindo em cascata (*stagger* fluido de `0,25s`);
+    - **Reserva / 50/30/20 / Margem de Lucro:** segmentos e faixas expandindo proporcionalmente da esquerda para a direita.
+  - Adicionar um **brilho radial sutil (Spotlight)** que acompanha suavemente a posição do cursor sobre o card protagonista `.portal-stage` (inspiração Linear/Vercel, usando variáveis CSS `--mx`/`--my` e opacidade ultradiscreta em verde-lima).
+- **Cuidados Técnicos:** Respeitar `prefers-reduced-motion` e desabilitar tracking de mouse em telas touch (`@media (hover: hover)`).
+
+---
+
+### 4. Transição Circular no Dark/Light Mode (View Transitions API) + Textura Editorial Dot-Grid
+- **Onde atua:** Global (`src/utils/navbar.ts`, `src/styles/base.css`, `src/styles/components.css`).
+- **Proposta:**
+  - **Troca de Tema Circular:** Ao clicar no alternador de Lua/Sol, utilizar `document.startViewTransition()` com `clip-path: circle(...)` partindo exatamente das coordenadas do botão clicado para revelar o novo tema em onda circular fluida (com fallback instantâneo em navegadores sem suporte ou quando `prefers-reduced-motion` estiver ativo).
+  - **Fundo Editorial Dot-Grid:** Aplicar uma malha de pontinhos arquitetônicos ultra-sutil no topo da página com máscara radial suave (evocando papel milimetrado financeiro moderno), trazendo profundidade sem poluir o fundo.
+
+---
+
+### 5. Micro-Interações de Marca (Logo "Canivete" Viva + Acabamento Tátil)
+- **Onde atua:** Global (`src/styles/components.css`).
+- **Proposta:**
+  - **Logo Viva:** No hover da marca `CaniveteFinanceiro` na navbar, as duas lâminas inclinadas do ícone (`.logo-icon::before` e `::after`) fazem uma micro-abertura elegante em ângulo, reforçando visualmente o conceito de *canivete*.
+  - **Acabamento Tátil em KPIs e Botões:** Micro-reflexo sutil ao passar o mouse nos cards protagonistas (`.kpi-final` / `.balance-card`), feedback de clique físico (`active: scale(0.985)`) e alinhamento tabular firme nos números.
+
+---
+
+### 6. Sliders Táteis com Cálculo "Ao Vivo" (Live Feedback)
+- **Onde atua:** Calculadoras principais (`juros-compostos`, `margem-de-lucro`, `financiamento`, `fundos-imobiliarios`, `reserva-emergencia`).
+- **Proposta:**
+  - Adicionar controles deslizantes (`<input type="range">`) estilizados com a paleta verde floresta/lima integrados aos campos de maior experimentação (ex.: *Taxa de juros* e *Prazo* em Juros Compostos; *Margem %* em Margem de Lucro; *Prazo* em FIIs/Financiamento).
+  - Sincronização bidirecional instantânea entre o campo digitado e o slider, recalculando KPIs e atualizando gráficos **ao vivo** enquanto o usuário arrasta (com `requestAnimationFrame` / debounce leve para manter 60fps suaves sem flickering no Chart.js).
+
+---
+
+### 7. Command Palette Global (`Ctrl+K` / `⌘K`) em Todas as Páginas
+- **Onde atua:** Global (`src/partials/navbar.html`, novo `src/utils/commandPalette.ts`, `src/styles/components.css`).
+- **Proposta:**
+  - Botão discreto de busca/atalho `⌘K` na navbar + atalho global `Ctrl+K` / `⌘K` abrindo um modal translúcido (glassmorphism) em qualquer página do site.
+  - Permite em segundos, sem tirar as mãos do teclado:
+    - Navegar para qualquer uma das calculadoras (reaproveitando `PORTAL_TOOLS` de `src/data/portalTools.ts` com busca sem acentos e sinônimos);
+    - Executar ações rápidas na página atual (**Exportar PDF**, **Compartilhar Link**, **Alternar Dark/Light Mode**, **Apoiar o Projeto**).
+
+---
+
+### 8. Card Resumo em PNG para WhatsApp / Stories (Canvas Local)
+- **Onde atua:** Utilitário compartilhado (`src/utils/shareCardImage.ts`) integrado às calculadoras.
+- **Proposta:**
+  - Complementando o PDF A4 (relatório formal) e o Link Compartilhável, oferecer a opção **"Baixar Imagem Resumo"** que desenha na hora — **100% em `<canvas>` local no navegador (zero backend)** — um cartão visual elegante (estilo Nubank / Wrapped) com fundo verde floresta + detalhes em lima, KPI principal em destaque, 2–3 métricas-chave e assinatura discreta `CaniveteFinanceiro`.
+  - Formatos otimizados para compartilhamento instantâneo no WhatsApp, Instagram Stories ou X/LinkedIn.
+
+---
+
+### 9. Modo "Comparar Cenário A vs. B" com Delta Visual ao Vivo
+- **Onde atua:** Simuladores de projeção (`juros-compostos`, `financiamento`, `fundos-imobiliarios`).
+- **Proposta:**
+  - Botão discreto **"Fixar Cenário A"** que congela os KPIs atuais em memória local como referência e libera o usuário para alterar aportes, taxa ou prazo no **Cenário B**.
+  - Exibe badges visuais de diferença ao vivo diretamente nos cards de resultado (ex.: `+ R$ 24.500,00 (+28%)` em verde-lima ou `- 18 meses no prazo`), tornando comparações de decisão imediatas e muito mais visuais.
+
+---
+
+## P2 — Expansão Estratégica de Calculadoras (SEO & Utilidade)
+
+### 10. Comparador Salarial: CLT vs. PJ
 - **Categoria na Home:** `Crédito & Negócios`
 - **Proposta:** Descobrir quanto um profissional precisa faturar como PJ para empatar (ou superar) o ganho líquido real da CLT — e vice-versa.
 - **Inputs Principais:** Salário bruto CLT, benefícios (VR/VA, plano de saúde, PLR, VT), provisão de 13º, férias + 1/3 e FGTS; no lado PJ: faturamento mensal, alíquota Simples Nacional (Anexo III / V ou Fator R), contador e pró-labore/INSS.
@@ -61,7 +126,7 @@
 
 ---
 
-### 4. Comparador de Renda Fixa: CDB vs. LCI/LCA vs. Tesouro Selic
+### 11. Comparador de Renda Fixa: CDB vs. LCI/LCA vs. Tesouro Selic
 - **Categoria na Home:** `Investimentos`
 - **Proposta:** Comparar aplicações tributadas (com tabela regressiva de IR: 22,5% a 15%) contra títulos isentos (LCI, LCA, CRI, CRA).
 - **Inputs Principais:** Valor aplicado, prazo (dias/meses), taxa CDI/Selic anual, % do CDI do CDB e % do CDI da LCI/LCA.
@@ -70,7 +135,7 @@
 
 ---
 
-### 5. Evolução do Financiamento: Amortização Extraordinária + SAC vs. Price
+### 12. Evolução do Financiamento: Amortização Extraordinária + SAC vs. Price
 - **Categoria na Home:** Evolução de `/financiamento/` (ou nova aba/modo dentro do simulador).
 - **Proposta:**
   1. Comparar **Tabela SAC** (parcelas decrescentes) versus **Tabela Price** (parcelas fixas) lado a lado.
@@ -79,9 +144,7 @@
 
 ---
 
-## P2 — Média Prioridade (Engajamento & Retenção)
-
-### 6. Quitação de Dívidas: Método Avalanche vs. Bola de Neve
+### 13. Quitação de Dívidas: Método Avalanche vs. Bola de Neve
 - **Categoria na Home:** `Orçamento`
 - **Proposta:** Permitir que o usuário cadastre de 2 a 6 dívidas (nome, saldo devedor, taxa de juros mensal e parcela mínima) + valor extra disponível por mês para aceleração.
 - **Outputs & Gráficos:** Compara a ordem ideal de quitação pelo método **Avalanche** (menor custo total em juros) versus **Bola de Neve** (primeiras dívidas quitadas mais rápido para ganho psicológico), com cronograma mês a mês.
@@ -89,7 +152,7 @@
 
 ---
 
-### 7. Alugar vs. Financiar Imóvel
+### 14. Alugar vs. Financiar Imóvel
 - **Categoria na Home:** `Crédito & Negócios` (ou `Investimentos`)
 - **Proposta:** Responder matematicamente se compensa mais comprar financiado ou morar de aluguel investindo a entrada e a diferença mensal.
 - **Inputs Principais:** Valor do imóvel, entrada, taxa de financiamento, prazo, valor do aluguel mensal, rendimento líquido esperado dos investimentos, reajuste anual do aluguel e valorização estimada do imóvel.
@@ -97,7 +160,7 @@
 
 ---
 
-### 8. Favoritos & Usadas Recentemente na Home (`localStorage`)
+### 15. Favoritos & Usadas Recentemente na Home (`localStorage`)
 - **Categoria:** Plataforma (`index.html` + `src/portalMain.ts`)
 - **Proposta:** Conforme o catálogo passar de 10+ ferramentas, permitir marcar calculadoras favoritas (ícone discreto de estrela/pin) ou exibir um filtro rápido **"Recentes"** no Command Hub, tudo salvo estritamente no `localStorage` do usuário.
 - **Benefício:** Torna a Home ainda mais rápida para quem volta toda semana para usar as mesmas 2 ou 3 calculadoras.
@@ -106,26 +169,26 @@
 
 ## P3 — Próxima Onda (Cauda Longa & Ferramentas Virais)
 
-### 9. Independência Financeira & Regra dos 4% (FIRE)
+### 16. Independência Financeira & Regra dos 4% (FIRE)
 - **Categoria na Home:** `Investimentos`
 - **Proposta:** Calcular o "Número FIRE" (patrimônio necessário para viver de renda com taxa segura de retirada configurável) e quantos anos faltam considerando patrimônio atual, aportes mensais e rentabilidade real acima da inflação.
 
 ---
 
-### 10. Divisão Proporcional de Contas (Casal / República)
+### 17. Divisão Proporcional de Contas (Casal / República)
 - **Categoria na Home:** `Orçamento`
 - **Proposta:** Informar a renda líquida de 2 ou mais pessoas e listar as despesas compartilhadas da casa (aluguel, energia, internet, mercado). A ferramenta calcula automaticamente quanto cada pessoa paga de forma **proporcional à sua renda** versus divisão 50/50.
 - **Diferencial:** Simples, visual, muito prático no dia a dia e excelente para compartilhamento via link ou PDF.
 
 ---
 
-### 11. Pacote Trabalhista CLT: Férias, 13º Salário & Rescisão
+### 18. Pacote Trabalhista CLT: Férias, 13º Salário & Rescisão
 - **Categoria na Home:** `Crédito & Negócios`
 - **Proposta:** Simuladores objetivos para os 3 cálculos trabalhistas mais procurados pelos brasileiros, reaproveitando o motor progressivo de INSS e IRRF já construído em `src/services/impostoRendaCalculator.ts`.
 
 ---
 
-### 12. Custo em Tempo de Vida ("Vale a Pena Comprar?")
+### 19. Custo em Tempo de Vida ("Vale a Pena Comprar?")
 - **Categoria na Home:** `Orçamento`
 - **Proposta:** Ferramenta leve e altamente compartilhável: o usuário informa sua renda líquida e horas trabalhadas por semana, digita o preço de um item desejado e descobre:
   1. Quantas **horas e dias de trabalho** aquela compra custa;
@@ -138,4 +201,4 @@
 Quando decidir implementar qualquer item acima:
 1. Criar ou detalhar a spec em `ai-sdd/features/<NN>-<slug>.md` (processo AI-SDD).
 2. Seguir o checklist operacional de [`03-guia-criacao-novas-features.md`](./03-guia-criacao-novas-features.md).
-3. Atualizar `public/sitemap.xml`, `src/data/portalTools.ts`, `index.html` e `src/partials/navbar.html`.
+3. Atualizar `public/sitemap.xml`, `src/data/portalTools.ts`, `index.html` e `src/partials/navbar.html` (quando for nova calculadora).
