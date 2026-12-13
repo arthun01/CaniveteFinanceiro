@@ -27,6 +27,35 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Textura Editorial Dot-Grid (papel milimetrado financeiro sutil no topo) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(24, 63, 53, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 84% 58% at 50% 0%,
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 84% 58% at 50% 0%,
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 55%,
+    transparent 100%
+  );
+}
+
+[data-theme="dark"] body::before {
+  background-image: radial-gradient(rgba(215, 245, 139, 0.11) 1px, transparent 1px);
 }
 
 button,
@@ -125,4 +154,25 @@ p {
 ::selection {
   background-color: var(--lime);
   color: var(--green);
+}
+
+/* Transição Circular de Tema (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.is-theme-transitioning *,
+html.is-theme-transitioning *::before,
+html.is-theme-transitioning *::after {
+  transition: none !important;
 }

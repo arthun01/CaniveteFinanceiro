@@ -12,7 +12,7 @@
 | **P0 — Concluído** | 1 | ~~Padronização da Exportação em PDF (A4 Executivo)~~ *(Concluído)* | Plataforma | Médio | Muito Alto |
 | **P0 — Concluído** | 2 | ~~Link Compartilhável da Simulação (Query Params)~~ *(Concluído)* | Plataforma | Baixo/Médio | Muito Alto |
 | **P1 — Alta (UX/UI)** | 3 | ~~Palco Interativo da Home "Vivo" (Mini-Previews Animados + Spotlight)~~ *(Concluído)* | Design & UX | Baixo | Muito Alto (Visual) |
-| **P1 — Alta (UX/UI)** | 4 | Transição Circular no Dark/Light Mode + Textura Dot-Grid Editorial | Design & UX | Baixo | Muito Alto (Visual) |
+| **P1 — Alta (UX/UI)** | 4 | ~~Transição Circular no Dark/Light Mode + Textura Dot-Grid Editorial~~ *(Concluído)* | Design & UX | Baixo | Muito Alto (Visual) |
 | **P1 — Alta (UX/UI)** | 5 | Micro-Interações de Marca (Logo "Canivete" Viva + Acabamento Tátil) | Design & UX | Baixo | Alto (Identidade) |
 | **P1 — Alta (UX/UI)** | 6 | Sliders Táteis com Cálculo "Ao Vivo" (Live Feedback) | Design & UX | Médio | Muito Alto (Uso) |
 | **P1 — Alta (UX/UI)** | 7 | Command Palette Global (`Ctrl+K` / `⌘K`) em Todas as Páginas | Design & UX | Médio | Muito Alto (App Feel) |
@@ -66,7 +66,8 @@
 
 ---
 
-### 4. Transição Circular no Dark/Light Mode (View Transitions API) + Textura Editorial Dot-Grid
+### 4. Transição Circular no Dark/Light Mode (View Transitions API) + Textura Editorial Dot-Grid *(Concluído)*
+- **Status Atual:** Implementado globalmente em [`src/utils/navbar.ts`](../src/utils/navbar.ts), [`src/styles/base.css`](../src/styles/base.css) e [`src/styles/components.css`](../src/styles/components.css) (oculto em `@media print`).
 - **Onde atua:** Global (`src/utils/navbar.ts`, `src/styles/base.css`, `src/styles/components.css`).
 - **Proposta:**
   - **Troca de Tema Circular:** Ao clicar no alternador de Lua/Sol, utilizar `document.startViewTransition()` com `clip-path: circle(...)` partindo exatamente das coordenadas do botão clicado para revelar o novo tema em onda circular fluida (com fallback instantâneo em navegadores sem suporte ou quando `prefers-reduced-motion` estiver ativo).

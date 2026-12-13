@@ -20,10 +20,80 @@ export function setTheme(theme: Theme): void {
   window.dispatchEvent(new CustomEvent('theme-changed', { detail: { theme } }));
 }
 
-export function toggleTheme(): void {
+export function toggleTheme(triggerEl?: Element | null): void {
   const current = (document.documentElement.getAttribute('data-theme') as Theme) || 'light';
   const next: Theme = current === 'dark' ? 'light' : 'dark';
-  setTheme(next);
+
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const docWithVT = document as Document & {
+    startViewTransition?: (updateCallback: () => void) => {
+      ready: Promise<void>;
+      finished: Promise<void>;
+    };
+  };
+
+  if (prefersReduced || typeof docWithVT.startViewTransition !== 'function') {
+    setTheme(next);
+    return;
+  }
+
+  // Origem exata do círculo no centro do botão clicado (funciona com mouse e teclado)
+  let x = window.innerWidth - 48;
+  let y = 36;
+  if (triggerEl) {
+    const rect = triggerEl.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    }
+  }
+
+  const endRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  document.documentElement.classList.add('is-theme-transitioning');
+
+  try {
+    const transition = docWithVT.startViewTransition(() => {
+      setTheme(next);
+    });
+
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 480,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      })
+      .catch(() => {
+        // Fallback silencioso se o navegador abortar a transição
+      });
+
+    transition.finished
+      .catch(() => {
+        // Silencioso
+      })
+      .finally(() => {
+        document.documentElement.classList.remove('is-theme-transitioning');
+      });
+  } catch {
+    document.documentElement.classList.remove('is-theme-transitioning');
+    setTheme(next);
+  }
 }
 
 function updateThemeIcons(theme: Theme): void {
@@ -57,7 +127,7 @@ export function setupNavbar(): void {
   // Conecta todos os botões de alternância de tema
   const themeBtns = document.querySelectorAll('.theme-toggle-btn');
   themeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => toggleTheme());
+    btn.addEventListener('click', () => toggleTheme(btn));
   });
 
   // 2. Menu Hambúrguer Mobile

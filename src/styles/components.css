@@ -2895,7 +2895,8 @@ dialog.donate-dialog::backdrop {
 
   .balance-card::after,
   .kpi-final::after,
-  .kpi-card::after {
+  .kpi-card::after,
+  body::before {
     display: none !important;
     content: none !important;
   }
