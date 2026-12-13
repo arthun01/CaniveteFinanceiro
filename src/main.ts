@@ -5,6 +5,7 @@ import { chartManager } from './charts/chartManager';
 import { animManager } from './animations/animManager';
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
+import { setupShareCardImage } from './utils/shareCardImage';
 import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
@@ -289,6 +290,53 @@ function init(): void {
         const preferYearly = currentTableGrouping === 'years' || currentResult.totalMonths > 36;
         chartManager.updateCharts(currentResult, preferYearly);
       }
+    },
+  });
+
+  // 5b. Configura Imagem Resumo PNG (WhatsApp / Stories)
+  setupShareCardImage({
+    ensureCalculated: () => {
+      if (!currentResult) executeSimulation();
+    },
+    getPayload: () => {
+      if (!currentResult) return null;
+      const input = getFormData();
+      const rateLabel = input.rateFrequency === 'yearly' ? '% a.a.' : '% a.m.';
+      const periodLabel = input.periodType === 'years' ? 'anos' : 'meses';
+      const yieldPct =
+        currentResult.totalInvested > 0
+          ? (currentResult.totalInterest / currentResult.totalInvested) * 100
+          : 0;
+      const investedShare =
+        currentResult.totalFinal > 0
+          ? (currentResult.totalInvested / currentResult.totalFinal) * 100
+          : 0;
+      const interestShare = Math.max(0, 100 - investedShare);
+
+      return {
+        badge: 'Juros Compostos',
+        title: 'Projeção de Crescimento Patrimonial',
+        heroLabel: 'Valor Total Final',
+        heroValue: formatCurrency(currentResult.totalFinal),
+        heroSubtitle:
+          currentResult.totalInterest > 0
+            ? `+${yieldPct.toFixed(1).replace('.', ',')}% de rendimento acumulado sobre o capital investido`
+            : 'Simulação pronta para comparar aportes e juros no tempo',
+        proportionBar:
+          currentResult.totalFinal > 0
+            ? [
+                { label: 'Investido', pct: investedShare, color: '#528a74' },
+                { label: 'Juros', pct: interestShare, color: '#d7f58b' },
+              ]
+            : undefined,
+        metrics: [
+          { label: 'Total Investido', value: formatCurrency(currentResult.totalInvested) },
+          { label: 'Total em Juros', value: formatCurrency(currentResult.totalInterest), accent: 'lime' },
+          { label: 'Prazo', value: `${input.period} ${periodLabel}` },
+        ],
+        paramsLine: `Inicial: ${formatCurrency(input.initialValue)} • Aporte: ${formatCurrency(input.monthlyDeposit)}/mês • Taxa: ${input.interestRate}${rateLabel} • ${input.period} ${periodLabel}`,
+        fileSlug: 'juros-compostos',
+      };
     },
   });
 

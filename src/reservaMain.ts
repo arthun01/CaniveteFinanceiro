@@ -5,6 +5,7 @@ import { reservaChartManager } from './charts/reservaChartManager';
 import { reservaAnimManager } from './animations/reservaAnimManager';
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
+import { setupShareCardImage } from './utils/shareCardImage';
 import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
@@ -219,6 +220,56 @@ function init(): void {
         const preferYearly = currentGrouping === 'years' || currentResult.monthlyRecords.length > 36;
         reservaChartManager.updateCharts(currentResult, preferYearly);
       }
+    },
+  });
+
+  // Configura Imagem Resumo PNG (WhatsApp / Stories)
+  setupShareCardImage({
+    ensureCalculated: () => {
+      if (!currentResult) executeSimulation();
+    },
+    getPayload: () => {
+      if (!currentResult) return null;
+      const input = getFormData();
+      const modelLabel =
+        input.workModel === 'servidor_publico'
+          ? 'Servidor Público'
+          : input.workModel === 'autonomo'
+            ? 'Autônomo / MEI'
+            : 'CLT';
+      const reachedPct =
+        currentResult.targetReserve > 0
+          ? Math.min(100, (currentResult.currentSavings / currentResult.targetReserve) * 100)
+          : 0;
+      const remainingPct = Math.max(0, 100 - reachedPct);
+      const timeLabel =
+        currentResult.neededAmount <= 0
+          ? 'Meta já atingida'
+          : currentResult.monthsToTarget > 0
+            ? `${currentResult.monthsToTarget} ${currentResult.monthsToTarget === 1 ? 'mês' : 'meses'}`
+            : 'Sem aporte';
+
+      return {
+        badge: 'Reserva de Emergência',
+        title: `Colchão de Segurança • Perfil ${modelLabel}`,
+        heroLabel: 'Meta Ideal da Reserva',
+        heroValue: formatCurrency(currentResult.targetReserve),
+        heroSubtitle: `Cobertura recomendada de ${currentResult.recommendedMonths} meses de custo fixo mensal`,
+        proportionBar:
+          currentResult.targetReserve > 0
+            ? [
+                { label: 'Já Acumulado', pct: reachedPct, color: '#d7f58b' },
+                { label: 'Falta Acumular', pct: remainingPct, color: '#476e5e' },
+              ]
+            : undefined,
+        metrics: [
+          { label: 'Tempo Estimado', value: timeLabel, accent: 'lime' },
+          { label: 'Aporte Mensal', value: formatCurrency(input.monthlySavings) },
+          { label: 'Taxa Poupança', value: formatPercent(currentResult.savingsRate, 1) },
+        ],
+        paramsLine: `${modelLabel} • Custo Fixo: ${formatCurrency(input.monthlyExpenses)}/mês • Saldo Atual: ${formatCurrency(currentResult.currentSavings)}`,
+        fileSlug: 'reserva-emergencia',
+      };
     },
   });
 

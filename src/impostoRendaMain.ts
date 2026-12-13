@@ -1,5 +1,6 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
+import { setupShareCardImage } from './utils/shareCardImage';
 import {
   clearShareParamsFromUrl,
   readIntParam,
@@ -273,6 +274,49 @@ function init(): void {
     getSummary: () => {
       const input = readFormInputs();
       return `Renda Bruta: ${formatCurrency(input.grossSalary)} • Dependentes: ${input.dependentsCount}`;
+    },
+  });
+
+  // Configura Imagem Resumo PNG (WhatsApp / Stories)
+  setupShareCardImage({
+    ensureCalculated: () => {
+      if (!currentResult) executeSimulation(false);
+    },
+    getPayload: () => {
+      if (!currentResult) return null;
+      const gross = currentResult.grossSalary;
+      const netPct = gross > 0 ? (currentResult.netSalary / gross) * 100 : 0;
+      const inssPct = gross > 0 ? (currentResult.inssDiscount / gross) * 100 : 0;
+      const irPct = gross > 0 ? (currentResult.taxDue / gross) * 100 : 0;
+
+      return {
+        badge: 'Imposto de Renda',
+        title: 'Apuração Mensal de IRRF & INSS',
+        heroLabel: 'Salário Líquido Estimado',
+        heroValue: formatCurrency(currentResult.netSalary),
+        heroSubtitle: currentResult.isExempt
+          ? 'Isento de retenção de Imposto de Renda na fonte'
+          : `Alíquota efetiva de IRRF: ${formatPercent(currentResult.effectiveRate, 2)} (${currentResult.faixa.label})`,
+        proportionBar:
+          gross > 0
+            ? [
+                { label: 'Líquido', pct: netPct, color: '#d7f58b' },
+                { label: 'INSS', pct: inssPct, color: '#528a74' },
+                { label: 'IRRF', pct: irPct, color: '#fb7185' },
+              ]
+            : undefined,
+        metrics: [
+          { label: 'Renda Bruta', value: formatCurrency(gross) },
+          { label: 'INSS', value: formatCurrency(currentResult.inssDiscount) },
+          {
+            label: 'IRRF Retido',
+            value: formatCurrency(currentResult.taxDue),
+            accent: currentResult.taxDue > 0 ? 'danger' : 'lime',
+          },
+        ],
+        paramsLine: `Bruto: ${formatCurrency(gross)} • Dependentes: ${currentResult.dependentsCount} • Deduções Totais: ${formatCurrency(currentResult.totalDeductions)}`,
+        fileSlug: 'imposto-de-renda',
+      };
     },
   });
 

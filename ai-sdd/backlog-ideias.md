@@ -16,7 +16,7 @@
 | **P1 — Alta (UX/UI)** | 5 | ~~Micro-Interações de Marca (Logo "Canivete" Viva + Acabamento Tátil)~~ *(Concluído)* | Design & UX | Baixo | Alto (Identidade) |
 | **P1 — Alta (UX/UI)** | 6 | ~~Sliders Táteis com Cálculo "Ao Vivo" (Live Feedback)~~ *(Concluído)* | Design & UX | Médio | Muito Alto (Uso) |
 | **P1 — Alta (UX/UI)** | 7 | ~~Command Palette Global (`Ctrl+K` / `⌘K`) em Todas as Páginas~~ *(Concluído)* | Design & UX | Médio | Muito Alto (App Feel) |
-| **P1 — Alta (UX/UI)** | 8 | Card Resumo em PNG para WhatsApp / Stories (Canvas Local) | Design & UX | Médio | Muito Alto (Viral) |
+| **P1 — Alta (UX/UI)** | 8 | ~~Card Resumo em PNG para WhatsApp / Stories (Canvas Local)~~ *(Concluído)* | Design & UX | Médio | Muito Alto (Viral) |
 | **P1 — Alta (UX/UI)** | 9 | Modo "Comparar Cenário A vs. B" com Delta Visual ao Vivo | Design & UX | Médio | Muito Alto (Decisão) |
 | **P2 — Expansão** | 10 | Comparador CLT vs. PJ | Nova Calculadora | Alto | Muito Alto (SEO) |
 | **P2 — Expansão** | 11 | Comparador Renda Fixa (CDB vs. LCI/LCA) | Nova Calculadora | Baixo | Alto (SEO) |
@@ -104,7 +104,8 @@
 
 ---
 
-### 8. Card Resumo em PNG para WhatsApp / Stories (Canvas Local)
+### 8. Card Resumo em PNG para WhatsApp / Stories (Canvas Local) *(Concluído)*
+- **Status Atual:** Implementado via utilitário 100% client-side [`src/utils/shareCardImage.ts`](../src/utils/shareCardImage.ts), estilização em [`src/styles/components.css`](../src/styles/components.css), botão `#btn-share-card` nas 7 calculadoras e ação rápida na Command Palette (`Ctrl+K`), gerando cartões em alta resolução **WhatsApp / Feed (1080×1080)** e **Stories / Status (1080×1920)** com download PNG, cópia direta para a área de transferência e Web Share nativo no mobile.
 - **Onde atua:** Utilitário compartilhado (`src/utils/shareCardImage.ts`) integrado às calculadoras.
 - **Proposta:**
   - Complementando o PDF A4 (relatório formal) e o Link Compartilhável, oferecer a opção **"Baixar Imagem Resumo"** que desenha na hora — **100% em `<canvas>` local no navegador (zero backend)** — um cartão visual elegante (estilo Nubank / Wrapped) com fundo verde floresta + detalhes em lima, KPI principal em destaque, 2–3 métricas-chave e assinatura discreta `CaniveteFinanceiro`.

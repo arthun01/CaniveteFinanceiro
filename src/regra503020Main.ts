@@ -1,5 +1,6 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
+import { setupShareCardImage } from './utils/shareCardImage';
 import {
   clearShareParamsFromUrl,
   readNumberParam,
@@ -497,6 +498,52 @@ document.addEventListener('DOMContentLoaded', () => {
       return false;
     }
   };
+
+  // Configura Imagem Resumo PNG (WhatsApp / Stories)
+  setupShareCardImage({
+    validate: () => {
+      const renda = parseCurrencyInput(rendaInput.value);
+      if (renda <= 0) {
+        showError('Por favor, informe sua renda líquida mensal antes de gerar a imagem resumo.');
+        rendaInput.focus();
+        return false;
+      }
+      if (!currentResult) {
+        runCalculation(false);
+      }
+      hideError();
+      return Boolean(currentResult);
+    },
+    getPayload: () => {
+      if (!currentResult) return null;
+      const fixos = currentResult.resumoFixos.valorMeta;
+      const variaveis = currentResult.resumoVariaveis.valorMeta;
+      const investir = currentResult.resumoInvestimentos.valorMeta;
+      const anualInvestir = investir * 12;
+
+      return {
+        badge: 'Regra 50/30/20',
+        title: 'Divisão Equilibrada do Orçamento Mensal',
+        heroLabel: 'Renda Líquida Mensal',
+        heroValue: formatCurrency(currentResult.rendaLiquida),
+        heroSubtitle: `Potencial de investimento em 12 meses: ${formatCurrency(anualInvestir)}`,
+        proportionBar: [
+          { label: 'Fixos', pct: 50, color: '#528a74' },
+          { label: 'Desejos', pct: 30, color: '#8cc99e' },
+          { label: 'Investir', pct: 20, color: '#d7f58b' },
+        ],
+        metrics: [
+          { label: '50% Essenciais', value: formatCurrency(fixos) },
+          { label: '30% Desejos', value: formatCurrency(variaveis) },
+          { label: '20% Investir', value: formatCurrency(investir), accent: 'lime' },
+        ],
+        paramsLine: currentResult.temGastosCadastrados
+          ? `Gastos lançados: ${formatCurrency(currentResult.totalRealizadoGeral)} (${currentResult.percentualTotalRealizado.toFixed(0)}% da renda) • Livre: ${formatCurrency(currentResult.saldoRendaLivre)}`
+          : `Planejamento ideal mensal: 50% Necessidades • 30% Desejos • 20% Investimentos / Dívidas`,
+        fileSlug: 'regra-50-30-20',
+      };
+    },
+  });
 
   setupShareUrl({
     validate: () => {

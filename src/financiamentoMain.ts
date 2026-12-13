@@ -1,5 +1,6 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
+import { setupShareCardImage } from './utils/shareCardImage';
 import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
@@ -372,6 +373,47 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         chartManager.renderProportionChart(undefined);
       }
+    },
+  });
+
+  // Configura Imagem Resumo PNG (WhatsApp / Stories)
+  setupShareCardImage({
+    validate: () => {
+      if (!currentResult) {
+        runCalculation();
+      }
+      if (!currentResult) {
+        showError('Preencha 3 campos e calcule o financiamento antes de gerar a imagem resumo.');
+        return false;
+      }
+      return true;
+    },
+    getPayload: () => {
+      if (!currentResult) return null;
+      const jurosPct = currentResult.porcentagemJuros;
+      const principalPct = Math.max(0, 100 - jurosPct);
+
+      return {
+        badge: 'Financiamento Price',
+        title: 'Simulação de Prestações Fixas (Banco Central)',
+        heroLabel: 'Valor da Prestação Mensal',
+        heroValue: formatCurrency(currentResult.valorPrestacao),
+        heroSubtitle: `${currentResult.cronograma.length} parcelas fixas • Taxa de ${formatPercent(currentResult.taxaJurosMensal, 2)} a.m. (${formatPercent(currentResult.taxaJurosAnual, 2)} a.a.)`,
+        proportionBar:
+          currentResult.totalPago > 0
+            ? [
+                { label: 'Capital Financiado', pct: principalPct, color: '#d7f58b' },
+                { label: 'Juros Totais', pct: jurosPct, color: '#fb7185' },
+              ]
+            : undefined,
+        metrics: [
+          { label: 'Valor Financiado', value: formatCurrency(currentResult.valorFinanciado) },
+          { label: 'Total Pago', value: formatCurrency(currentResult.totalPago) },
+          { label: 'Total de Juros', value: formatCurrency(currentResult.totalJuros), accent: 'danger' },
+        ],
+        paramsLine: `Financiado: ${formatCurrency(currentResult.valorFinanciado)} • ${currentResult.cronograma.length}x de ${formatCurrency(currentResult.valorPrestacao)} • ${formatPercent(currentResult.taxaJurosMensal, 2)} a.m.`,
+        fileSlug: 'financiamento-price',
+      };
     },
   });
 

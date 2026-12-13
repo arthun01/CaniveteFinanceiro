@@ -1,5 +1,6 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
+import { setupShareCardImage } from './utils/shareCardImage';
 import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
@@ -261,6 +262,45 @@ document.addEventListener('DOMContentLoaded', () => {
       if (currentResult) {
         chartManager.updateChart(currentResult);
       }
+    },
+  });
+
+  // Configura Imagem Resumo PNG (WhatsApp / Stories)
+  setupShareCardImage({
+    ensureCalculated: () => {
+      if (!currentResult) runCalculation();
+    },
+    getPayload: () => {
+      if (!currentResult) return null;
+      const inputs = getInputs();
+      const totalCotas = currentResult.totalCotasFinal;
+      const bolsoCotas = Math.max(0, totalCotas - currentResult.cotasReinvestidas);
+      const bolsoPct = totalCotas > 0 ? (bolsoCotas / totalCotas) * 100 : 0;
+      const provPct = totalCotas > 0 ? (currentResult.cotasReinvestidas / totalCotas) * 100 : 0;
+
+      return {
+        badge: 'Fundos Imobiliários',
+        title: `Efeito Bola de Neve • ${currentResult.ticker.toUpperCase()}`,
+        heroLabel: 'Renda Mensal Final (Isenta)',
+        heroValue: formatCurrency(currentResult.rendimentoMensalFinal),
+        heroSubtitle: currentResult.atingiuMagicNumber
+          ? `Magic Number atingido (${currentResult.magicNumber} cotas) — o fundo já compra novas cotas sozinho`
+          : `Patrimônio projetado de ${formatCurrency(currentResult.patrimonioFinal)} (${totalCotas} cotas totais)`,
+        proportionBar:
+          totalCotas > 0
+            ? [
+                { label: 'Cotas do Bolso', pct: bolsoPct, color: '#528a74' },
+                { label: 'Via Proventos', pct: provPct, color: '#d7f58b' },
+              ]
+            : undefined,
+        metrics: [
+          { label: 'Patrimônio Final', value: formatCurrency(currentResult.patrimonioFinal) },
+          { label: 'Magic Number', value: `${currentResult.magicNumber} cotas`, accent: 'lime' },
+          { label: 'Via Proventos', value: `+${currentResult.cotasReinvestidas} cotas` },
+        ],
+        paramsLine: `${currentResult.ticker.toUpperCase()} • Cota: ${formatCurrency(inputs.valorCota)} • DY: ${inputs.dividendYieldAnual}% a.a. • Prazo: ${inputs.prazoMeses} meses`,
+        fileSlug: 'fundos-imobiliarios',
+      };
     },
   });
 

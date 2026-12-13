@@ -1,5 +1,6 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
+import { setupShareCardImage } from './utils/shareCardImage';
 import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
@@ -556,6 +557,58 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         chartManager.renderProportionChart(undefined);
       }
+    },
+  });
+
+  // Configura Imagem Resumo PNG (WhatsApp / Stories)
+  setupShareCardImage({
+    validate: () => {
+      if (!currentResult) {
+        runCalculation();
+      }
+      if (!currentResult) {
+        showError('Informe os valores e calcule a margem de lucro antes de gerar a imagem resumo.');
+        return false;
+      }
+      return true;
+    },
+    getPayload: () => {
+      if (!currentResult) return null;
+      const isLoss = currentResult.lucroBrutoTotal < 0;
+      const custoPct =
+        currentResult.valorTotalVenda > 0
+          ? Math.min(100, (currentResult.gastoTotalCompra / currentResult.valorTotalVenda) * 100)
+          : 100;
+      const lucroPct = Math.max(0, 100 - custoPct);
+
+      return {
+        badge: 'Margem & Markup',
+        title: 'Precificação Comercial e Rentabilidade',
+        heroLabel: isLoss ? 'Prejuízo Total da Operação' : 'Lucro Bruto Total',
+        heroValue: formatCurrency(currentResult.lucroBrutoTotal),
+        heroSubtitle: isLoss
+          ? `Venda inviabilizada: preço abaixo do custo (${formatPercent(currentResult.margemLucroPct, 2)})`
+          : `Margem real de ${formatPercent(currentResult.margemLucroPct, 2)} sobre a venda • Markup ${currentResult.markupMultiplicador.toFixed(2)}x`,
+        heroAccent: isLoss ? 'danger' : 'lime',
+        proportionBar:
+          !isLoss && currentResult.valorTotalVenda > 0
+            ? [
+                { label: 'Custo Total', pct: custoPct, color: '#528a74' },
+                { label: 'Lucro Bruto', pct: lucroPct, color: '#d7f58b' },
+              ]
+            : undefined,
+        metrics: [
+          { label: 'Venda Unitária', value: formatCurrency(currentResult.valorVendaUnitario) },
+          {
+            label: 'Margem Real',
+            value: formatPercent(currentResult.margemLucroPct, 2),
+            accent: isLoss ? 'danger' : 'lime',
+          },
+          { label: 'Markup', value: `${currentResult.markupMultiplicador.toFixed(2)}x` },
+        ],
+        paramsLine: `Qtd: ${currentResult.quantidade} un. • Custo Unit.: ${formatCurrency(currentResult.valorCompraUnitario)} • Faturamento: ${formatCurrency(currentResult.valorTotalVenda)}`,
+        fileSlug: 'margem-de-lucro',
+      };
     },
   });
 
