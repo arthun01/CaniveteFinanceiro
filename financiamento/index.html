@@ -89,23 +89,39 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="../assets/financiamento-DIHCQU69.js"></script>
-    <link rel="modulepreload" crossorigin href="../assets/index-13imx-gM.js">
-    <link rel="modulepreload" crossorigin href="../assets/formatters-ChLVSr7D.js">
+    <script type="module" crossorigin src="../assets/financiamento-Cfmvpz4R.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/index-umKIJY1K.js">
+    <link rel="modulepreload" crossorigin href="../assets/masks-CS-Burgd.js">
+    <link rel="modulepreload" crossorigin href="../assets/scenarioCompare-CkpWrJOu.js">
+    <link rel="modulepreload" crossorigin href="../assets/tactileSlider-B-G0Hk1_.js">
     <link rel="modulepreload" crossorigin href="../assets/chart-CHUjcuZ4.js">
-    <link rel="stylesheet" crossorigin href="../assets/index-D0M7pG4e.css">
+    <link rel="stylesheet" crossorigin href="../assets/index-ByunY2Ez.css">
   </head>
   <body>
     <!-- BARRA DE NAVEGAÇÃO -->
 <div class="container navbar-wrapper">
-  <nav class="navbar" aria-label="Navegação Principal">
+  <nav class="navbar" data-root=".." aria-label="Navegação Principal">
     <a href="../" class="logo">
       <i class="logo-icon"></i>
       CaniveteFinanceiro
     </a>
 
-    <!-- Ações: Apoie + Dark Mode Toggle & Botão Hambúrguer Mobile -->
+    <!-- Ações: Busca Rápida (Ctrl+K) + Apoie + Dark Mode Toggle & Botão Hambúrguer Mobile -->
     <div class="navbar-right">
+      <button
+        type="button"
+        class="cmd-trigger-btn"
+        id="open-cmd-palette-btn"
+        aria-label="Busca rápida e comandos (Ctrl+K)"
+        aria-keyshortcuts="Control+K Meta+K"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="cmd-trigger-label">Buscar...</span>
+        <kbd class="cmd-trigger-kbd" id="cmd-trigger-kbd">Ctrl K</kbd>
+      </button>
       <button type="button" class="btn-donate" id="open-donate-btn" aria-label="Apoiar o projeto">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -297,6 +313,13 @@
                 <input type="number" id="fin-meses" class="form-input" placeholder="Ex: 24" min="1" step="1" />
                 <span class="input-suffix">meses</span>
               </div>
+              <div class="tactile-slider-wrap">
+                <input type="range" id="slider-fin-meses" class="tactile-slider" min="6" max="360" step="6" value="24" aria-label="Ajustar número de meses" />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">6m</span>
+                  <span class="slider-max-label">360m (30a)</span>
+                </div>
+              </div>
             </div>
 
             <!-- 2. Taxa de Juros Mensal (j) -->
@@ -308,6 +331,13 @@
               <div class="input-wrapper">
                 <input type="text" id="fin-juros" class="form-input" placeholder="Ex: 1,99" />
                 <span class="input-suffix">% a.m.</span>
+              </div>
+              <div class="tactile-slider-wrap">
+                <input type="range" id="slider-fin-juros" class="tactile-slider" min="0.2" max="5" step="0.1" value="1.5" aria-label="Ajustar taxa de juros mensal" />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">0,2% a.m.</span>
+                  <span class="slider-max-label">5,0% a.m.</span>
+                </div>
               </div>
             </div>
 
@@ -357,6 +387,14 @@
               </svg>
               <span>Compartilhar</span>
             </button>
+            <button type="button" id="btn-share-card" class="btn btn-secondary" title="Gerar imagem resumo em PNG para WhatsApp ou Stories">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Imagem</span>
+            </button>
             <button type="button" id="btn-export-pdf" class="btn btn-secondary" title="Exportar simulação de financiamento em PDF">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -381,7 +419,7 @@
       <section class="results-section" aria-label="Resultados do Financiamento" style="margin-bottom: 2.5rem;">
         <div class="results-grid">
           <!-- 1. Variável Calculada (Hero Card) -->
-          <div class="kpi-card kpi-final balance-card" style="padding: 26px 24px; min-height: 140px;">
+          <div class="kpi-card kpi-final balance-card">
             <div class="kpi-header">
               <span id="kpi-resultado-title" class="kpi-title">Valor da Prestação (p)</span>
               <div class="kpi-icon">
@@ -390,12 +428,12 @@
                 </svg>
               </div>
             </div>
-            <div id="kpi-resultado" class="kpi-value amount" style="margin: 10px 0;">R$ 0,00</div>
+            <div id="kpi-resultado" class="kpi-value amount">R$ 0,00</div>
             <div id="kpi-resultado-sub" class="kpi-footer">Parcela periódica fixa postecipada</div>
           </div>
 
           <!-- 2. Valor Financiado -->
-          <div class="kpi-card" style="padding: 26px 24px; min-height: 140px;">
+          <div class="kpi-card">
             <div class="kpi-header">
               <span class="kpi-title">Valor Financiado (q₀)</span>
               <div class="kpi-icon">
@@ -405,12 +443,12 @@
                 </svg>
               </div>
             </div>
-            <div id="kpi-financiado" class="kpi-value amount" style="margin: 10px 0;">R$ 0,00</div>
+            <div id="kpi-financiado" class="kpi-value amount">R$ 0,00</div>
             <div id="kpi-financiado-sub" class="kpi-footer">Capital presente do empréstimo</div>
           </div>
 
           <!-- 3. Total a Pagar -->
-          <div class="kpi-card" style="padding: 26px 24px; min-height: 140px;">
+          <div class="kpi-card">
             <div class="kpi-header">
               <span class="kpi-title">Total a Pagar</span>
               <div class="kpi-icon">
@@ -419,12 +457,12 @@
                 </svg>
               </div>
             </div>
-            <div id="kpi-total-pago" class="kpi-value amount" style="margin: 10px 0;">R$ 0,00</div>
+            <div id="kpi-total-pago" class="kpi-value amount">R$ 0,00</div>
             <div id="kpi-total-pago-sub" class="kpi-footer">Soma de todas as parcelas</div>
           </div>
 
           <!-- 4. Total de Juros Pagos -->
-          <div class="kpi-card kpi-profit" style="padding: 26px 24px; min-height: 140px;">
+          <div class="kpi-card kpi-profit">
             <div class="kpi-header">
               <span class="kpi-title">Total de Juros Pagos</span>
               <div class="kpi-icon" style="background: rgba(225, 29, 72, 0.1); color: #e11d48;">
@@ -434,7 +472,7 @@
                 </svg>
               </div>
             </div>
-            <div id="kpi-total-juros" class="kpi-value amount" style="color: #e11d48; margin: 10px 0;">R$ 0,00</div>
+            <div id="kpi-total-juros" class="kpi-value amount" style="color: #e11d48;">R$ 0,00</div>
             <div id="kpi-custo-efetivo" class="kpi-footer">0,0% do total pago é juros</div>
           </div>
         </div>
