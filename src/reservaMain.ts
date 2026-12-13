@@ -5,6 +5,7 @@ import { reservaChartManager } from './charts/reservaChartManager';
 import { reservaAnimManager } from './animations/reservaAnimManager';
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
+import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
   readNumberParam,
@@ -34,6 +35,7 @@ const tableBody = document.getElementById('table-body') as HTMLTableSectionEleme
 
 let currentResult: ReservaResult | null = null;
 let currentGrouping: 'months' | 'years' = 'months';
+let syncSavingsSlider: () => void = () => {};
 
 /**
  * Renderiza as linhas da tabela de evolução da reserva
@@ -97,7 +99,7 @@ function getFormData(): ReservaInput {
   };
 }
 
-function executeSimulation(): void {
+function executeSimulation(instant = false): void {
   const input = getFormData();
   currentResult = calculateEmergencyReserve(input);
 
@@ -110,7 +112,7 @@ function executeSimulation(): void {
 
   // Atualiza gráficos Chart.js
   const preferYearly = currentGrouping === 'years' || currentResult.monthlyRecords.length > 36;
-  reservaChartManager.updateCharts(currentResult, preferYearly);
+  reservaChartManager.updateCharts(currentResult, preferYearly, instant);
 
   // Renderiza tabela
   renderTable(currentResult, currentGrouping);
@@ -134,6 +136,7 @@ function clearAll(): void {
   if (tableBody) tableBody.innerHTML = '';
   reservaChartManager.destroy();
   clearShareParamsFromUrl();
+  syncSavingsSlider();
 }
 
 function setupTableToggles(): void {
@@ -219,6 +222,25 @@ function init(): void {
     },
   });
 
+  // Configura Slider Tátil de Aporte Mensal com cálculo ao vivo (60fps)
+  const savingsSlider: TactileSliderController = bindTactileSlider({
+    sliderEl: document.getElementById('slider-monthly-savings') as HTMLInputElement | null,
+    inputEl: savingsInput,
+    parseInput: parseCurrencyInput,
+    formatToInput: (val) => formatCurrencyInputValue(val),
+    onLiveChange: () => executeSimulation(true),
+  });
+
+  syncSavingsSlider = () => {
+    const salary = parseCurrencyInput(salaryInput.value);
+    const dynamicMax = salary > 10000 ? Math.ceil(salary / 1000) * 1000 : 10000;
+    const maxLabel =
+      dynamicMax >= 1000 ? `R$ ${Math.round(dynamicMax / 1000)} mil` : `R$ ${dynamicMax}`;
+    savingsSlider.setBounds({ min: 0, max: dynamicMax, step: 100, minLabel: 'R$ 0', maxLabel });
+  };
+
+  salaryInput.addEventListener('change', syncSavingsSlider);
+
   // Configura Link Compartilhável (Query Params)
   const hydratedFromUrl = setupShareUrl({
     getParams: () => {
@@ -268,11 +290,15 @@ function init(): void {
       }
       return changed;
     },
-    onAfterHydrate: () => executeSimulation(),
+    onAfterHydrate: () => {
+      syncSavingsSlider();
+      executeSimulation();
+    },
   });
 
   // Executa simulação inicial com valores zerados (se não veio de link compartilhado)
   if (!hydratedFromUrl) {
+    syncSavingsSlider();
     executeSimulation();
   }
 }

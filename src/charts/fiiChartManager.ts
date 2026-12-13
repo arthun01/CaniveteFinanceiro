@@ -20,12 +20,12 @@ Chart.register(
 export class FiiChartManager {
   private pieChart: Chart | null = null;
 
-  public updateChart(result: FiiResult): void {
-    this.renderProportionChart(result, false);
+  public updateChart(result: FiiResult, instant = false): void {
+    this.renderProportionChart(result, false, instant);
   }
 
   public renderChartsForPrint(result: FiiResult): void {
-    this.renderProportionChart(result, true);
+    this.renderProportionChart(result, true, true);
   }
 
   private isDarkMode(): boolean {
@@ -35,7 +35,7 @@ export class FiiChartManager {
   /**
    * Gráfico de Pizza/Rosca: Cotas do Próprio Bolso vs Cotas Compradas com Rendimentos
    */
-  private renderProportionChart(result: FiiResult, forceLight = false): void {
+  private renderProportionChart(result: FiiResult, forceLight = false, instant = false): void {
     const canvas = document.getElementById('chart-pie') as HTMLCanvasElement;
     if (!canvas) return;
 
@@ -89,7 +89,7 @@ export class FiiChartManager {
         responsive: true,
         maintainAspectRatio: false,
         cutout: '62%',
-        animation: forceLight ? false : undefined,
+        animation: forceLight || instant ? false : undefined,
         plugins: {
           legend: {
             position: 'bottom',

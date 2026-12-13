@@ -27,14 +27,14 @@ export class ChartManager {
   private pieChart: Chart | null = null;
   private barChart: Chart | null = null;
 
-  public updateCharts(result: SimulationResult, preferYearly = false): void {
-    this.renderProportionChart(result, false);
-    this.renderEvolutionChart(result, preferYearly, false);
+  public updateCharts(result: SimulationResult, preferYearly = false, instant = false): void {
+    this.renderProportionChart(result, false, instant);
+    this.renderEvolutionChart(result, preferYearly, false, instant);
   }
 
   public renderChartsForPrint(result: SimulationResult, preferYearly = false): void {
-    this.renderProportionChart(result, true);
-    this.renderEvolutionChart(result, preferYearly, true);
+    this.renderProportionChart(result, true, true);
+    this.renderEvolutionChart(result, preferYearly, true, true);
   }
 
   private isDarkMode(): boolean {
@@ -44,7 +44,7 @@ export class ChartManager {
   /**
    * 1. Gráfico de Rosca: Total Investido vs Total em Juros
    */
-  private renderProportionChart(result: SimulationResult, forceLight = false): void {
+  private renderProportionChart(result: SimulationResult, forceLight = false, instant = false): void {
     const canvas = document.getElementById('chart-pie') as HTMLCanvasElement;
     if (!canvas) return;
 
@@ -82,7 +82,7 @@ export class ChartManager {
         responsive: true,
         maintainAspectRatio: false,
         cutout: '70%',
-        animation: forceLight ? false : undefined,
+        animation: forceLight || instant ? false : undefined,
         plugins: {
           legend: {
             position: 'bottom',
@@ -122,7 +122,7 @@ export class ChartManager {
   /**
    * 2. Gráfico de Barras Empilhadas: Evolução Temporal
    */
-  private renderEvolutionChart(result: SimulationResult, preferYearly: boolean, forceLight = false): void {
+  private renderEvolutionChart(result: SimulationResult, preferYearly: boolean, forceLight = false, instant = false): void {
     const canvas = document.getElementById('chart-evolution') as HTMLCanvasElement;
     if (!canvas) return;
 
@@ -179,7 +179,7 @@ export class ChartManager {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        animation: forceLight ? false : undefined,
+        animation: forceLight || instant ? false : undefined,
         interaction: {
           mode: 'index',
           intersect: false,

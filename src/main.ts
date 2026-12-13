@@ -5,6 +5,7 @@ import { chartManager } from './charts/chartManager';
 import { animManager } from './animations/animManager';
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
+import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
   readIntParam,
@@ -39,6 +40,7 @@ const tableBody = document.getElementById('table-body') as HTMLTableSectionEleme
 // Estado da Aplicação
 let currentResult: SimulationResult | null = null;
 let currentTableGrouping: TableGrouping = 'months';
+let syncSliders: () => void = () => {};
 
 /**
  * Renderiza as linhas da tabela de amortização com base no agrupamento (mês ou ano)
@@ -108,7 +110,7 @@ function getFormData(): SimulationInput {
 /**
  * Executa a simulação e atualiza a interface
  */
-function executeSimulation(): void {
+function executeSimulation(instant = false): void {
   const input = getFormData();
   currentResult = calculateCompoundInterest(input);
 
@@ -119,9 +121,9 @@ function executeSimulation(): void {
     currentResult.totalFinal
   );
 
-  // Atualiza gráficos Chart.js
+  // Atualiza gráficos Chart.js (modo instantâneo evita flicker durante arrasto de slider)
   const preferYearly = currentTableGrouping === 'years' || currentResult.totalMonths > 36;
-  chartManager.updateCharts(currentResult, preferYearly);
+  chartManager.updateCharts(currentResult, preferYearly, instant);
 
   // Renderiza tabela
   renderTable(currentResult, currentTableGrouping);
@@ -146,6 +148,7 @@ function clearAll(): void {
   if (tableBody) tableBody.innerHTML = '';
   chartManager.destroy();
   clearShareParamsFromUrl();
+  syncSliders();
 }
 
 /**
@@ -200,7 +203,64 @@ function init(): void {
     clearAll();
   });
 
-  // 3. Configura alternador de visualização da tabela
+  // 3. Configura Sliders Táteis com cálculo ao vivo (60fps)
+  const monthlySlider: TactileSliderController = bindTactileSlider({
+    sliderEl: document.getElementById('slider-monthly-deposit') as HTMLInputElement | null,
+    inputEl: monthlyDepositInput,
+    parseInput: parseCurrencyInput,
+    formatToInput: (val) => formatCurrencyInputValue(val),
+    onLiveChange: () => executeSimulation(true),
+  });
+
+  const rateSlider: TactileSliderController = bindTactileSlider({
+    sliderEl: document.getElementById('slider-interest-rate') as HTMLInputElement | null,
+    inputEl: interestRateInput,
+    parseInput: (raw) => parseFloat(raw) || 0,
+    formatToInput: (val) => String(Number(val.toFixed(2))),
+    onLiveChange: () => executeSimulation(true),
+  });
+
+  const periodSlider: TactileSliderController = bindTactileSlider({
+    sliderEl: document.getElementById('slider-period') as HTMLInputElement | null,
+    inputEl: periodInput,
+    parseInput: (raw) => parseInt(raw, 10) || 1,
+    formatToInput: (val) => String(Math.round(val)),
+    onLiveChange: () => executeSimulation(true),
+  });
+
+  const updateRateSliderBounds = (): void => {
+    if (rateFrequencySelect.value === 'monthly') {
+      rateSlider.setBounds({ min: 0, max: 4, step: 0.1, minLabel: '0%', maxLabel: '4% a.m.' });
+    } else {
+      rateSlider.setBounds({ min: 0, max: 30, step: 0.5, minLabel: '0%', maxLabel: '30% a.a.' });
+    }
+  };
+
+  const updatePeriodSliderBounds = (): void => {
+    if (periodTypeSelect.value === 'months') {
+      periodSlider.setBounds({ min: 1, max: 120, step: 1, minLabel: '1 mês', maxLabel: '120 meses' });
+    } else {
+      periodSlider.setBounds({ min: 1, max: 40, step: 1, minLabel: '1 ano', maxLabel: '40 anos' });
+    }
+  };
+
+  syncSliders = () => {
+    updateRateSliderBounds();
+    updatePeriodSliderBounds();
+    monthlySlider.syncFromInput();
+  };
+
+  rateFrequencySelect.addEventListener('change', () => {
+    updateRateSliderBounds();
+    executeSimulation(true);
+  });
+
+  periodTypeSelect.addEventListener('change', () => {
+    updatePeriodSliderBounds();
+    executeSimulation(true);
+  });
+
+  // 4. Configura alternador de visualização da tabela
   setupTableToggles();
 
   // 4. Inicia animações de entrada GSAP
@@ -295,11 +355,15 @@ function init(): void {
       }
       return changed;
     },
-    onAfterHydrate: () => executeSimulation(),
+    onAfterHydrate: () => {
+      syncSliders();
+      executeSimulation();
+    },
   });
 
   // 8. Executa a primeira simulação inicial (caso não tenha sido hidratada da URL)
   if (!hydratedFromUrl) {
+    syncSliders();
     executeSimulation();
   }
 }

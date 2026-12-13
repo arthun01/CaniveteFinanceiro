@@ -14,7 +14,7 @@
 | **P1 — Alta (UX/UI)** | 3 | ~~Palco Interativo da Home "Vivo" (Mini-Previews Animados + Spotlight)~~ *(Concluído)* | Design & UX | Baixo | Muito Alto (Visual) |
 | **P1 — Alta (UX/UI)** | 4 | ~~Transição Circular no Dark/Light Mode + Textura Dot-Grid Editorial~~ *(Concluído)* | Design & UX | Baixo | Muito Alto (Visual) |
 | **P1 — Alta (UX/UI)** | 5 | ~~Micro-Interações de Marca (Logo "Canivete" Viva + Acabamento Tátil)~~ *(Concluído)* | Design & UX | Baixo | Alto (Identidade) |
-| **P1 — Alta (UX/UI)** | 6 | Sliders Táteis com Cálculo "Ao Vivo" (Live Feedback) | Design & UX | Médio | Muito Alto (Uso) |
+| **P1 — Alta (UX/UI)** | 6 | ~~Sliders Táteis com Cálculo "Ao Vivo" (Live Feedback)~~ *(Concluído)* | Design & UX | Médio | Muito Alto (Uso) |
 | **P1 — Alta (UX/UI)** | 7 | Command Palette Global (`Ctrl+K` / `⌘K`) em Todas as Páginas | Design & UX | Médio | Muito Alto (App Feel) |
 | **P1 — Alta (UX/UI)** | 8 | Card Resumo em PNG para WhatsApp / Stories (Canvas Local) | Design & UX | Médio | Muito Alto (Viral) |
 | **P1 — Alta (UX/UI)** | 9 | Modo "Comparar Cenário A vs. B" com Delta Visual ao Vivo | Design & UX | Médio | Muito Alto (Decisão) |
@@ -84,7 +84,8 @@
 
 ---
 
-### 6. Sliders Táteis com Cálculo "Ao Vivo" (Live Feedback)
+### 6. Sliders Táteis com Cálculo "Ao Vivo" (Live Feedback) *(Concluído)*
+- **Status Atual:** Implementado via utilitário compartilhado [`src/utils/tactileSlider.ts`](../src/utils/tactileSlider.ts), estilização Light/Dark em [`src/styles/components.css`](../src/styles/components.css), modo `instant` nos ChartManagers (zero flickering a 60fps) e integração nas 5 calculadoras alvo (`juros-compostos`, `reserva-emergencia`, `fundos-imobiliarios`, `financiamento`, `margem-de-lucro`).
 - **Onde atua:** Calculadoras principais (`juros-compostos`, `margem-de-lucro`, `financiamento`, `fundos-imobiliarios`, `reserva-emergencia`).
 - **Proposta:**
   - Adicionar controles deslizantes (`<input type="range">`) estilizados com a paleta verde floresta/lima integrados aos campos de maior experimentação (ex.: *Taxa de juros* e *Prazo* em Juros Compostos; *Margem %* em Margem de Lucro; *Prazo* em FIIs/Financiamento).

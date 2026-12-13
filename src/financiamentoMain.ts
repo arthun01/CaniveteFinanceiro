@@ -1,5 +1,6 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
+import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
   readIntParam,
@@ -52,6 +53,8 @@ const tableBody = document.getElementById('price-table-body') as HTMLTableSectio
 
 let currentMode: ModoFinanciamento = 'prestacao';
 let currentResult: FinanciamentoResult | null = null;
+let mesesSliderCtrl: TactileSliderController | null = null;
+let jurosSliderCtrl: TactileSliderController | null = null;
 
 /**
  * Atualiza o estado da interface ao trocar a variável a ser calculada
@@ -124,6 +127,11 @@ function setMode(newMode: ModoFinanciamento): void {
       if (kpiResultadoSub) kpiResultadoSub.textContent = 'Prazo total para quitação';
       break;
   }
+
+  mesesSliderCtrl?.setVisible(newMode !== 'meses');
+  jurosSliderCtrl?.setVisible(newMode !== 'juros');
+  mesesSliderCtrl?.syncFromInput();
+  jurosSliderCtrl?.syncFromInput();
 }
 
 function showError(msg: string): void {
@@ -170,7 +178,7 @@ function renderTable(result: FinanciamentoResult): void {
   tableBody.appendChild(fragment);
 }
 
-function updateUI(result: FinanciamentoResult): void {
+function updateUI(result: FinanciamentoResult, instant = false): void {
   currentResult = result;
   hideError();
 
@@ -230,14 +238,16 @@ function updateUI(result: FinanciamentoResult): void {
   }
 
   // 4. Gráfico Donut de Proporção
-  chartManager.updateChart(result);
+  chartManager.updateChart(result, instant);
 
   // 5. Tabela de Amortização Price
   renderTable(result);
 }
 
-function runCalculation(): void {
-  hideError();
+function runCalculation(instant = false, silentErrors = false): void {
+  if (!silentErrors) {
+    hideError();
+  }
 
   const meses = parseIntegerInput(mesesInput.value);
   const taxaJurosMensal = parsePercentageInput(jurosInput.value);
@@ -253,9 +263,11 @@ function runCalculation(): void {
       modoDesejado: currentMode,
     });
 
-    updateUI(result);
+    updateUI(result, instant);
   } catch (err: any) {
-    showError(err.message || 'Erro ao efetuar o cálculo. Verifique os valores informados.');
+    if (!silentErrors) {
+      showError(err.message || 'Erro ao efetuar o cálculo. Verifique os valores informados.');
+    }
   }
 }
 
@@ -284,6 +296,8 @@ function resetForm(): void {
 
   clearShareParamsFromUrl();
   setMode('prestacao');
+  mesesSliderCtrl?.syncFromInput();
+  jurosSliderCtrl?.syncFromInput();
 }
 
 // Inicialização
@@ -301,6 +315,23 @@ document.addEventListener('DOMContentLoaded', () => {
       const mode = btn.dataset.mode as ModoFinanciamento;
       if (mode) setMode(mode);
     });
+  });
+
+  // Sliders táteis (60fps ao vivo)
+  mesesSliderCtrl = bindTactileSlider({
+    sliderEl: document.getElementById('slider-fin-meses') as HTMLInputElement | null,
+    inputEl: mesesInput,
+    parseInput: (raw) => parseIntegerInput(raw),
+    formatToInput: (val) => String(Math.round(val)),
+    onLiveChange: () => runCalculation(true, true),
+  });
+
+  jurosSliderCtrl = bindTactileSlider({
+    sliderEl: document.getElementById('slider-fin-juros') as HTMLInputElement | null,
+    inputEl: jurosInput,
+    parseInput: (raw) => parsePercentageInput(raw),
+    formatToInput: (val) => val.toFixed(2).replace('.', ','),
+    onLiveChange: () => runCalculation(true, true),
   });
 
   // Configuração inicial padrão
@@ -393,7 +424,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       return changed;
     },
-    onAfterHydrate: () => runCalculation(),
+    onAfterHydrate: () => {
+      mesesSliderCtrl?.syncFromInput();
+      jurosSliderCtrl?.syncFromInput();
+      runCalculation();
+    },
   });
 
   // Escuta alteração de tema para redesenhar o gráfico com as cores adequadas

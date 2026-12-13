@@ -151,6 +151,13 @@
                   inputmode="numeric"
                 />
               </div>
+              <div class="tactile-slider-wrap">
+                <input type="range" id="slider-monthly-deposit" class="tactile-slider" min="0" max="10000" step="100" value="0" aria-label="Ajustar investimento mensal" />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">R$ 0</span>
+                  <span class="slider-max-label">R$ 10 mil</span>
+                </div>
+              </div>
             </div>
 
             <!-- Taxa de Juros -->
@@ -173,6 +180,13 @@
                   <option value="monthly">a.m. (mensal)</option>
                 </select>
               </div>
+              <div class="tactile-slider-wrap">
+                <input type="range" id="slider-interest-rate" class="tactile-slider" min="0" max="30" step="0.5" value="0" aria-label="Ajustar taxa de juros" />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">0%</span>
+                  <span class="slider-max-label">30% a.a.</span>
+                </div>
+              </div>
             </div>
 
             <!-- Período -->
@@ -194,6 +208,13 @@
                   <option value="years">anos</option>
                   <option value="months">meses</option>
                 </select>
+              </div>
+              <div class="tactile-slider-wrap">
+                <input type="range" id="slider-period" class="tactile-slider" min="1" max="40" step="1" value="1" aria-label="Ajustar período" />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">1 ano</span>
+                  <span class="slider-max-label">40 anos</span>
+                </div>
               </div>
             </div>
           </div>

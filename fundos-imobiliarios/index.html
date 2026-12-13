@@ -147,6 +147,13 @@
                 <input type="text" id="fii-dy" class="form-input" placeholder="Ex: 11,5" />
                 <span class="input-suffix">% a.a.</span>
               </div>
+              <div class="tactile-slider-wrap">
+                <input type="range" id="slider-fii-dy" class="tactile-slider" min="4" max="20" step="0.5" value="10" aria-label="Ajustar Dividend Yield anual" />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">4% a.a.</span>
+                  <span class="slider-max-label">20% a.a.</span>
+                </div>
+              </div>
             </div>
 
             <!-- Valor Atual da Cota (R$) -->
@@ -179,6 +186,13 @@
               <div class="input-wrapper">
                 <input type="number" id="fii-cotas-mensais" class="form-input" placeholder="0" min="0" step="1" />
                 <span class="input-suffix">cotas/mês</span>
+              </div>
+              <div class="tactile-slider-wrap">
+                <input type="range" id="slider-fii-cotas-mensais" class="tactile-slider" min="0" max="100" step="1" value="0" aria-label="Ajustar cotas compradas por mês" />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">0 cotas</span>
+                  <span class="slider-max-label">100 cotas</span>
+                </div>
               </div>
             </div>
 

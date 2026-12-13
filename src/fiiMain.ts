@@ -1,5 +1,6 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
+import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
   readIntParam,
@@ -42,6 +43,8 @@ const subtextRendimento = document.getElementById('kpi-rendimento-sub') as HTMLE
 const subtextCotasRendimento = document.getElementById('kpi-cotas-sub') as HTMLElement;
 
 let currentResult: FiiResult | null = null;
+let dySliderCtrl: TactileSliderController | null = null;
+let cotasMensaisSliderCtrl: TactileSliderController | null = null;
 
 function getInputs(): FiiInput {
   const ticker = tickerInput.value.trim() || 'FII';
@@ -100,7 +103,7 @@ function renderTable(result: FiiResult): void {
   tableBody.appendChild(fragment);
 }
 
-function updateUI(result: FiiResult): void {
+function updateUI(result: FiiResult, instant = false): void {
   currentResult = result;
 
   // 1. Animação GSAP nos KPIs
@@ -149,16 +152,16 @@ function updateUI(result: FiiResult): void {
   }
 
   // 3. Atualiza Gráfico Donut de Proporção
-  chartManager.updateChart(result);
+  chartManager.updateChart(result, instant);
 
   // 4. Renderiza Tabela de evolução
   renderTable(result);
 }
 
-function runCalculation(): void {
+function runCalculation(instant = false): void {
   const inputs = getInputs();
   const result = calcularFii(inputs);
-  updateUI(result);
+  updateUI(result, instant);
 }
 
 function resetForm(): void {
@@ -169,6 +172,9 @@ function resetForm(): void {
   cotasMensaisInput.value = '';
   if (prazoSelect) prazoSelect.value = '24';
   if (badgePrazo) badgePrazo.textContent = '24 Meses';
+
+  dySliderCtrl?.syncFromInput();
+  cotasMensaisSliderCtrl?.syncFromInput();
 
   clearShareParamsFromUrl();
   runCalculation();
@@ -214,6 +220,23 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   btnClear?.addEventListener('click', resetForm);
+
+  // Sliders táteis (60fps ao vivo)
+  dySliderCtrl = bindTactileSlider({
+    sliderEl: document.getElementById('slider-fii-dy') as HTMLInputElement | null,
+    inputEl: dyInput,
+    parseInput: (raw) => parsePercentageInput(raw),
+    formatToInput: (val) => val.toFixed(1).replace('.', ','),
+    onLiveChange: () => runCalculation(true),
+  });
+
+  cotasMensaisSliderCtrl = bindTactileSlider({
+    sliderEl: document.getElementById('slider-fii-cotas-mensais') as HTMLInputElement | null,
+    inputEl: cotasMensaisInput,
+    parseInput: (raw) => parseIntegerInput(raw),
+    formatToInput: (val) => String(Math.round(val)),
+    onLiveChange: () => runCalculation(true),
+  });
 
   // Configura Exportação em PDF Executivo (A4)
   setupPdfExport({
@@ -300,7 +323,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       return changed;
     },
-    onAfterHydrate: () => runCalculation(),
+    onAfterHydrate: () => {
+      dySliderCtrl?.syncFromInput();
+      cotasMensaisSliderCtrl?.syncFromInput();
+      runCalculation();
+    },
   });
 
   // Executa o cálculo inicial com campos zerados (se não veio de link compartilhado)

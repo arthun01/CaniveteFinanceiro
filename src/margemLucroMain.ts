@@ -1,5 +1,6 @@
 import { setupNavbar } from './utils/navbar';
 import { setupPdfExport } from './utils/pdfExport';
+import { bindTactileSlider, type TactileSliderController } from './utils/tactileSlider';
 import {
   clearShareParamsFromUrl,
   readIntParam,
@@ -61,6 +62,7 @@ const tableBody = document.getElementById('margem-table-body') as HTMLTableSecti
 
 let currentMode: ModoCalculoMargem = 'venda';
 let currentResult: MargemLucroResult | null = null;
+let pctSliderCtrl: TactileSliderController | null = null;
 
 /**
  * Atualiza o estado da interface ao alternar entre os modos
@@ -88,6 +90,7 @@ function setMode(newMode: ModoCalculoMargem): void {
     pctInput.placeholder = 'Será calculada automaticamente';
     pctInput.value = '';
     if (badgeTargetPct) badgeTargetPct.style.display = 'inline-block';
+    pctSliderCtrl?.setVisible(false);
   } else {
     // Usuário quer formar o preço a partir da margem desejada
     pctInput.readOnly = false;
@@ -98,6 +101,8 @@ function setMode(newMode: ModoCalculoMargem): void {
     vendaInput.placeholder = 'Será calculado automaticamente';
     vendaInput.value = '';
     if (badgeTargetVenda) badgeTargetVenda.style.display = 'inline-block';
+    pctSliderCtrl?.setVisible(true);
+    pctSliderCtrl?.syncFromInput();
   }
 }
 
@@ -330,6 +335,7 @@ function renderSensitivityTable(result: MargemLucroResult): void {
       if (margemVal) {
         setMode('margem');
         pctInput.value = margemVal;
+        pctSliderCtrl?.syncFromInput();
         runCalculation();
       }
     });
@@ -354,8 +360,10 @@ function resetSensitivityTable(): void {
 /**
  * Executa o cálculo com os dados atuais do formulário
  */
-function runCalculation(): void {
-  hideError();
+function runCalculation(instant = false, silentErrors = false): void {
+  if (!silentErrors) {
+    hideError();
+  }
 
   const quantidade = parseIntegerInput(qtdInput.value) || 1;
   const valorCompra = parseCurrencyInput(custoInput.value);
@@ -363,26 +371,34 @@ function runCalculation(): void {
   const margemLucro = parsePercentageInput(pctInput.value);
 
   if (valorCompra <= 0) {
-    showError('Por favor, informe um valor de compra (custo unitário) válido maior que zero.');
-    custoInput.focus();
+    if (!silentErrors) {
+      showError('Por favor, informe um valor de compra (custo unitário) válido maior que zero.');
+      custoInput.focus();
+    }
     return;
   }
 
   if (currentMode === 'venda') {
     if (valorVenda <= 0) {
-      showError('Informe o preço de venda unitário para calcular a margem e o markup.');
-      vendaInput.focus();
+      if (!silentErrors) {
+        showError('Informe o preço de venda unitário para calcular a margem e o markup.');
+        vendaInput.focus();
+      }
       return;
     }
   } else {
     if (!pctInput.value.trim()) {
-      showError('Informe a margem de lucro desejada em porcentagem (ex: 30 para 30%).');
-      pctInput.focus();
+      if (!silentErrors) {
+        showError('Informe a margem de lucro desejada em porcentagem (ex: 30 para 30%).');
+        pctInput.focus();
+      }
       return;
     }
     if (margemLucro >= 100) {
-      showError('A margem de lucro sobre a venda deve ser estritamente inferior a 100% quando há custo de aquisição.');
-      pctInput.focus();
+      if (!silentErrors) {
+        showError('A margem de lucro sobre a venda deve ser estritamente inferior a 100% quando há custo de aquisição.');
+        pctInput.focus();
+      }
       return;
     }
   }
@@ -397,6 +413,7 @@ function runCalculation(): void {
     });
 
     currentResult = result;
+    hideError();
 
     // Atualiza campo calculado correspondente
     if (currentMode === 'venda') {
@@ -422,12 +439,14 @@ function runCalculation(): void {
     updateViabilityStatus(result);
 
     // Atualiza gráfico de rosca
-    chartManager.updateChart(result);
+    chartManager.updateChart(result, instant);
 
     // Atualiza tabela de sensibilidade
     renderSensitivityTable(result);
   } catch (err: any) {
-    showError(err.message || 'Ocorreu um erro ao calcular a margem de lucro.');
+    if (!silentErrors) {
+      showError(err.message || 'Ocorreu um erro ao calcular a margem de lucro.');
+    }
   }
 }
 
@@ -468,6 +487,7 @@ function resetForm(): void {
 
   clearShareParamsFromUrl();
   setMode(currentMode);
+  pctSliderCtrl?.syncFromInput();
   custoInput.focus();
 }
 
@@ -479,6 +499,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // Aplica máscaras nos campos monetários
   attachCurrencyMask(custoInput);
   attachCurrencyMask(vendaInput);
+
+  // Slider tátil para Margem Desejada (60fps ao vivo)
+  pctSliderCtrl = bindTactileSlider({
+    sliderEl: document.getElementById('slider-margem-pct') as HTMLInputElement | null,
+    inputEl: pctInput,
+    parseInput: (raw) => parsePercentageInput(raw),
+    formatToInput: (val) => String(Math.round(val)),
+    onLiveChange: () => runCalculation(true, true),
+  });
 
   // Modo padrão inicial
   setMode('venda');
@@ -579,7 +608,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       return changed;
     },
-    onAfterHydrate: () => runCalculation(),
+    onAfterHydrate: () => {
+      pctSliderCtrl?.syncFromInput();
+      runCalculation();
+    },
   });
 
   // Escuta alteração de tema para atualizar o gráfico

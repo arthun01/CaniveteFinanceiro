@@ -27,14 +27,14 @@ export class ReservaChartManager {
   private pieChart: Chart | null = null;
   private barChart: Chart | null = null;
 
-  public updateCharts(result: ReservaResult, preferYearly = false): void {
-    this.renderProportionChart(result, false);
-    this.renderEvolutionChart(result, preferYearly, false);
+  public updateCharts(result: ReservaResult, preferYearly = false, instant = false): void {
+    this.renderProportionChart(result, false, instant);
+    this.renderEvolutionChart(result, preferYearly, false, instant);
   }
 
   public renderChartsForPrint(result: ReservaResult, preferYearly = false): void {
-    this.renderProportionChart(result, true);
-    this.renderEvolutionChart(result, preferYearly, true);
+    this.renderProportionChart(result, true, true);
+    this.renderEvolutionChart(result, preferYearly, true, true);
   }
 
   private isDarkMode(): boolean {
@@ -44,7 +44,7 @@ export class ReservaChartManager {
   /**
    * 1. Gráfico de Rosca: Alocação do Salário Mensal
    */
-  private renderProportionChart(result: ReservaResult, forceLight = false): void {
+  private renderProportionChart(result: ReservaResult, forceLight = false, instant = false): void {
     const canvas = document.getElementById('chart-pie') as HTMLCanvasElement;
     if (!canvas) return;
 
@@ -80,7 +80,7 @@ export class ReservaChartManager {
         responsive: true,
         maintainAspectRatio: false,
         cutout: '70%',
-        animation: forceLight ? false : undefined,
+        animation: forceLight || instant ? false : undefined,
         plugins: {
           legend: {
             position: 'bottom',
@@ -120,7 +120,7 @@ export class ReservaChartManager {
   /**
    * 2. Gráfico de Barras: Acúmulo do Saldo até a Meta
    */
-  private renderEvolutionChart(result: ReservaResult, preferYearly: boolean, forceLight = false): void {
+  private renderEvolutionChart(result: ReservaResult, preferYearly: boolean, forceLight = false, instant = false): void {
     const canvas = document.getElementById('chart-evolution') as HTMLCanvasElement;
     if (!canvas) return;
 
@@ -169,7 +169,7 @@ export class ReservaChartManager {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        animation: forceLight ? false : undefined,
+        animation: forceLight || instant ? false : undefined,
         scales: {
           x: {
             grid: {
