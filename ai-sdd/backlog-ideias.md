@@ -15,7 +15,7 @@
 | **P1 — Alta (UX/UI)** | 4 | ~~Transição Circular no Dark/Light Mode + Textura Dot-Grid Editorial~~ *(Concluído)* | Design & UX | Baixo | Muito Alto (Visual) |
 | **P1 — Alta (UX/UI)** | 5 | ~~Micro-Interações de Marca (Logo "Canivete" Viva + Acabamento Tátil)~~ *(Concluído)* | Design & UX | Baixo | Alto (Identidade) |
 | **P1 — Alta (UX/UI)** | 6 | ~~Sliders Táteis com Cálculo "Ao Vivo" (Live Feedback)~~ *(Concluído)* | Design & UX | Médio | Muito Alto (Uso) |
-| **P1 — Alta (UX/UI)** | 7 | Command Palette Global (`Ctrl+K` / `⌘K`) em Todas as Páginas | Design & UX | Médio | Muito Alto (App Feel) |
+| **P1 — Alta (UX/UI)** | 7 | ~~Command Palette Global (`Ctrl+K` / `⌘K`) em Todas as Páginas~~ *(Concluído)* | Design & UX | Médio | Muito Alto (App Feel) |
 | **P1 — Alta (UX/UI)** | 8 | Card Resumo em PNG para WhatsApp / Stories (Canvas Local) | Design & UX | Médio | Muito Alto (Viral) |
 | **P1 — Alta (UX/UI)** | 9 | Modo "Comparar Cenário A vs. B" com Delta Visual ao Vivo | Design & UX | Médio | Muito Alto (Decisão) |
 | **P2 — Expansão** | 10 | Comparador CLT vs. PJ | Nova Calculadora | Alto | Muito Alto (SEO) |
@@ -93,7 +93,8 @@
 
 ---
 
-### 7. Command Palette Global (`Ctrl+K` / `⌘K`) em Todas as Páginas
+### 7. Command Palette Global (`Ctrl+K` / `⌘K`) em Todas as Páginas *(Concluído)*
+- **Status Atual:** Implementado globalmente em [`src/utils/commandPalette.ts`](../src/utils/commandPalette.ts), [`src/partials/navbar.html`](../src/partials/navbar.html), [`src/utils/navbar.ts`](../src/utils/navbar.ts) e [`src/styles/components.css`](../src/styles/components.css), com glassmorphism em Light/Dark Mode, busca sem acentos por sinônimos, navegação 100% por teclado (`Ctrl+K`/`⌘K`, `↑`/`↓`, `Enter`, `Esc`) e ações rápidas contextuais.
 - **Onde atua:** Global (`src/partials/navbar.html`, novo `src/utils/commandPalette.ts`, `src/styles/components.css`).
 - **Proposta:**
   - Botão discreto de busca/atalho `⌘K` na navbar + atalho global `Ctrl+K` / `⌘K` abrindo um modal translúcido (glassmorphism) em qualquer página do site.

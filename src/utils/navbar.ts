@@ -1,6 +1,7 @@
 /**
- * Gerenciador de Navegação: Menu Hambúrguer Mobile e Dark Mode
+ * Gerenciador de Navegação: Menu Hambúrguer Mobile, Dark Mode e Command Palette Global
  */
+import { setupCommandPalette } from './commandPalette';
 
 export type Theme = 'light' | 'dark';
 
@@ -225,4 +226,7 @@ export function setupNavbar(): void {
       }, 2500);
     }
   });
+
+  // 4. Command Palette Global (Ctrl+K / ⌘K)
+  setupCommandPalette();
 }
