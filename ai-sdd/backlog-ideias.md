@@ -18,16 +18,17 @@
 | **P1 — Alta (UX/UI)** | 7 | ~~Command Palette Global (`Ctrl+K` / `⌘K`) em Todas as Páginas~~ *(Concluído)* | Design & UX | Médio | Muito Alto (App Feel) |
 | **P1 — Alta (UX/UI)** | 8 | ~~Card Resumo em PNG para WhatsApp / Stories (Canvas Local)~~ *(Concluído)* | Design & UX | Médio | Muito Alto (Viral) |
 | **P1 — Alta (UX/UI)** | 9 | ~~Modo "Comparar Cenário A vs. B" com Delta Visual ao Vivo~~ *(Concluído)* | Design & UX | Médio | Muito Alto (Decisão) |
-| **P2 — Expansão** | 10 | Comparador CLT vs. PJ | Nova Calculadora | Alto | Muito Alto (SEO) |
-| **P2 — Expansão** | 11 | Comparador Renda Fixa (CDB vs. LCI/LCA) | Nova Calculadora | Baixo | Alto (SEO) |
-| **P2 — Expansão** | 12 | Amortização Extraordinária & SAC vs. Price | Evolução | Médio | Alto |
-| **P2 — Expansão** | 13 | Quitação de Dívidas (Avalanche vs. Bola de Neve) | Nova Calculadora | Médio | Alto |
-| **P2 — Expansão** | 14 | Alugar vs. Financiar Imóvel | Nova Calculadora | Médio | Alto (Viral) |
-| **P2 — Expansão** | 15 | Favoritos & Recentes na Home (`localStorage`) | Plataforma | Baixo | Médio |
-| **P3 — Futuro** | 16 | Independência Financeira — FIRE (Regra dos 4%) | Nova Calculadora | Baixo/Médio | Médio/Alto |
-| **P3 — Futuro** | 17 | Divisão Proporcional de Contas (Casal / República) | Nova Calculadora | Baixo | Médio (Diferencial) |
-| **P3 — Futuro** | 18 | Férias, 13º Salário & Rescisão CLT | Nova Calculadora | Médio/Alto | Muito Alto (SEO) |
-| **P3 — Futuro** | 19 | Custo em Tempo de Vida ("Vale a Pena Comprar?") | Nova Calculadora | Baixo | Médio (Viral) |
+| **P1 — Institucional** | 10 | ~~Política de Privacidade & Termos de Uso (Links Ultraminimalistas)~~ *(Concluído)* | Plataforma / Legal | Baixo | Alto (Confiança & SEO) |
+| **P2 — Expansão** | 11 | Comparador CLT vs. PJ | Nova Calculadora | Alto | Muito Alto (SEO) |
+| **P2 — Expansão** | 12 | Comparador Renda Fixa (CDB vs. LCI/LCA) | Nova Calculadora | Baixo | Alto (SEO) |
+| **P2 — Expansão** | 13 | Amortização Extraordinária & SAC vs. Price | Evolução | Médio | Alto |
+| **P2 — Expansão** | 14 | Quitação de Dívidas (Avalanche vs. Bola de Neve) | Nova Calculadora | Médio | Alto |
+| **P2 — Expansão** | 15 | Alugar vs. Financiar Imóvel | Nova Calculadora | Médio | Alto (Viral) |
+| **P2 — Expansão** | 16 | Favoritos & Recentes na Home (`localStorage`) | Plataforma | Baixo | Médio |
+| **P3 — Futuro** | 17 | Independência Financeira — FIRE (Regra dos 4%) | Nova Calculadora | Baixo/Médio | Médio/Alto |
+| **P3 — Futuro** | 18 | Divisão Proporcional de Contas (Casal / República) | Nova Calculadora | Baixo | Médio (Diferencial) |
+| **P3 — Futuro** | 19 | Férias, 13º Salário & Rescisão CLT | Nova Calculadora | Médio/Alto | Muito Alto (SEO) |
+| **P3 — Futuro** | 20 | Custo em Tempo de Vida ("Vale a Pena Comprar?") | Nova Calculadora | Baixo | Médio (Viral) |
 
 ---
 
@@ -123,9 +124,40 @@
 
 ---
 
+### 10. Política de Privacidade & Termos de Uso (Links Ultraminimalistas) *(Concluído)*
+- **Status Atual:** Implementado em [`privacidade/index.html`](../privacidade/index.html), [`termos/index.html`](../termos/index.html), [`src/legalMain.ts`](../src/legalMain.ts), [`src/partials/footer.html`](../src/partials/footer.html) (removendo também o antigo link "Conheça o Saldo"), [`vite.config.ts`](../vite.config.ts), [`public/sitemap.xml`](../public/sitemap.xml), [`src/utils/commandPalette.ts`](../src/utils/commandPalette.ts) e [`src/styles/components.css`](../src/styles/components.css).
+- **Prioridade:** Próximo item (`P1 — Institucional / Confiança`)
+- **Onde atua:** Rodapé global ([`src/partials/footer.html`](../src/partials/footer.html)), duas novas páginas estáticas leves (`privacidade/index.html` e `termos/index.html`), `vite.config.ts`, `public/sitemap.xml` e `src/styles/components.css`.
+- **Diretriz Visual (Extremamente Minimalista):**
+  - Como não é um elemento central da experiência do produto, o acesso deve ser **quase invisível no dia a dia** — presente apenas para transparência, credibilidade e conformidade básica.
+  - **Posicionamento:** exclusivamente no rodapé (`src/partials/footer.html`), como micro-links discretos (`Privacidade · Termos`) em fonte reduzida (`11.5px`–`12px`), cor `var(--muted)` e opacidade suave (`~0.65`, realçando apenas no hover), sem ícones chamativos e sem competir com o link do Saldo ou do autor.
+  - **Restrições explícitas:** **não** colocar na navbar, **não** adicionar no trilho de ferramentas da Home, **não** exibir banners de cookies (o site não utiliza cookies de rastreamento) e manter oculto em `@media print`.
+  - Opcionalmente pesquisável via Command Palette (`Ctrl+K`) para quem procurar por *"privacidade"* ou *"termos"*.
+- **Arquitetura das Páginas (`/privacidade/` e `/termos/`):**
+  - Duas páginas HTML estáticas dedicadas com URL própria (ideal para compartilhamento, validação em buscadores e GitHub Pages via `{{root}}/privacidade/` e `{{root}}/termos/`).
+  - Reutilizam `<include-navbar />`, `<include-footer />`, Light/Dark Mode e tipografia editorial limpa em container de leitura estreito (`max-width: 760px`), sem carregar Chart.js ou GSAP.
+- **Conteúdo — Política de Privacidade (`/privacidade/`):**
+  1. **Processamento 100% Local (Zero-Knowledge):** esclarece que todos os dados financeiros informados (salários, aportes, custos, dívidas, patrimônio) são calculados estritamente no navegador do visitante e **nunca trafegam nem são armazenados em servidores**.
+  2. **Zero Cadastro, Zero Anúncios e Zero Cookies de Rastreamento:** não há login, coleta de dados pessoais (nome, e-mail, CPF) ou trackers publicitários.
+  3. **Uso Mínimo de `localStorage`:** transparência sobre o armazenamento estritamente funcional no dispositivo (preferência de tema Claro/Escuro em `canivete-financeiro-theme`).
+  4. **Links Compartilháveis (Query Params):** aviso claro de que, ao usar voluntariamente o recurso *"Copiar Link"*, os parâmetros da simulação ficam contidos na URL compartilhada sob responsabilidade do próprio usuário.
+  5. **Exportações Locais (PDF A4 e Imagem PNG):** confirma que a impressão em PDF e a geração de imagem via `<canvas>` ocorrem integralmente no dispositivo local.
+  6. **Hospedagem, Serviços de Terceiros e Contato:** menção objetiva à infraestrutura estática (GitHub Pages), fontes web (Google Fonts), links externos opcionais (GitHub / Saldo / apoio voluntário via Pix), canal de contato para dúvidas e data da última atualização.
+- **Conteúdo — Termos de Uso (`/termos/`):**
+  1. **Caráter Educacional e Informativo:** define que as calculadoras são ferramentas de apoio didático e estimativa — **não substituem aconselhamento financeiro, contábil, tributário ou jurídico** nem representam recomendação de investimentos.
+  2. **Precisão e Mudanças Legais/Econômicas:** esclarece que alíquotas, tabelas progressivas (INSS/IRRF), taxas de mercado e arredondamentos podem variar ou sofrer alterações oficiais; cabe ao usuário validar valores com contador ou instituição financeira antes de decisões definitivas.
+  3. **Gratuidade e Disponibilidade ("Como Está"):** serviço gratuito, de código aberto e sem garantia de disponibilidade ininterrupta; contribuições via Pix são estritamente voluntárias e não criam vínculo contratual.
+  4. **Propriedade Intelectual & Licença:** referência ao código-fonte público no GitHub (`CaniveteFinanceiro`) e uso permitido.
+  5. **Alterações nos Termos:** aviso conciso de que o documento pode ser atualizado periodicamente, exibindo sempre a data de vigência no topo.
+- **Critérios de Aceite:**
+  - Micro-links `Privacidade · Termos` ultradiscretos no rodapé em todas as páginas (desktop e mobile sem quebrar o equilíbrio do footer).
+  - Páginas `/privacidade/` e `/termos/` legíveis em Light/Dark Mode, responsivas, com `<link rel="canonical">` correta, adicionadas ao `vite.config.ts` e `public/sitemap.xml`, e build (`npm run build`) passando com zero erros.
+
+---
+
 ## P2 — Expansão Estratégica de Calculadoras (SEO & Utilidade)
 
-### 10. Comparador Salarial: CLT vs. PJ
+### 11. Comparador Salarial: CLT vs. PJ
 - **Categoria na Home:** `Crédito & Negócios`
 - **Proposta:** Descobrir quanto um profissional precisa faturar como PJ para empatar (ou superar) o ganho líquido real da CLT — e vice-versa.
 - **Inputs Principais:** Salário bruto CLT, benefícios (VR/VA, plano de saúde, PLR, VT), provisão de 13º, férias + 1/3 e FGTS; no lado PJ: faturamento mensal, alíquota Simples Nacional (Anexo III / V ou Fator R), contador e pró-labore/INSS.
@@ -134,7 +166,7 @@
 
 ---
 
-### 11. Comparador de Renda Fixa: CDB vs. LCI/LCA vs. Tesouro Selic
+### 12. Comparador de Renda Fixa: CDB vs. LCI/LCA vs. Tesouro Selic
 - **Categoria na Home:** `Investimentos`
 - **Proposta:** Comparar aplicações tributadas (com tabela regressiva de IR: 22,5% a 15%) contra títulos isentos (LCI, LCA, CRI, CRA).
 - **Inputs Principais:** Valor aplicado, prazo (dias/meses), taxa CDI/Selic anual, % do CDI do CDB e % do CDI da LCI/LCA.
@@ -143,7 +175,7 @@
 
 ---
 
-### 12. Evolução do Financiamento: Amortização Extraordinária + SAC vs. Price
+### 13. Evolução do Financiamento: Amortização Extraordinária + SAC vs. Price
 - **Categoria na Home:** Evolução de `/financiamento/` (ou nova aba/modo dentro do simulador).
 - **Proposta:**
   1. Comparar **Tabela SAC** (parcelas decrescentes) versus **Tabela Price** (parcelas fixas) lado a lado.
@@ -152,7 +184,7 @@
 
 ---
 
-### 13. Quitação de Dívidas: Método Avalanche vs. Bola de Neve
+### 14. Quitação de Dívidas: Método Avalanche vs. Bola de Neve
 - **Categoria na Home:** `Orçamento`
 - **Proposta:** Permitir que o usuário cadastre de 2 a 6 dívidas (nome, saldo devedor, taxa de juros mensal e parcela mínima) + valor extra disponível por mês para aceleração.
 - **Outputs & Gráficos:** Compara a ordem ideal de quitação pelo método **Avalanche** (menor custo total em juros) versus **Bola de Neve** (primeiras dívidas quitadas mais rápido para ganho psicológico), com cronograma mês a mês.
@@ -160,7 +192,7 @@
 
 ---
 
-### 14. Alugar vs. Financiar Imóvel
+### 15. Alugar vs. Financiar Imóvel
 - **Categoria na Home:** `Crédito & Negócios` (ou `Investimentos`)
 - **Proposta:** Responder matematicamente se compensa mais comprar financiado ou morar de aluguel investindo a entrada e a diferença mensal.
 - **Inputs Principais:** Valor do imóvel, entrada, taxa de financiamento, prazo, valor do aluguel mensal, rendimento líquido esperado dos investimentos, reajuste anual do aluguel e valorização estimada do imóvel.
@@ -168,7 +200,7 @@
 
 ---
 
-### 15. Favoritos & Usadas Recentemente na Home (`localStorage`)
+### 16. Favoritos & Usadas Recentemente na Home (`localStorage`)
 - **Categoria:** Plataforma (`index.html` + `src/portalMain.ts`)
 - **Proposta:** Conforme o catálogo passar de 10+ ferramentas, permitir marcar calculadoras favoritas (ícone discreto de estrela/pin) ou exibir um filtro rápido **"Recentes"** no Command Hub, tudo salvo estritamente no `localStorage` do usuário.
 - **Benefício:** Torna a Home ainda mais rápida para quem volta toda semana para usar as mesmas 2 ou 3 calculadoras.
@@ -177,26 +209,26 @@
 
 ## P3 — Próxima Onda (Cauda Longa & Ferramentas Virais)
 
-### 16. Independência Financeira & Regra dos 4% (FIRE)
+### 17. Independência Financeira & Regra dos 4% (FIRE)
 - **Categoria na Home:** `Investimentos`
 - **Proposta:** Calcular o "Número FIRE" (patrimônio necessário para viver de renda com taxa segura de retirada configurável) e quantos anos faltam considerando patrimônio atual, aportes mensais e rentabilidade real acima da inflação.
 
 ---
 
-### 17. Divisão Proporcional de Contas (Casal / República)
+### 18. Divisão Proporcional de Contas (Casal / República)
 - **Categoria na Home:** `Orçamento`
 - **Proposta:** Informar a renda líquida de 2 ou mais pessoas e listar as despesas compartilhadas da casa (aluguel, energia, internet, mercado). A ferramenta calcula automaticamente quanto cada pessoa paga de forma **proporcional à sua renda** versus divisão 50/50.
 - **Diferencial:** Simples, visual, muito prático no dia a dia e excelente para compartilhamento via link ou PDF.
 
 ---
 
-### 18. Pacote Trabalhista CLT: Férias, 13º Salário & Rescisão
+### 19. Pacote Trabalhista CLT: Férias, 13º Salário & Rescisão
 - **Categoria na Home:** `Crédito & Negócios`
 - **Proposta:** Simuladores objetivos para os 3 cálculos trabalhistas mais procurados pelos brasileiros, reaproveitando o motor progressivo de INSS e IRRF já construído em `src/services/impostoRendaCalculator.ts`.
 
 ---
 
-### 19. Custo em Tempo de Vida ("Vale a Pena Comprar?")
+### 20. Custo em Tempo de Vida ("Vale a Pena Comprar?")
 - **Categoria na Home:** `Orçamento`
 - **Proposta:** Ferramenta leve e altamente compartilhável: o usuário informa sua renda líquida e horas trabalhadas por semana, digita o preço de um item desejado e descobre:
   1. Quantas **horas e dias de trabalho** aquela compra custa;

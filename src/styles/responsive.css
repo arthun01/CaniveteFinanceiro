@@ -325,10 +325,10 @@
   }
 
   .footer-content {
-    flex-direction: column;
+    flex-direction: column-reverse;
     justify-content: center;
     text-align: center;
-    gap: 12px;
+    gap: 10px;
     font-size: 13px;
   }
 

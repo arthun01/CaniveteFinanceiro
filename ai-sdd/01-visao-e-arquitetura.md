@@ -157,9 +157,8 @@ export default defineConfig({
 
 ---
 
-## 5. 🌐 Integração com Aplicações Externas ("Saldo")
+## 5. 🛡️ Rodapé Unificado & Páginas Institucionais
 
-O CaniveteFinanceiro compartilha diretrizes estéticas e de marca com a aplicação financeira irmã **"Saldo"**:
-- O rodapé de todas as páginas contém a menção e link:  
-  `Conheça o Saldo ©` (com ícone da moeda verde).
-- O design tokens do CSS reproduzem perfeitamente os contrastes, raio de curvatura e botões da aplicação externa para que a transição entre ambas pareça parte do mesmo ecossistema integrado.
+O rodapé de todas as páginas é injetado a partir de `src/partials/footer.html` e mantém estética minimalista:
+- Micro-links discretos para **Política de Privacidade** (`{{root}}/privacidade/`) e **Termos de Uso** (`{{root}}/termos/`), sem banners de cookies e sem poluir a navbar.
+- Crédito do autor (`Arthur (@arthun01)`) com link para o GitHub.

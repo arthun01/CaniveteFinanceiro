@@ -30,6 +30,8 @@ function htmlPartialsPlugin(): Plugin {
         else if (normalized.includes('financiamento')) activePage = 'financiamento';
         else if (normalized.includes('margem-de-lucro')) activePage = 'margem-de-lucro';
         else if (normalized.includes('regra-50-30-20')) activePage = 'regra-50-30-20';
+        else if (normalized.includes('privacidade')) activePage = 'privacidade';
+        else if (normalized.includes('termos')) activePage = 'termos';
 
         function loadPartial(name: string): string {
           const file = resolve(partialsDir, `${name}.html`);
@@ -77,6 +79,8 @@ export default defineConfig({
         financiamento: resolve(__dirname, 'financiamento/index.html'),
         margemDeLucro: resolve(__dirname, 'margem-de-lucro/index.html'),
         regra503020: resolve(__dirname, 'regra-50-30-20/index.html'),
+        privacidade: resolve(__dirname, 'privacidade/index.html'),
+        termos: resolve(__dirname, 'termos/index.html'),
       },
     },
   },
