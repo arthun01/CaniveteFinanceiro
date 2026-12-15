@@ -116,7 +116,8 @@ export function initPortal(): void {
     previewTimeline = tl;
 
     switch (previewType) {
-      case 'compound-curve': {
+      case 'compound-curve':
+      case 'fire-milestone': {
         const line = stagePreview.querySelector<SVGPathElement>('.specimen-curve-line');
         const area = stagePreview.querySelector<SVGPathElement>('.specimen-curve-area');
         const dot = stagePreview.querySelector<SVGCircleElement>('.specimen-curve-dot');

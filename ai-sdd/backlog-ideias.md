@@ -25,7 +25,7 @@
 | **P2 — Expansão** | 14 | Quitação de Dívidas (Avalanche vs. Bola de Neve) | Nova Calculadora | Médio | Alto |
 | **P2 — Expansão** | 15 | Alugar vs. Financiar Imóvel | Nova Calculadora | Médio | Alto (Viral) |
 | **P2 — Expansão** | 16 | Favoritos & Recentes na Home (`localStorage`) | Plataforma | Baixo | Médio |
-| **P3 — Futuro** | 17 | Independência Financeira — FIRE (Regra dos 4%) | Nova Calculadora | Baixo/Médio | Médio/Alto |
+| **P3 — Concluído** | 17 | ~~Independência Financeira — FIRE (Regra dos 4%)~~ *(Concluído)* | Nova Calculadora | Médio | Muito Alto (SEO & Viral) |
 | **P3 — Futuro** | 18 | Divisão Proporcional de Contas (Casal / República) | Nova Calculadora | Baixo | Médio (Diferencial) |
 | **P3 — Futuro** | 19 | Férias, 13º Salário & Rescisão CLT | Nova Calculadora | Médio/Alto | Muito Alto (SEO) |
 | **P3 — Futuro** | 20 | Custo em Tempo de Vida ("Vale a Pena Comprar?") | Nova Calculadora | Baixo | Médio (Viral) |
@@ -209,9 +209,26 @@
 
 ## P3 — Próxima Onda (Cauda Longa & Ferramentas Virais)
 
-### 17. Independência Financeira & Regra dos 4% (FIRE)
-- **Categoria na Home:** `Investimentos`
-- **Proposta:** Calcular o "Número FIRE" (patrimônio necessário para viver de renda com taxa segura de retirada configurável) e quantos anos faltam considerando patrimônio atual, aportes mensais e rentabilidade real acima da inflação.
+### 17. Independência Financeira & Regra dos 4% (FIRE) *(Concluído)*
+- **Status Atual:** Implementado em [`independencia-financeira/index.html`](../independencia-financeira/index.html), [`src/services/fireCalculator.ts`](../src/services/fireCalculator.ts), [`src/charts/fireChartManager.ts`](../src/charts/fireChartManager.ts), [`src/fireMain.ts`](../src/fireMain.ts) e documentado em [`features/14-independencia-financeira-fire.md`](./features/14-independencia-financeira-fire.md).
+- **Categoria na Home:** `Investimentos` • **Rota:** `/independencia-financeira/`
+- **Proposta:** Simulador completo de **Independência Financeira (FIRE — Financial Independence, Retire Early)** baseado no *Trinity Study* (Regra dos 4%) com taxa segura de retirada (SWR) totalmente configurável e cálculos em **valores reais** (poder de compra de hoje, já descontada a inflação).
+- **Inputs Principais (com Sliders Táteis 60fps):**
+  - **Custo de Vida Mensal Desejado (R\$/mês):** quanto o usuário precisa de renda passiva mensal para cobrir todas as despesas com tranquilidade.
+  - **Patrimônio Investido Atual (R\$):** capital que já rende hoje (opcional, padrão R\$ 0).
+  - **Aporte Mensal (R\$/mês):** quanto consegue investir regularmente todo mês (slider tátil dinâmico).
+  - **Rentabilidade Real Anual (% a.a. acima da inflação):** retorno líquido real estimado da carteira (slider `2%` a `14% a.a.`, ex.: `6% a.a.`).
+  - **Taxa Segura de Retirada — SWR (% a.a.):** percentual anual sacado do patrimônio na aposentadoria (slider `2,5%` a `6% a.a.`, padrão `4,0%` = multiplicador `25×` o custo anual).
+- **Outputs, Gráficos & Tabelas:**
+  - **4 KPI Cards:** *Número FIRE (Meta Patrimonial)*, *Tempo até a Independência* (anos/meses + ano previsto), *Renda Passiva Sustentável* e *Progresso Atual / Juros Reais Acumulados*.
+  - **Gráfico 1 (Evolução vs. Meta FIRE):** barras empilhadas (*Capital Aportado* + *Juros Reais*) ano a ano com linha horizontal tracejada da **Meta FIRE** marcando o ponto de virada.
+  - **Gráfico 2 (Composição do Patrimônio FIRE):** rosca separando *Patrimônio Inicial*, *Aportes Futuros* e *Juros Reais Compostos*.
+  - **Tabela Alternável (`.seg`):** *Trajetória Ano a Ano* (com destaque no ano em que o FIRE é atingido e renda passiva crescente) + *Sensibilidade da Taxa de Retirada (3% a 5%)* clicável para testar perfis conservadores ou arrojados.
+- **Recursos de Plataforma Integrados desde o Dia 1:**
+  - 3 **Chips de Exemplos Rápidos** (*Lean FIRE*, *FIRE Clássico 4%*, *Conservador 3,5%*).
+  - **Comparar Cenário A vs. B** ao vivo nos KPIs (ex.: impacto de aportar +R\$ 500/mês ou mudar SWR de 4% para 3,5%).
+  - **Exportação em PDF Executivo (A4)**, **Card Resumo em PNG (WhatsApp/Stories)** e **Link Compartilhável via URL**.
+  - Seção educacional explicando a **Regra dos 4% (Trinity Study)**, a diferença entre juros nominais e reais, e os perfis *Lean FIRE*, *FIRE Clássico* e *Fat FIRE*.
 
 ---
 

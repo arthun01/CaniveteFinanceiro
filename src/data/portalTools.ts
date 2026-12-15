@@ -29,7 +29,8 @@ export interface PortalTool {
     | 'fii-snowball'
     | 'price-amortization'
     | 'profit-margin'
-    | 'budget-503020';
+    | 'budget-503020'
+    | 'fire-milestone';
 }
 
 export const PORTAL_CATEGORIES: readonly PortalCategoryDef[] = [
@@ -259,6 +260,39 @@ export const PORTAL_TOOLS: readonly PortalTool[] = [
     ],
     previewType: 'budget-503020',
   },
+  {
+    id: 'independencia-financeira',
+    href: './independencia-financeira/',
+    title: 'Calculadora de Independência Financeira (FIRE)',
+    shortTitle: 'Independência (FIRE)',
+    category: 'investimentos',
+    categoryLabel: 'Investimentos',
+    tagline: 'Número FIRE, Regra dos 4% (Trinity Study) e anos até viver de renda',
+    description:
+      'Descubra o patrimônio necessário para cobrir seu custo de vida com retiradas sustentáveis em valores reais. Simule aportes, compare taxas de retirada (3% a 5%) e veja o ano previsto da sua liberdade financeira.',
+    highlights: [
+      'Cálculo do Número FIRE com Taxa Segura de Retirada (SWR) ajustável',
+      'Projeção em valores reais (acima da inflação) + linha de meta no gráfico',
+      'Tabela interativa de sensibilidade (3% a 5%) e comparação Cenário A vs. B',
+    ],
+    keywords: [
+      'fire',
+      'independencia',
+      'financeira',
+      'aposentadoria',
+      'viver de renda',
+      'regra dos 4%',
+      '4%',
+      'trinity',
+      'swr',
+      'taxa segura',
+      'retirada',
+      'patrimonio',
+      'renda passiva',
+      'liberdade',
+    ],
+    previewType: 'fire-milestone',
+  },
 ] as const;
 
 /**
@@ -407,6 +441,29 @@ export function renderToolPreview(previewType: PortalTool['previewType']): strin
             <span>Fixos · Variáveis · Investir</span>
             <span>Exportar PDF A4</span>
           </div>
+        </div>
+      `;
+
+    case 'fire-milestone':
+      return `
+        <div class="stage-specimen specimen-curve" aria-hidden="true">
+          <div class="specimen-header">
+            <span class="specimen-label">Meta FIRE · Regra dos 4%</span>
+            <span class="specimen-metric">25× custo anual</span>
+          </div>
+          <svg class="specimen-svg" viewBox="0 0 420 76" fill="none">
+            <defs>
+              <linearGradient id="sp-fire-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="currentColor" stop-opacity="0.24" />
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0.01" />
+              </linearGradient>
+            </defs>
+            <path class="specimen-curve-baseline" d="M 8 22 L 408 22" stroke="var(--lime-dark)" stroke-width="1.5" stroke-dasharray="5 4" />
+            <path class="specimen-curve-area" d="M 8 68 C 120 65, 225 46, 336 22 L 408 10 L 408 72 L 8 72 Z" fill="url(#sp-fire-fill)" />
+            <path class="specimen-curve-line" d="M 8 68 C 120 65, 225 46, 336 22 L 408 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            <circle class="specimen-curve-pulse" cx="336" cy="22" r="9" fill="var(--lime-dark)" opacity="0.3" />
+            <circle class="specimen-curve-dot" cx="336" cy="22" r="4.5" fill="var(--lime-dark)" stroke="var(--card-bg)" stroke-width="2" />
+          </svg>
         </div>
       `;
   }

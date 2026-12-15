@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Independência Financeira (FIRE — Regra dos 4%) | CaniveteFinanceiro</title>
+    <meta
+      name="description"
+      content="Descubra seu Número FIRE e em quantos anos você pode viver de renda usando a Regra dos 4% (Trinity Study). Simule aportes mensais, rentabilidade real e taxa segura de retirada."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Arthur (@arthun01)" />
+    <meta name="theme-color" content="#183f35" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://arthurrv.me/CaniveteFinanceiro/independencia-financeira/" />
+
+    <!-- Favicon & PWA Manifest -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../favicon.svg" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaniveteFinanceiro" />
+    <meta property="og:url" content="https://arthurrv.me/CaniveteFinanceiro/independencia-financeira/" />
+    <meta property="og:title" content="Calculadora de Independência Financeira (FIRE — Regra dos 4%)" />
+    <meta
+      property="og:description"
+      content="Calcule o patrimônio necessário para viver de renda com poder de compra preservado e veja o ano exato da sua independência financeira."
+    />
+    <meta property="og:image" content="https://arthurrv.me/CaniveteFinanceiro/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="pt_BR" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://arthurrv.me/CaniveteFinanceiro/independencia-financeira/" />
+    <meta name="twitter:title" content="Calculadora de Independência Financeira (FIRE — Regra dos 4%)" />
+    <meta
+      name="twitter:description"
+      content="Descubra seu Número FIRE, compare taxas seguras de retirada (3% a 5%) e projete sua independência financeira em valores reais."
+    />
+    <meta name="twitter:image" content="https://arthurrv.me/CaniveteFinanceiro/og-image.png" />
+
+    <!-- Preconnect Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos Estruturais -->
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="../src/styles/glass.css" />
+    <link rel="stylesheet" href="../src/styles/base.css" />
+    <link rel="stylesheet" href="../src/styles/components.css" />
+    <link rel="stylesheet" href="../src/styles/responsive.css" />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Calculadora de Independência Financeira (FIRE — Regra dos 4%)",
+            "url": "https://arthurrv.me/CaniveteFinanceiro/independencia-financeira/",
+            "description": "Simulador gratuito de Independência Financeira (FIRE) baseado na Regra dos 4% (Trinity Study) com taxa segura de retirada configurável e juros reais.",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "All",
+            "inLanguage": "pt-BR",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Arthur",
+              "url": "https://github.com/arthun01"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Início",
+                "item": "https://arthurrv.me/CaniveteFinanceiro/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Independência Financeira (FIRE)",
+                "item": "https://arthurrv.me/CaniveteFinanceiro/independencia-financeira/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "O que é o Número FIRE e como funciona a Regra dos 4%?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "O Número FIRE é o patrimônio investido necessário para cobrir seu custo de vida indefinidamente por meio de retiradas sustentáveis. Pela Regra dos 4% (Trinity Study), equivale a 25 vezes o seu gasto anual (ou 300 vezes o gasto mensal)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Por que usar rentabilidade real acima da inflação no cálculo FIRE?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Usar a rentabilidade real (já descontando a inflação, como IPCA + 6% a.a.) garante que o patrimônio projetado e a renda passiva mensal sejam expressos no poder de compra de hoje, sem distorção inflacionária."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <include-navbar />
+
+    <!-- HERO SECTION -->
+    <header class="hero container">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+        INDEPENDÊNCIA FINANCEIRA • REGRA DOS 4% (FIRE)
+      </div>
+      <h1 class="hero-title">
+        Calculadora de <span class="hero-title-gradient">Independência Financeira</span>
+      </h1>
+      <p class="hero-subtitle">
+        Descubra seu Número FIRE — o patrimônio necessário para viver de renda com poder de compra preservado — e simule em quantos anos você chega lá com aportes e juros reais.
+      </p>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+      <!-- 1. FORMULÁRIO -->
+      <section class="calculator-form-card" aria-label="Parâmetros do Plano FIRE">
+        <form id="fire-form" novalidate>
+          <div class="form-grid">
+            <!-- 1. Custo de Vida Mensal Desejado -->
+            <div class="input-group">
+              <label for="fire-expense" class="input-label">Custo de vida mensal (renda desejada)</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="fire-expense"
+                  class="form-input"
+                  inputmode="numeric"
+                  placeholder="R$ 0,00"
+                  aria-label="Custo de vida mensal desejado"
+                />
+              </div>
+            </div>
+
+            <!-- 2. Patrimônio Investido Atual -->
+            <div class="input-group">
+              <label for="fire-current" class="input-label">Patrimônio investido atual</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="fire-current"
+                  class="form-input"
+                  inputmode="numeric"
+                  placeholder="R$ 0,00"
+                  aria-label="Patrimônio investido atual"
+                />
+              </div>
+            </div>
+
+            <!-- 3. Aporte Mensal -->
+            <div class="input-group">
+              <label for="fire-contribution" class="input-label">Aporte mensal regular</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="fire-contribution"
+                  class="form-input"
+                  inputmode="numeric"
+                  placeholder="R$ 0,00"
+                  aria-label="Aporte mensal regular"
+                />
+              </div>
+              <div class="tactile-slider-wrap">
+                <input
+                  type="range"
+                  id="slider-fire-contribution"
+                  class="tactile-slider"
+                  min="0"
+                  max="15000"
+                  step="100"
+                  value="0"
+                  aria-label="Ajustar aporte mensal"
+                />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">R$ 0</span>
+                  <span class="slider-max-label">R$ 15 mil</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Rentabilidade Real Anual -->
+            <div class="input-group">
+              <label for="fire-return" class="input-label">Rentabilidade real (acima da inflação)</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="fire-return"
+                  class="form-input"
+                  inputmode="decimal"
+                  placeholder="6,0"
+                  aria-label="Rentabilidade real anual acima da inflação"
+                />
+                <span class="input-suffix">% a.a.</span>
+              </div>
+              <div class="tactile-slider-wrap">
+                <input
+                  type="range"
+                  id="slider-fire-return"
+                  class="tactile-slider"
+                  min="2"
+                  max="14"
+                  step="0.5"
+                  value="6"
+                  aria-label="Ajustar rentabilidade real anual"
+                />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">2% a.a.</span>
+                  <span class="slider-max-label">14% a.a.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Taxa Segura de Retirada (SWR) -->
+            <div class="input-group">
+              <label for="fire-swr" class="input-label">Taxa segura de retirada (SWR)</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="fire-swr"
+                  class="form-input"
+                  inputmode="decimal"
+                  placeholder="4,0"
+                  aria-label="Taxa segura de retirada anual"
+                />
+                <span class="input-suffix">% a.a.</span>
+              </div>
+              <div class="tactile-slider-wrap">
+                <input
+                  type="range"
+                  id="slider-fire-swr"
+                  class="tactile-slider"
+                  min="2.5"
+                  max="6"
+                  step="0.1"
+                  value="4"
+                  aria-label="Ajustar taxa segura de retirada"
+                />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">2,5%</span>
+                  <span class="slider-max-label">6,0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="btn-clear" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"></path>
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+              </svg>
+              Limpar
+            </button>
+            <button type="button" id="btn-share-link" class="btn btn-secondary" title="Copiar link compartilhável desta simulação">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span>Compartilhar</span>
+            </button>
+            <button type="button" id="btn-share-card" class="btn btn-secondary" title="Gerar imagem resumo em PNG para WhatsApp ou Stories">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Imagem</span>
+            </button>
+            <button type="button" id="btn-export-pdf" class="btn btn-secondary" title="Exportar planejamento FIRE completo em PDF">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              Exportar PDF
+            </button>
+            <button type="submit" id="btn-calculate" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+              Calcular FIRE
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2. RESULTADOS EM NÚMEROS (4 KPI CARDS) -->
+      <section class="results-section" aria-label="Resultados do Plano FIRE">
+        <div class="results-grid">
+          <!-- 1. Número FIRE (Hero Card) -->
+          <div class="kpi-card kpi-final balance-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Número FIRE (Meta)</span>
+              <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <circle cx="12" cy="12" r="6"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                </svg>
+              </div>
+            </div>
+            <div id="kpi-fire-number" class="kpi-value amount">R$ 0,00</div>
+            <div id="kpi-fire-sub" class="kpi-footer">Patrimônio necessário para viver de renda</div>
+          </div>
+
+          <!-- 2. Tempo até a Independência -->
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Tempo até o FIRE</span>
+              <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+            </div>
+            <div id="kpi-time-to-fire" class="kpi-value amount">0 anos</div>
+            <div id="kpi-time-sub" class="kpi-footer">Considerando aportes e juros reais</div>
+          </div>
+
+          <!-- 3. Renda Passiva Sustentável -->
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Renda Passiva Alvo</span>
+              <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23"></line>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              </div>
+            </div>
+            <div id="kpi-passive-income" class="kpi-value amount">R$ 0,00/mês</div>
+            <div id="kpi-passive-sub" class="kpi-footer">Poder de compra preservado (valores reais)</div>
+          </div>
+
+          <!-- 4. Juros Reais Acumulados -->
+          <div class="kpi-card kpi-profit">
+            <div class="kpi-header">
+              <span class="kpi-title">Juros Reais Acumulados</span>
+              <div class="kpi-icon" style="background: var(--green-soft); color: var(--positive);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                  <polyline points="17 6 23 6 23 12"></polyline>
+                </svg>
+              </div>
+            </div>
+            <div id="kpi-real-interest" class="kpi-value amount" style="color: var(--positive);">R$ 0,00</div>
+            <div id="kpi-interest-sub" class="kpi-footer">Rendimento composto acima da inflação</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. GRÁFICOS INTERATIVOS -->
+      <section class="charts-section" aria-label="Gráficos do Plano FIRE">
+        <div class="charts-grid">
+          <!-- Rosca: Composição do Patrimônio FIRE -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">Origem do Patrimônio FIRE</h3>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-pie"></canvas>
+            </div>
+          </div>
+
+          <!-- Barras + Linha da Meta FIRE -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">Trajetória Real até a Independência</h3>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-bar"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TABELA ALTERNÁVEL (TRAJETÓRIA vs. SENSIBILIDADE SWR) -->
+      <section class="table-section" aria-label="Tabela de Projeção e Sensibilidade FIRE">
+        <div class="table-card">
+          <div class="table-header">
+            <div>
+              <h3 class="table-title">Detalhamento da Jornada FIRE</h3>
+              <span id="fire-table-badge" style="font-size: 12px; color: var(--muted);">Aguardando simulação</span>
+            </div>
+            <div class="table-toggles" role="group" aria-label="Modo de exibição da tabela">
+              <button type="button" id="tab-trajectory" class="table-toggle-btn active">Trajetória Ano a Ano</button>
+              <button type="button" id="tab-sensitivity" class="table-toggle-btn">Taxas de Retirada (3%–5%)</button>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="evolution-table">
+              <thead id="fire-table-head"></thead>
+              <tbody id="fire-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SEÇÃO EDUCACIONAL -->
+      <section class="education-section" aria-label="Guia sobre Independência Financeira e Regra dos 4%">
+        <h2 class="edu-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          Como Funciona a Regra dos 4% (Movimento FIRE)?
+        </h2>
+        <div class="edu-content">
+          <p>
+            O movimento <strong>FIRE</strong> (<em>Financial Independence, Retire Early</em>) busca acumular um
+            patrimônio investido suficiente para que seus rendimentos custeiem integralmente o seu padrão de vida,
+            tornando o trabalho remunerado uma escolha e não uma obrigação.
+          </p>
+
+          <div class="formula-box">
+            Número FIRE = (Custo de Vida Mensal × 12) ÷ Taxa Segura de Retirada (SWR)
+          </div>
+
+          <p>
+            Popularizada pelo famoso <strong>Trinity Study</strong>, a <strong>Regra dos 4%</strong> mostrou que uma
+            carteira diversificada historicamente suportou retiradas anuais de 4% (corrigidas pela inflação) por
+            horizontes de 30 anos ou mais. Na prática, 4% ao ano equivale a acumular <strong>25× o seu gasto anual</strong>
+            (ou 300× o seu gasto mensal). Para aposentadorias muito longas (40+ anos), muitos planejadores preferem
+            taxas mais conservadoras, como <strong>3,5%</strong> (28,6×) ou <strong>3,0%</strong> (33,3×).
+          </p>
+
+          <div class="edu-grid">
+            <div class="edu-card">
+              <h3>Por que usar Rentabilidade Real?</h3>
+              <p>
+                Ao informar a taxa já descontando a inflação (ex.: um título IPCA+ 6% líquido), todos os valores da
+                tabela ficam expressos no <strong>poder de compra de hoje</strong> — R$ 8.000/mês daqui a 15 anos
+                comprará exatamente o que R$ 8.000 compra hoje.
+              </p>
+            </div>
+            <div class="edu-card">
+              <h3>Lean, Clássico e Fat FIRE</h3>
+              <p>
+                <strong>Lean FIRE</strong> prioriza custo de vida enxuto para atingir liberdade mais cedo;
+                <strong>FIRE Clássico</strong> mantém seu padrão atual confortável; e <strong>Fat FIRE</strong>
+                inclui folga generosa para viagens, saúde privada e imprevistos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <include-footer />
+
+    <script type="module" src="../src/fireMain.ts"></script>
+  </body>
+</html>
