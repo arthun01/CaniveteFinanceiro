@@ -58,6 +58,23 @@
     <link rel="stylesheet" href="./src/styles/components.css" />
     <link rel="stylesheet" href="./src/styles/responsive.css" />
 
+    <!-- Pré-pintura da Abertura Editorial (evita flash antes do GSAP carregar) -->
+    <script>
+      (function () {
+        try {
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduced) return;
+          var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+          var navType = navEntries && navEntries[0] ? navEntries[0].type : 'navigate';
+          var seen = sessionStorage.getItem('cf-intro-seen') === '1';
+          if (navType === 'reload' || !seen) {
+            document.documentElement.classList.add('has-portal-intro');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <noscript><style>.portal-intro-curtain{display:none!important}</style></noscript>
+
     <!-- Dados Estruturados Schema.org (JSON-LD) -->
     <script type="application/ld+json">
       {
@@ -83,6 +100,27 @@
     </script>
   </head>
   <body>
+    <!-- ABERTURA ANIMADA EDITORIAL — "LÂMINAS DO CANIVETE" -->
+    <div id="portal-intro-curtain" class="portal-intro-curtain" aria-hidden="true">
+      <div class="intro-stage">
+        <div class="intro-brand-row">
+          <div class="intro-blades">
+            <span class="intro-blade intro-blade-short"></span>
+            <span class="intro-blade intro-blade-tall"></span>
+          </div>
+          <div class="intro-wordmark-mask">
+            <span class="intro-wordmark">CaniveteFinanceiro</span>
+          </div>
+        </div>
+        <div class="intro-rule-track">
+          <span class="intro-rule-fill"></span>
+        </div>
+        <div class="intro-sub-mask">
+          <span class="intro-sub">Suíte Financeira · 100% Local</span>
+        </div>
+      </div>
+    </div>
+
     <include-navbar />
 
     <main class="container portal-shell">

@@ -3448,6 +3448,144 @@
 }
 
 /* =========================================================================
+   ABERTURA ANIMADA EDITORIAL — "LÂMINAS DO CANIVETE" (HOME)
+   ========================================================================= */
+.portal-intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 72% 24%, rgba(215, 245, 139, 0.14), transparent 46%),
+    linear-gradient(155deg, #112d25 0%, #0b1e18 55%, #071410 100%);
+  clip-path: inset(0% 0% 0% 0%);
+  will-change: clip-path, opacity;
+  cursor: pointer;
+  user-select: none;
+}
+
+.portal-intro-curtain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(215, 245, 139, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 72%);
+  pointer-events: none;
+}
+
+html.has-portal-intro {
+  overflow: hidden;
+}
+
+html.has-portal-intro .portal-intro-curtain {
+  display: flex;
+}
+
+.intro-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.intro-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.intro-blades {
+  position: relative;
+  width: 30px;
+  height: 38px;
+  transform: rotate(22deg);
+  flex-shrink: 0;
+}
+
+.intro-blade {
+  position: absolute;
+  bottom: 0;
+  width: 9px;
+  border-radius: 5px;
+  transform-origin: 50% 90%;
+  opacity: 0;
+}
+
+.intro-blade-short {
+  left: 0;
+  height: 24px;
+  background: rgba(236, 244, 239, 0.94);
+}
+
+.intro-blade-tall {
+  left: 15px;
+  height: 38px;
+  background: #d7f58b;
+  box-shadow: 0 0 24px rgba(215, 245, 139, 0.28);
+}
+
+.intro-wordmark-mask,
+.intro-sub-mask {
+  overflow: hidden;
+  padding-bottom: 2px;
+}
+
+.intro-wordmark {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  line-height: 1.1;
+  transform: translateY(112%);
+}
+
+.intro-rule-track {
+  width: min(260px, 68vw);
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.intro-rule-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(215, 245, 139, 0.4), #d7f58b);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.intro-sub {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(215, 245, 139, 0.78);
+  transform: translateY(120%);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-intro-curtain {
+    display: none !important;
+  }
+  html.has-portal-intro {
+    overflow: auto !important;
+  }
+}
+
+/* =========================================================================
    HOME BENTO GRID ASSIMÉTRICO COM PRÉVIA INTERATIVA AO VIVO
    ========================================================================= */
 .bento-grid {
@@ -5601,6 +5739,7 @@ dialog.donate-dialog::backdrop {
   .seg,
   .table-scroll-hint,
   .share-toast,
+  .portal-intro-curtain,
   .cmd-palette-backdrop,
   .cmd-trigger-btn,
   .share-card-backdrop,

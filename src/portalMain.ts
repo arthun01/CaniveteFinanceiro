@@ -552,12 +552,23 @@ export function initPortal(): void {
   }
   applyFilters();
 
-  // Entrada em cascata elegante (respeitando prefers-reduced-motion)
-  if (!prefersReducedMotion()) {
+  const introCurtain = document.getElementById('portal-intro-curtain') as HTMLElement | null;
+  const shouldPlayIntro =
+    Boolean(introCurtain) &&
+    document.documentElement.classList.contains('has-portal-intro') &&
+    !prefersReducedMotion();
+
+  let homeEntered = false;
+  function playHomeEntrance(delay = 0): void {
+    if (homeEntered) return;
+    homeEntered = true;
+    if (prefersReducedMotion()) return;
+
     gsap.from('.portal-header, .portal-controls', {
       y: 14,
       opacity: 0,
-      duration: 0.45,
+      duration: 0.46,
+      delay,
       stagger: 0.06,
       ease: 'power3.out',
       clearProps: 'transform,opacity',
@@ -565,10 +576,11 @@ export function initPortal(): void {
 
     gsap.from('.bento-live-preview, .bento-card', {
       y: 18,
+      scale: 0.985,
       opacity: 0,
-      duration: 0.48,
-      stagger: 0.04,
-      delay: 0.08,
+      duration: 0.5,
+      delay: delay + 0.06,
+      stagger: 0.035,
       ease: 'power3.out',
       clearProps: 'transform,opacity',
     });
@@ -577,8 +589,115 @@ export function initPortal(): void {
     if (initialTool) {
       window.setTimeout(() => {
         animateStagePreview(initialTool.previewType);
-      }, 280);
+      }, Math.round((delay + 0.32) * 1000));
     }
+  }
+
+  if (shouldPlayIntro && introCurtain) {
+    try {
+      sessionStorage.setItem('cf-intro-seen', '1');
+    } catch {
+      // Ignora em navegação privada restrita
+    }
+
+    const shortBlade = introCurtain.querySelector<HTMLElement>('.intro-blade-short');
+    const tallBlade = introCurtain.querySelector<HTMLElement>('.intro-blade-tall');
+    const wordmark = introCurtain.querySelector<HTMLElement>('.intro-wordmark');
+    const ruleFill = introCurtain.querySelector<HTMLElement>('.intro-rule-fill');
+    const subText = introCurtain.querySelector<HTMLElement>('.intro-sub');
+    const introStage = introCurtain.querySelector<HTMLElement>('.intro-stage');
+
+    let finished = false;
+    const cleanupIntro = (): void => {
+      if (finished) return;
+      finished = true;
+      document.documentElement.classList.remove('has-portal-intro');
+      introCurtain.remove();
+    };
+
+    const tl = gsap.timeline({
+      onComplete: cleanupIntro,
+    });
+
+    // Estado inicial das lâminas dobradas e textos ocultos atrás da máscara
+    if (shortBlade) gsap.set(shortBlade, { scaleY: 0.15, rotate: -28, opacity: 0 });
+    if (tallBlade) gsap.set(tallBlade, { scaleY: 0.15, rotate: -34, opacity: 0 });
+    if (wordmark) gsap.set(wordmark, { y: 0, yPercent: 112 });
+    if (subText) gsap.set(subText, { y: 0, yPercent: 120, opacity: 0 });
+    if (ruleFill) gsap.set(ruleFill, { scaleX: 0 });
+
+    // 1. Abertura mecânica das duas lâminas do canivete
+    if (shortBlade) {
+      tl.to(
+        shortBlade,
+        { scaleY: 1, rotate: 0, opacity: 1, duration: 0.4, ease: 'back.out(1.75)' },
+        0.04
+      );
+    }
+    if (tallBlade) {
+      tl.to(
+        tallBlade,
+        { scaleY: 1, rotate: 0, opacity: 1, duration: 0.44, ease: 'back.out(1.85)' },
+        0.11
+      );
+    }
+
+    // 2. Tipografia sobe da máscara + linha de precisão verde-lima
+    if (wordmark) {
+      tl.to(wordmark, { yPercent: 0, duration: 0.46, ease: 'power3.out' }, 0.18);
+    }
+    if (ruleFill) {
+      tl.to(ruleFill, { scaleX: 1, duration: 0.58, ease: 'power2.inOut' }, 0.22);
+    }
+    if (subText) {
+      tl.to(subText, { yPercent: 0, opacity: 1, duration: 0.36, ease: 'power2.out' }, 0.36);
+    }
+
+    // 3. Pausa breve de leitura + saída suave do conteúdo + cortina sobe revelando o Bento Grid
+    if (introStage) {
+      tl.to(introStage, { y: -22, opacity: 0, duration: 0.26, ease: 'power2.in' }, 1.06);
+    }
+    tl.to(
+      introCurtain,
+      {
+        clipPath: 'inset(0% 0% 100% 0%)',
+        duration: 0.58,
+        ease: 'expo.inOut',
+      },
+      1.14
+    );
+
+    // Sincroniza entrada do Bento Grid exatamente quando a cortina começa a revelar
+    tl.call(() => playHomeEntrance(0), [], 1.2);
+
+    // Permite pular instantaneamente com 1 clique ou tecla
+    const skipIntro = (): void => {
+      if (finished) return;
+      tl.kill();
+      playHomeEntrance(0.06);
+      gsap.to(introCurtain, {
+        clipPath: 'inset(0% 0% 100% 0%)',
+        duration: 0.26,
+        ease: 'power3.inOut',
+        onComplete: cleanupIntro,
+      });
+    };
+
+    introCurtain.addEventListener('click', skipIntro, { once: true });
+    document.addEventListener(
+      'keydown',
+      () => {
+        if (!finished) skipIntro();
+      },
+      { once: true }
+    );
+
+    // Trava de segurança absoluta para garantir remoção da cortina
+    window.setTimeout(cleanupIntro, 2800);
+  } else {
+    document.documentElement.classList.remove('has-portal-intro');
+    introCurtain?.remove();
+    playHomeEntrance(0);
   }
 }
 
