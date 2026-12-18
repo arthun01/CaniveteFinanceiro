@@ -27,39 +27,65 @@ function prefersReducedMotion(): boolean {
   );
 }
 
+function updateSliderFill(slider: HTMLInputElement): void {
+  const min = parseFloat(slider.min) || 0;
+  const max = parseFloat(slider.max) || 100;
+  const val = parseFloat(slider.value);
+  const clamped = Number.isFinite(val) ? Math.min(max, Math.max(min, val)) : min;
+  const pct = max > min ? ((clamped - min) / (max - min)) * 100 : 0;
+  slider.style.setProperty('--slider-pct', `${pct.toFixed(2)}%`);
+}
+
 export function initPortal(): void {
   setupNavbar();
 
+  const bentoGrid = document.getElementById('bento-grid') as HTMLElement | null;
+  const previewCard = document.getElementById('bento-live-preview') as HTMLElement | null;
   const searchInput = document.getElementById('portal-search-input') as HTMLInputElement | null;
   const searchClearBtn = document.getElementById('portal-search-clear') as HTMLButtonElement | null;
   const resetFiltersBtn = document.getElementById('portal-reset-filters') as HTMLButtonElement | null;
   const filterButtons = Array.from(
     document.querySelectorAll<HTMLButtonElement>('.portal-filter-pill')
   );
-  const railScroll = document.getElementById('tool-rail-scroll') as HTMLElement | null;
-  const railItems = Array.from(
-    document.querySelectorAll<HTMLAnchorElement>('.tool-rail-item')
+  const bentoCards = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('.bento-card')
   );
   const emptyStateEl = document.getElementById('portal-empty-state') as HTMLElement | null;
-  const railCountEl = document.getElementById('portal-rail-count') as HTMLElement | null;
 
-  // Stage elements
-  const stagePanel = document.querySelector<HTMLElement>('.portal-stage');
+  // Elementos da Prévia Interativa Hero
   const stageContent = document.getElementById('portal-stage-content') as HTMLElement | null;
   const stageCategory = document.getElementById('stage-category') as HTMLElement | null;
   const stageCounter = document.getElementById('stage-counter') as HTMLElement | null;
   const stageTitle = document.getElementById('stage-title') as HTMLElement | null;
   const stageDescription = document.getElementById('stage-description') as HTMLElement | null;
   const stagePreview = document.getElementById('stage-preview') as HTMLElement | null;
-  const stageHighlights = document.getElementById('stage-highlights') as HTMLUListElement | null;
   const stageCta = document.getElementById('stage-cta') as HTMLAnchorElement | null;
+  const prevBtn = document.getElementById('bento-prev-tool') as HTMLButtonElement | null;
+  const nextBtn = document.getElementById('bento-next-tool') as HTMLButtonElement | null;
+
+  // Elementos do Mini-Simulador ao Vivo
+  const demoMetricLabel = document.getElementById('bento-demo-metric-label') as HTMLElement | null;
+  const demoMetricValue = document.getElementById('bento-demo-metric-value') as HTMLElement | null;
+  const demoMetricSub = document.getElementById('bento-demo-metric-sub') as HTMLElement | null;
+  const demoControlLabel = document.getElementById('bento-demo-control-label') as HTMLElement | null;
+  const demoControlVal = document.getElementById('bento-demo-control-val') as HTMLElement | null;
+  const demoSlider = document.getElementById('bento-demo-slider') as HTMLInputElement | null;
+  const demoMinEl = document.getElementById('bento-demo-min') as HTMLElement | null;
+  const demoMaxEl = document.getElementById('bento-demo-max') as HTMLElement | null;
 
   const toolsById = new Map<string, PortalTool>();
-  const toolOrderById = new Map<string, number>();
+  const cardOrderById = new Map<string, number>();
 
-  PORTAL_TOOLS.forEach((tool, idx) => {
+  PORTAL_TOOLS.forEach((tool) => {
     toolsById.set(tool.id, tool);
-    toolOrderById.set(tool.id, idx + 1);
+  });
+
+  // Ordem visual definida pelos cards no Bento Grid (para contador 01 / 08 consistente)
+  bentoCards.forEach((card, idx) => {
+    const id = card.dataset.toolId ?? '';
+    cardOrderById.set(id, idx + 1);
+    const indexEl = card.querySelector<HTMLElement>('.bento-card-index');
+    if (indexEl) indexEl.textContent = formatIndex(idx + 1);
   });
 
   // Sincroniza contadores dinâmicos nas categorias (escalável para 10, 20+ calculadoras)
@@ -73,36 +99,17 @@ export function initPortal(): void {
     badge.textContent = String(count);
   });
 
-  // Sincroniza numeração no trilho
-  railItems.forEach((item) => {
-    const id = item.dataset.toolId ?? '';
-    const order = toolOrderById.get(id);
-    const indexEl = item.querySelector<HTMLElement>('.tool-rail-index');
-    if (order !== undefined && indexEl) {
-      indexEl.textContent = formatIndex(order);
-    }
-  });
+  // Memória leve dos valores arrastados pelo usuário no mini-simulador durante a sessão
+  const demoValues = new Map<string, number>();
 
   let activeCategory: PortalCategoryId = 'todas';
   let searchQuery = '';
-  let activeToolId: string = PORTAL_TOOLS[0]?.id ?? '';
-
-  function getVisibleItems(): HTMLAnchorElement[] {
-    return railItems.filter((item) => !item.hidden);
-  }
-
-  function updateScrollFades(): void {
-    if (!railScroll) return;
-    const { scrollTop, scrollHeight, clientHeight } = railScroll;
-    const hasOverflow = scrollHeight > clientHeight + 2;
-    const atTop = scrollTop <= 4;
-    const atBottom = scrollTop + clientHeight >= scrollHeight - 4;
-
-    railScroll.classList.toggle('has-scroll-top', hasOverflow && !atTop);
-    railScroll.classList.toggle('has-scroll-bottom', hasOverflow && !atBottom);
-  }
-
+  let activeToolId: string = bentoCards[0]?.dataset.toolId || PORTAL_TOOLS[0]?.id || '';
   let previewTimeline: gsap.core.Timeline | null = null;
+
+  function getVisibleCards(): HTMLAnchorElement[] {
+    return bentoCards.filter((card) => !card.hidden);
+  }
 
   function animateStagePreview(previewType: PortalTool['previewType']): void {
     if (!stagePreview || prefersReducedMotion()) return;
@@ -126,17 +133,17 @@ export function initPortal(): void {
         if (line) {
           const length = typeof line.getTotalLength === 'function' ? line.getTotalLength() : 440;
           gsap.set(line, { strokeDasharray: length, strokeDashoffset: length });
-          tl.to(line, { strokeDashoffset: 0, duration: 0.62, ease: 'power2.out' }, 0);
+          tl.to(line, { strokeDashoffset: 0, duration: 0.56, ease: 'power2.out' }, 0);
         }
         if (area) {
-          tl.fromTo(area, { opacity: 0 }, { opacity: 1, duration: 0.48 }, 0.14);
+          tl.fromTo(area, { opacity: 0 }, { opacity: 1, duration: 0.44 }, 0.12);
         }
         if (dot) {
           tl.fromTo(
             dot,
             { scale: 0, transformOrigin: 'center center' },
-            { scale: 1, duration: 0.28, ease: 'back.out(2.2)' },
-            0.44
+            { scale: 1, duration: 0.26, ease: 'back.out(2.2)' },
+            0.38
           );
         }
         if (pulse) {
@@ -144,12 +151,12 @@ export function initPortal(): void {
           tl.to(
             pulse,
             {
-              opacity: 0.28,
+              opacity: 0.3,
               scale: 1,
               duration: 0.28,
               onComplete: () => pulse.classList.add('is-pulsing'),
             },
-            0.48
+            0.42
           );
         }
         break;
@@ -161,7 +168,7 @@ export function initPortal(): void {
           tl.fromTo(
             fills,
             { scaleX: 0, transformOrigin: 'left center' },
-            { scaleX: 1, duration: 0.44, stagger: 0.08 }
+            { scaleX: 1, duration: 0.4, stagger: 0.08 }
           );
         }
         break;
@@ -173,7 +180,7 @@ export function initPortal(): void {
           tl.fromTo(
             bars,
             { scaleY: 0, transformOrigin: 'bottom center' },
-            { scaleY: 1, duration: 0.38, stagger: 0.055 }
+            { scaleY: 1, duration: 0.36, stagger: 0.05 }
           );
         }
         break;
@@ -186,7 +193,7 @@ export function initPortal(): void {
           tl.fromTo(
             bars,
             { scaleY: 0, transformOrigin: 'bottom center' },
-            { scaleY: 1, duration: 0.36, stagger: 0.042 },
+            { scaleY: 1, duration: 0.34, stagger: 0.04 },
             0
           );
         }
@@ -194,8 +201,8 @@ export function initPortal(): void {
           tl.fromTo(
             threshold,
             { scaleX: 0, transformOrigin: 'left center', opacity: 0 },
-            { scaleX: 1, opacity: 1, duration: 0.4 },
-            0.16
+            { scaleX: 1, opacity: 1, duration: 0.38 },
+            0.14
           );
         }
         break;
@@ -207,7 +214,7 @@ export function initPortal(): void {
           tl.fromTo(
             stacks,
             { scaleY: 0, transformOrigin: 'bottom center' },
-            { scaleY: 1, duration: 0.38, stagger: 0.05 }
+            { scaleY: 1, duration: 0.36, stagger: 0.045 }
           );
         }
         break;
@@ -220,7 +227,7 @@ export function initPortal(): void {
           tl.fromTo(
             segments,
             { scaleX: 0, transformOrigin: 'left center' },
-            { scaleX: 1, duration: 0.42, stagger: 0.09 }
+            { scaleX: 1, duration: 0.38, stagger: 0.08 }
           );
         }
         break;
@@ -228,69 +235,86 @@ export function initPortal(): void {
     }
   }
 
-  function renderStage(tool: PortalTool, animate: boolean): void {
-    const order = toolOrderById.get(tool.id) ?? 1;
-    const total = PORTAL_TOOLS.length;
+  function updateLiveDemoValues(tool: PortalTool, numericVal: number): void {
+    const demo = tool.liveDemo;
+    demoValues.set(tool.id, numericVal);
+
+    const res = demo.compute(numericVal);
+    if (demoControlVal) demoControlVal.textContent = demo.formatControl(numericVal);
+    if (demoMetricLabel) demoMetricLabel.textContent = res.metricLabel;
+    if (demoMetricValue) demoMetricValue.textContent = res.metricValue;
+    if (demoMetricSub) demoMetricSub.textContent = res.metricSub;
+    if (stageCta) stageCta.href = `${tool.href}${res.queryString}`;
+  }
+
+  function renderPreview(tool: PortalTool, animate: boolean): void {
+    const order = cardOrderById.get(tool.id) ?? 1;
+    const total = bentoCards.length || PORTAL_TOOLS.length;
 
     if (stageCategory) stageCategory.textContent = tool.categoryLabel;
     if (stageCounter) stageCounter.textContent = `${formatIndex(order)} / ${formatIndex(total)}`;
     if (stageTitle) stageTitle.textContent = tool.title;
-    if (stageDescription) stageDescription.textContent = tool.description;
+    if (stageDescription) stageDescription.textContent = tool.tagline;
     if (stagePreview) stagePreview.innerHTML = renderToolPreview(tool.previewType);
-    if (stageHighlights) {
-      stageHighlights.innerHTML = tool.highlights.map((text) => `<li>${text}</li>`).join('');
+
+    const demo = tool.liveDemo;
+    const savedVal = demoValues.get(tool.id) ?? demo.defaultValue;
+
+    if (demoControlLabel) demoControlLabel.textContent = demo.controlLabel;
+    if (demoMinEl) demoMinEl.textContent = demo.minLabel;
+    if (demoMaxEl) demoMaxEl.textContent = demo.maxLabel;
+
+    if (demoSlider) {
+      demoSlider.min = String(demo.min);
+      demoSlider.max = String(demo.max);
+      demoSlider.step = String(demo.step);
+      demoSlider.value = String(savedVal);
+      updateSliderFill(demoSlider);
     }
-    if (stageCta) {
-      stageCta.href = tool.href;
-    }
+
+    updateLiveDemoValues(tool, savedVal);
 
     if (animate && stageContent && !prefersReducedMotion()) {
       gsap.fromTo(
         stageContent,
-        { opacity: 0.45, y: 6 },
+        { opacity: 0.62, y: 5 },
         { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out', overwrite: true }
       );
-
-      if (stageHighlights) {
-        const items = stageHighlights.querySelectorAll('li');
-        if (items.length > 0) {
-          gsap.fromTo(
-            items,
-            { opacity: 0, x: -5 },
-            { opacity: 1, x: 0, duration: 0.24, stagger: 0.045, ease: 'power2.out', overwrite: true }
-          );
-        }
-      }
-
       animateStagePreview(tool.previewType);
     }
   }
 
-  function selectTool(toolId: string, animate = true, scrollIntoRail = false): void {
+  function selectTool(toolId: string, animate = true): void {
     const tool = toolsById.get(toolId);
     if (!tool) return;
 
     const changed = activeToolId !== toolId;
     activeToolId = toolId;
 
-    railItems.forEach((item) => {
-      const isMatch = item.dataset.toolId === toolId;
-      item.classList.toggle('is-active', isMatch);
+    bentoCards.forEach((card) => {
+      const isMatch = card.dataset.toolId === toolId;
+      card.classList.toggle('is-active', isMatch);
       if (isMatch) {
-        item.setAttribute('aria-current', 'true');
-        if (scrollIntoRail) {
-          item.scrollIntoView({
-            block: 'nearest',
-            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-          });
-        }
+        card.setAttribute('aria-current', 'true');
       } else {
-        item.removeAttribute('aria-current');
+        card.removeAttribute('aria-current');
       }
     });
 
     if (changed || !animate) {
-      renderStage(tool, animate);
+      renderPreview(tool, animate);
+    }
+  }
+
+  function stepActiveTool(delta: number): void {
+    const visible = getVisibleCards();
+    if (visible.length === 0) return;
+    const currentIdx = visible.findIndex((card) => card.dataset.toolId === activeToolId);
+    const nextIdx =
+      currentIdx === -1 ? 0 : (currentIdx + delta + visible.length) % visible.length;
+    const nextId = visible[nextIdx]?.dataset.toolId;
+    if (nextId) {
+      selectTool(nextId, true);
     }
   }
 
@@ -312,14 +336,14 @@ export function initPortal(): void {
 
   function applyFilters(): void {
     const normalizedQuery = normalizeText(searchQuery);
-    const total = railItems.length;
+    const isFiltered = activeCategory !== 'todas' || normalizedQuery.length > 0;
     let visibleCount = 0;
 
-    railItems.forEach((item) => {
-      const id = item.dataset.toolId ?? '';
+    bentoCards.forEach((card) => {
+      const id = card.dataset.toolId ?? '';
       const tool = toolsById.get(id);
       if (!tool) {
-        item.hidden = true;
+        card.hidden = true;
         return;
       }
 
@@ -327,9 +351,11 @@ export function initPortal(): void {
       const queryMatch = matchesSearch(tool, normalizedQuery);
       const isVisible = categoryMatch && queryMatch;
 
-      item.hidden = !isVisible;
+      card.hidden = !isVisible;
       if (isVisible) visibleCount += 1;
     });
+
+    bentoGrid?.classList.toggle('is-filtered', isFiltered);
 
     if (searchClearBtn) {
       searchClearBtn.hidden = searchQuery.length === 0;
@@ -339,30 +365,16 @@ export function initPortal(): void {
       emptyStateEl.hidden = visibleCount > 0;
     }
 
-    if (stagePanel) {
-      stagePanel.classList.toggle('is-empty', visibleCount === 0);
+    if (previewCard) {
+      previewCard.hidden = visibleCount === 0;
     }
 
-    if (railCountEl) {
-      const isFiltered = activeCategory !== 'todas' || normalizedQuery.length > 0;
-      if (!isFiltered) {
-        railCountEl.textContent = `${total} ${total === 1 ? 'ferramenta' : 'ferramentas'}`;
-      } else {
-        railCountEl.textContent = `${visibleCount} de ${total} ${total === 1 ? 'ferramenta' : 'ferramentas'}`;
-      }
+    const visibleCards = getVisibleCards();
+    const activeStillVisible = visibleCards.some((card) => card.dataset.toolId === activeToolId);
+    if (visibleCards.length > 0 && !activeStillVisible) {
+      const firstId = visibleCards[0].dataset.toolId;
+      if (firstId) selectTool(firstId, true);
     }
-
-    const visibleItems = getVisibleItems();
-    const activeStillVisible = visibleItems.some((item) => item.dataset.toolId === activeToolId);
-
-    if (visibleItems.length > 0 && !activeStillVisible) {
-      const firstId = visibleItems[0].dataset.toolId;
-      if (firstId) {
-        selectTool(firstId, true, false);
-      }
-    }
-
-    requestAnimationFrame(updateScrollFades);
   }
 
   function setActiveCategory(category: PortalCategoryId): void {
@@ -382,7 +394,28 @@ export function initPortal(): void {
     searchInput?.focus();
   }
 
-  // Listeners de busca
+  // Arrasto ao vivo do Mini-Slider dentro da Prévia Interativa (60fps)
+  let demoRafPending = false;
+  demoSlider?.addEventListener('input', () => {
+    if (!demoSlider) return;
+    updateSliderFill(demoSlider);
+    if (demoRafPending) return;
+    demoRafPending = true;
+    window.requestAnimationFrame(() => {
+      demoRafPending = false;
+      const tool = toolsById.get(activeToolId);
+      const val = parseFloat(demoSlider.value);
+      if (tool && Number.isFinite(val)) {
+        updateLiveDemoValues(tool, val);
+      }
+    });
+  });
+
+  // Botões Anterior / Próxima na Prévia (especialmente úteis no mobile/tablet)
+  prevBtn?.addEventListener('click', () => stepActiveTool(-1));
+  nextBtn?.addEventListener('click', () => stepActiveTool(1));
+
+  // Busca & Filtros
   searchInput?.addEventListener('input', () => {
     searchQuery = searchInput.value;
     applyFilters();
@@ -390,12 +423,12 @@ export function initPortal(): void {
 
   searchInput?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
-      const visible = getVisibleItems();
+      const visible = getVisibleCards();
       if (visible.length === 0) return;
-      const activeItem =
-        visible.find((item) => item.dataset.toolId === activeToolId) ?? visible[0];
-      if (activeItem?.href) {
-        window.location.href = activeItem.href;
+      const activeCard =
+        visible.find((card) => card.dataset.toolId === activeToolId) ?? visible[0];
+      if (activeCard?.href) {
+        window.location.href = activeCard.href;
       }
     }
   });
@@ -411,7 +444,6 @@ export function initPortal(): void {
 
   resetFiltersBtn?.addEventListener('click', resetAllFilters);
 
-  // Listeners de categoria
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const category = (btn.dataset.category as PortalCategoryId) || 'todas';
@@ -419,29 +451,25 @@ export function initPortal(): void {
     });
   });
 
-  // Listeners de interação no trilho (Hover / Foco atualiza o Palco no Desktop)
-  railItems.forEach((item) => {
-    const id = item.dataset.toolId;
+  // Hover / Foco nos cards do Bento atualiza a Prévia Interativa no Desktop
+  bentoCards.forEach((card) => {
+    const id = card.dataset.toolId;
     if (!id) return;
 
-    item.addEventListener('mouseenter', () => {
+    card.addEventListener('mouseenter', () => {
       if (window.innerWidth > 900 && activeToolId !== id) {
-        selectTool(id, true, false);
+        selectTool(id, true);
       }
     });
 
-    item.addEventListener('focus', () => {
+    card.addEventListener('focus', () => {
       if (window.innerWidth > 900 && activeToolId !== id) {
-        selectTool(id, true, false);
+        selectTool(id, true);
       }
     });
   });
 
-  // Scroll fades do trilho
-  railScroll?.addEventListener('scroll', updateScrollFades, { passive: true });
-  window.addEventListener('resize', updateScrollFades, { passive: true });
-
-  // Atalhos globais de teclado (/, Escape, ArrowDown, ArrowUp)
+  // Atalhos globais de teclado (/, Escape, ArrowLeft/ArrowRight)
   document.addEventListener('keydown', (e) => {
     const openDialog = document.querySelector('dialog[open]');
     if (openDialog) return;
@@ -473,82 +501,80 @@ export function initPortal(): void {
     }
 
     if (
-      (e.key === 'ArrowDown' || e.key === 'ArrowUp') &&
-      window.innerWidth > 900 &&
-      (!isTypingInInput || target === searchInput)
+      (e.key === 'ArrowRight' || e.key === 'ArrowLeft') &&
+      !isTypingInInput &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
     ) {
-      const visible = getVisibleItems();
-      if (visible.length === 0) return;
-
       e.preventDefault();
-      const currentIdx = visible.findIndex((item) => item.dataset.toolId === activeToolId);
-      const step = e.key === 'ArrowDown' ? 1 : -1;
-      const nextIdx =
-        currentIdx === -1
-          ? 0
-          : (currentIdx + step + visible.length) % visible.length;
-      const nextId = visible[nextIdx]?.dataset.toolId;
-      if (nextId) {
-        selectTool(nextId, true, true);
-      }
+      stepActiveTool(e.key === 'ArrowRight' ? 1 : -1);
     }
   });
 
-  // Spotlight radial sutil acompanhando o cursor no Palco Protagonista (somente desktop hover)
+  // Spotlight radial sutil acompanhando o cursor no card protagonista e cards Bento (desktop)
   if (
-    stagePanel &&
     !prefersReducedMotion() &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches
   ) {
-    let rafId: number | null = null;
-    let lastX = 0;
-    let lastY = 0;
+    const attachSpotlight = (el: HTMLElement): void => {
+      let rafId: number | null = null;
+      let lastX = 0;
+      let lastY = 0;
 
-    stagePanel.addEventListener('pointerenter', () => {
-      stagePanel.classList.add('is-spotlight-active');
-    });
+      el.addEventListener('pointerenter', () => el.classList.add('is-spotlight-active'));
+      el.addEventListener('pointerleave', () => el.classList.remove('is-spotlight-active'));
+      el.addEventListener(
+        'pointermove',
+        (e: PointerEvent) => {
+          const rect = el.getBoundingClientRect();
+          lastX = e.clientX - rect.left;
+          lastY = e.clientY - rect.top;
 
-    stagePanel.addEventListener('pointerleave', () => {
-      stagePanel.classList.remove('is-spotlight-active');
-    });
+          if (rafId !== null) return;
+          rafId = window.requestAnimationFrame(() => {
+            el.style.setProperty('--mx', `${lastX.toFixed(1)}px`);
+            el.style.setProperty('--my', `${lastY.toFixed(1)}px`);
+            rafId = null;
+          });
+        },
+        { passive: true }
+      );
+    };
 
-    stagePanel.addEventListener(
-      'pointermove',
-      (e: PointerEvent) => {
-        const rect = stagePanel.getBoundingClientRect();
-        lastX = e.clientX - rect.left;
-        lastY = e.clientY - rect.top;
-
-        if (rafId !== null) return;
-        rafId = window.requestAnimationFrame(() => {
-          stagePanel.style.setProperty('--mx', `${lastX.toFixed(1)}px`);
-          stagePanel.style.setProperty('--my', `${lastY.toFixed(1)}px`);
-          rafId = null;
-        });
-      },
-      { passive: true }
-    );
+    if (previewCard) attachSpotlight(previewCard);
+    bentoCards.forEach(attachSpotlight);
   }
 
   // Estado inicial
   if (activeToolId) {
-    selectTool(activeToolId, false, false);
+    selectTool(activeToolId, false);
   }
   applyFilters();
 
-  // Entrada sutil (respeitando prefers-reduced-motion)
+  // Entrada em cascata elegante (respeitando prefers-reduced-motion)
   if (!prefersReducedMotion()) {
-    gsap.from('.portal-header, .portal-controls, .portal-hub, .portal-trust-strip', {
-      y: 16,
+    gsap.from('.portal-header, .portal-controls', {
+      y: 14,
       opacity: 0,
-      duration: 0.55,
-      stagger: 0.08,
+      duration: 0.45,
+      stagger: 0.06,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+    });
+
+    gsap.from('.bento-live-preview, .bento-card', {
+      y: 18,
+      opacity: 0,
+      duration: 0.48,
+      stagger: 0.04,
+      delay: 0.08,
       ease: 'power3.out',
       clearProps: 'transform,opacity',
     });
 
     const initialTool = toolsById.get(activeToolId);
-    if (initialTool && window.innerWidth > 900) {
+    if (initialTool) {
       window.setTimeout(() => {
         animateStagePreview(initialTool.previewType);
       }, 280);

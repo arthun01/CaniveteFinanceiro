@@ -1,3 +1,5 @@
+import { formatCurrency } from '../utils/formatters';
+
 export type PortalCategoryId =
   | 'todas'
   | 'investimentos'
@@ -11,6 +13,25 @@ export interface PortalCategoryDef {
   readonly label: string;
 }
 
+export interface PortalLiveDemoResult {
+  readonly metricLabel: string;
+  readonly metricValue: string;
+  readonly metricSub: string;
+  readonly queryString: string;
+}
+
+export interface PortalLiveDemo {
+  readonly controlLabel: string;
+  readonly min: number;
+  readonly max: number;
+  readonly step: number;
+  readonly defaultValue: number;
+  readonly minLabel: string;
+  readonly maxLabel: string;
+  readonly formatControl: (value: number) => string;
+  readonly compute: (value: number) => PortalLiveDemoResult;
+}
+
 export interface PortalTool {
   readonly id: string;
   readonly href: string;
@@ -22,6 +43,7 @@ export interface PortalTool {
   readonly description: string;
   readonly highlights: readonly string[];
   readonly keywords: readonly string[];
+  readonly liveDemo: PortalLiveDemo;
   readonly previewType:
     | 'compound-curve'
     | 'emergency-tiers'
@@ -71,6 +93,32 @@ export const PORTAL_TOOLS: readonly PortalTool[] = [
       'longo prazo',
     ],
     previewType: 'compound-curve',
+    liveDemo: {
+      controlLabel: 'Aporte mensal (15 anos a 12% a.a.)',
+      min: 200,
+      max: 5000,
+      step: 100,
+      defaultValue: 1000,
+      minLabel: 'R$ 200',
+      maxLabel: 'R$ 5 mil',
+      formatControl: (v) => `${formatCurrency(v)}/mês`,
+      compute: (monthly) => {
+        const months = 180;
+        const rateM = Math.pow(1.12, 1 / 12) - 1;
+        const initial = 5000;
+        const total =
+          initial * Math.pow(1 + rateM, months) +
+          monthly * ((Math.pow(1 + rateM, months) - 1) / rateM);
+        const invested = initial + monthly * months;
+        const interest = Math.max(0, total - invested);
+        return {
+          metricLabel: 'Patrimônio em 15 anos',
+          metricValue: formatCurrency(total),
+          metricSub: `+${formatCurrency(interest)} só em juros compostos (inicial R$ 5 mil)`,
+          queryString: `?inicial=${initial}&mensal=${monthly}&taxa=12&freq=yearly&prazo=15&tipo=years`,
+        };
+      },
+    },
   },
   {
     id: 'reserva-emergencia',
@@ -101,6 +149,27 @@ export const PORTAL_TOOLS: readonly PortalTool[] = [
       'protecao',
     ],
     previewType: 'emergency-tiers',
+    liveDemo: {
+      controlLabel: 'Custo fixo mensal (Perfil CLT · 6 meses)',
+      min: 1500,
+      max: 15000,
+      step: 250,
+      defaultValue: 4000,
+      minLabel: 'R$ 1,5 mil',
+      maxLabel: 'R$ 15 mil',
+      formatControl: (v) => `${formatCurrency(v)}/mês`,
+      compute: (expenses) => {
+        const target = expenses * 6;
+        const savings = Math.round(expenses * 0.25);
+        const months = savings > 0 ? Math.ceil(target / savings) : 0;
+        return {
+          metricLabel: 'Meta ideal de proteção',
+          metricValue: formatCurrency(target),
+          metricSub: `Atingível em ~${months} meses poupando ${formatCurrency(savings)}/mês`,
+          queryString: `?perfil=clt&salario=${Math.round(expenses * 1.4)}&custos=${expenses}&aporte=${savings}&atual=0`,
+        };
+      },
+    },
   },
   {
     id: 'imposto-de-renda',
@@ -132,6 +201,51 @@ export const PORTAL_TOOLS: readonly PortalTool[] = [
       'tributos',
     ],
     previewType: 'tax-brackets',
+    liveDemo: {
+      controlLabel: 'Salário bruto mensal (sem dependentes)',
+      min: 2500,
+      max: 20000,
+      step: 250,
+      defaultValue: 7500,
+      minLabel: 'R$ 2,5 mil',
+      maxLabel: 'R$ 20 mil',
+      formatControl: (v) => formatCurrency(v),
+      compute: (gross) => {
+        // INSS progressivo aproximado + IRRF tabela vigente
+        const inssBands = [
+          [1518, 0.075],
+          [2793.88, 0.09],
+          [4190.83, 0.12],
+          [8157.41, 0.14],
+        ] as const;
+        let inss = 0;
+        let prev = 0;
+        for (const [limit, rate] of inssBands) {
+          if (gross > prev) {
+            inss += (Math.min(gross, limit) - prev) * rate;
+            prev = limit;
+          }
+        }
+        const base = Math.max(0, gross - Math.max(inss, 607.2));
+        let ir = 0;
+        if (base > 4664.68) ir = base * 0.275 - 896.0;
+        else if (base > 3751.05) ir = base * 0.225 - 662.77;
+        else if (base > 2826.65) ir = base * 0.15 - 381.44;
+        else if (base > 2428.8) ir = base * 0.075 - 182.16;
+        ir = Math.max(0, ir);
+        const net = Math.max(0, gross - inss - ir);
+        const eff = gross > 0 ? (ir / gross) * 100 : 0;
+        return {
+          metricLabel: 'Salário líquido estimado',
+          metricValue: formatCurrency(net),
+          metricSub:
+            ir > 0
+              ? `IRRF ${formatCurrency(ir)} (efetiva ${eff.toFixed(1).replace('.', ',')}%) • INSS ${formatCurrency(inss)}`
+              : `Isento de IRRF • INSS estimado de ${formatCurrency(inss)}`,
+          queryString: `?renda=${gross}&dep=0`,
+        };
+      },
+    },
   },
   {
     id: 'fundos-imobiliarios',
@@ -163,6 +277,37 @@ export const PORTAL_TOOLS: readonly PortalTool[] = [
       'isento',
     ],
     previewType: 'fii-snowball',
+    liveDemo: {
+      controlLabel: 'Cotas por mês (cota R$ 10 · DY 11,5% a.a.)',
+      min: 5,
+      max: 100,
+      step: 5,
+      defaultValue: 25,
+      minLabel: '5 cotas',
+      maxLabel: '100 cotas',
+      formatControl: (v) => `${v} cotas/mês`,
+      compute: (monthlyQuotas) => {
+        const cota = 10;
+        const monthlyDy = Math.pow(1.115, 1 / 12) - 1;
+        let quotas = 50;
+        let cash = 0;
+        for (let m = 0; m < 24; m++) {
+          const div = quotas * cota * monthlyDy;
+          cash += div;
+          const boughtFromDiv = Math.floor(cash / cota);
+          cash -= boughtFromDiv * cota;
+          quotas += monthlyQuotas + boughtFromDiv;
+        }
+        const finalDiv = quotas * cota * monthlyDy;
+        const magic = Math.ceil(1 / monthlyDy);
+        return {
+          metricLabel: 'Renda mensal isenta em 24m',
+          metricValue: `${formatCurrency(finalDiv)}/mês`,
+          metricSub: `${quotas} cotas acumuladas • Magic Number: ${magic} cotas`,
+          queryString: `?ticker=MXRF11&dy=11.5&cota=10&ini=50&mes=${monthlyQuotas}&prazo=24`,
+        };
+      },
+    },
   },
   {
     id: 'financiamento',
@@ -195,6 +340,28 @@ export const PORTAL_TOOLS: readonly PortalTool[] = [
       'credito',
     ],
     previewType: 'price-amortization',
+    liveDemo: {
+      controlLabel: 'Valor financiado (48x · 1,69% a.m.)',
+      min: 10000,
+      max: 200000,
+      step: 5000,
+      defaultValue: 60000,
+      minLabel: 'R$ 10 mil',
+      maxLabel: 'R$ 200 mil',
+      formatControl: (v) => formatCurrency(v),
+      compute: (principal) => {
+        const n = 48;
+        const j = 0.0169;
+        const pmt = principal * ((j * Math.pow(1 + j, n)) / (Math.pow(1 + j, n) - 1));
+        const totalInterest = pmt * n - principal;
+        return {
+          metricLabel: 'Prestação mensal fixa (Price)',
+          metricValue: formatCurrency(pmt),
+          metricSub: `48 parcelas fixas • Total de juros: ${formatCurrency(totalInterest)}`,
+          queryString: `?modo=prestacao&meses=48&juros=1.69&financiado=${principal}`,
+        };
+      },
+    },
   },
   {
     id: 'margem-de-lucro',
@@ -226,6 +393,28 @@ export const PORTAL_TOOLS: readonly PortalTool[] = [
       'empresa',
     ],
     previewType: 'profit-margin',
+    liveDemo: {
+      controlLabel: 'Margem desejada (sobre custo de R$ 100)',
+      min: 15,
+      max: 75,
+      step: 5,
+      defaultValue: 40,
+      minLabel: '15%',
+      maxLabel: '75%',
+      formatControl: (v) => `${v}% margem`,
+      compute: (marginPct) => {
+        const cost = 100;
+        const price = cost / (1 - marginPct / 100);
+        const profit = price - cost;
+        const markup = price / cost;
+        return {
+          metricLabel: 'Preço de venda ideal',
+          metricValue: formatCurrency(price),
+          metricSub: `Lucro de ${formatCurrency(profit)}/un. • Markup ${markup.toFixed(2).replace('.', ',')}×`,
+          queryString: `?modo=margem&qtd=1&custo=${cost}&pct=${marginPct}`,
+        };
+      },
+    },
   },
   {
     id: 'regra-50-30-20',
@@ -259,6 +448,27 @@ export const PORTAL_TOOLS: readonly PortalTool[] = [
       'variaveis',
     ],
     previewType: 'budget-503020',
+    liveDemo: {
+      controlLabel: 'Renda líquida mensal',
+      min: 2000,
+      max: 20000,
+      step: 500,
+      defaultValue: 6000,
+      minLabel: 'R$ 2 mil',
+      maxLabel: 'R$ 20 mil',
+      formatControl: (v) => `${formatCurrency(v)}/mês`,
+      compute: (income) => {
+        const inv = income * 0.2;
+        const fix = income * 0.5;
+        const vari = income * 0.3;
+        return {
+          metricLabel: '20% para investir todo mês',
+          metricValue: `${formatCurrency(inv)}/mês`,
+          metricSub: `Fixos ${formatCurrency(fix)} • Desejos ${formatCurrency(vari)} • ${formatCurrency(inv * 12)}/ano`,
+          queryString: `?renda=${income}`,
+        };
+      },
+    },
   },
   {
     id: 'independencia-financeira',
@@ -292,6 +502,26 @@ export const PORTAL_TOOLS: readonly PortalTool[] = [
       'liberdade',
     ],
     previewType: 'fire-milestone',
+    liveDemo: {
+      controlLabel: 'Custo de vida mensal desejado (Regra dos 4%)',
+      min: 3000,
+      max: 20000,
+      step: 500,
+      defaultValue: 8000,
+      minLabel: 'R$ 3 mil',
+      maxLabel: 'R$ 20 mil',
+      formatControl: (v) => `${formatCurrency(v)}/mês`,
+      compute: (expense) => {
+        const fireNumber = (expense * 12) / 0.04;
+        const aporte = Math.round(expense * 0.45);
+        return {
+          metricLabel: 'Número FIRE (25× gasto anual)',
+          metricValue: formatCurrency(fireNumber),
+          metricSub: `Retirada sustentável de ${formatCurrency(expense)}/mês em poder de compra de hoje`,
+          queryString: `?gasto=${expense}&atual=50000&aporte=${aporte}&taxa=6&swr=4`,
+        };
+      },
+    },
   },
 ] as const;
 
