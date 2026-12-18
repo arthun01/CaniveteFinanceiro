@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CaniveteFinanceiro — Simuladores e Calculadoras Financeiras Gratuitas</title>
-    <meta
+      <meta
       name="description"
-      content="Suíte completa de simuladores financeiros online e gratuitos: Calculadora de Juros Compostos, Reserva de Emergência, Imposto de Renda (IRRF), Fundos Imobiliários, Financiamento Price, Margem de Lucro e Regra 50/30/20."
+      content="Suíte completa de simuladores financeiros online e gratuitos: Calculadora de Juros Compostos, Independência Financeira (FIRE), Reserva de Emergência, Imposto de Renda (IRRF), Fundos Imobiliários, Financiamento Price, Margem de Lucro e Regra 50/30/20."
     />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Arthur (@arthun01)" />
@@ -53,6 +53,23 @@
 
     <!-- Estilos Estruturais -->
 
+    <!-- Pré-pintura da Abertura Editorial (evita flash antes do GSAP carregar) -->
+    <script>
+      (function () {
+        try {
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduced) return;
+          var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+          var navType = navEntries && navEntries[0] ? navEntries[0].type : 'navigate';
+          var seen = sessionStorage.getItem('cf-intro-seen') === '1';
+          if (navType === 'reload' || !seen) {
+            document.documentElement.classList.add('has-portal-intro');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <noscript><style>.portal-intro-curtain{display:none!important}</style></noscript>
+
     <!-- Dados Estruturados Schema.org (JSON-LD) -->
     <script type="application/ld+json">
       {
@@ -76,12 +93,33 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="./assets/main-C8D3YiOq.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/navbar-CeIfkpCo.js">
+    <script type="module" crossorigin src="./assets/main-BxNTMACC.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/navbar-p4is83fF.js">
     <link rel="modulepreload" crossorigin href="./assets/index-DdEiTQuA.js">
-    <link rel="stylesheet" crossorigin href="./assets/navbar-f5hwnajx.css">
+    <link rel="stylesheet" crossorigin href="./assets/navbar-Cvva_xHx.css">
   </head>
   <body>
+    <!-- ABERTURA ANIMADA EDITORIAL — "LÂMINAS DO CANIVETE" -->
+    <div id="portal-intro-curtain" class="portal-intro-curtain" aria-hidden="true">
+      <div class="intro-stage">
+        <div class="intro-brand-row">
+          <div class="intro-blades">
+            <span class="intro-blade intro-blade-short"></span>
+            <span class="intro-blade intro-blade-tall"></span>
+          </div>
+          <div class="intro-wordmark-mask">
+            <span class="intro-wordmark">CaniveteFinanceiro</span>
+          </div>
+        </div>
+        <div class="intro-rule-track">
+          <span class="intro-rule-fill"></span>
+        </div>
+        <div class="intro-sub-mask">
+          <span class="intro-sub">Suíte Financeira · 100% Local</span>
+        </div>
+      </div>
+    </div>
+
     <!-- BARRA DE NAVEGAÇÃO -->
 <div class="container navbar-wrapper">
   <nav class="navbar" data-root="." aria-label="Navegação Principal">
@@ -309,205 +347,74 @@
         </div>
       </section>
 
-      <!-- WORKBENCH HÍBRIDO: TRILHO CANIVETE (ESQUERDA) + PALCO PROTAGONISTA (DIREITA) -->
-      <section class="portal-hub" aria-label="Catálogo de Simuladores e Calculadoras">
-        <!-- LADO ESQUERDO: TRILHO COMPACTO COM LINKS REAIS (SEO + ACESSO EM 1 CLIQUE) -->
-        <div class="tool-rail">
-          <div id="tool-rail-scroll" class="tool-rail-scroll">
-            <nav id="tool-rail-list" class="tool-rail-list" aria-label="Lista de calculadoras">
-              <!-- 01: Juros Compostos -->
-              <a href="./juros-compostos/" class="tool-rail-item is-active" data-tool-id="juros-compostos" data-category="investimentos">
-                <span class="tool-rail-index">01</span>
-                <span class="tool-rail-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
-                    <polyline points="16 7 22 7 22 13"></polyline>
+      <!-- BENTO GRID ASSIMÉTRICO COM PRÉVIA INTERATIVA AO VIVO -->
+      <section class="bento-grid" id="bento-grid" aria-label="Catálogo de Simuladores e Calculadoras">
+        <!-- TILE PROTAGONISTA (SPAN 7 × 2 LINHAS): PRÉVIA INTERATIVA AO VIVO -->
+        <article class="bento-live-preview" id="bento-live-preview" aria-label="Prévia interativa da calculadora selecionada">
+          <div id="portal-stage-content" class="bento-preview-inner" aria-live="polite">
+            <div class="bento-preview-top">
+              <div class="bento-preview-badges">
+                <span class="bento-live-pill">
+                  <span class="bento-live-dot" aria-hidden="true"></span>
+                  Prévia ao vivo
+                </span>
+                <span id="stage-category" class="bento-cat-pill">Investimentos</span>
+              </div>
+              <div class="bento-preview-switcher">
+                <button type="button" id="bento-prev-tool" class="bento-switch-btn" aria-label="Calculadora anterior">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
                   </svg>
-                </span>
-                <span class="tool-rail-body">
-                  <span class="tool-rail-name">Juros Compostos</span>
-                  <span class="tool-rail-tagline">Projeção patrimonial com aportes mensais e curva exponencial</span>
-                </span>
-                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </a>
-
-              <!-- 02: Reserva de Emergência -->
-              <a href="./reserva-emergencia/" class="tool-rail-item" data-tool-id="reserva-emergencia" data-category="orcamento">
-                <span class="tool-rail-index">02</span>
-                <span class="tool-rail-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </button>
+                <span id="stage-counter" class="bento-counter">01 / 08</span>
+                <button type="button" id="bento-next-tool" class="bento-switch-btn" aria-label="Próxima calculadora">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
                   </svg>
-                </span>
-                <span class="tool-rail-body">
-                  <span class="tool-rail-name">Reserva de Emergência</span>
-                  <span class="tool-rail-tagline">Meta ideal de segurança para CLT, Servidor ou Autônomo</span>
-                </span>
-                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </a>
-
-              <!-- 03: Imposto de Renda -->
-              <a href="./imposto-de-renda/" class="tool-rail-item" data-tool-id="imposto-de-renda" data-category="credito-negocios">
-                <span class="tool-rail-index">03</span>
-                <span class="tool-rail-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                    <line x1="2" y1="10" x2="22" y2="10"></line>
-                    <line x1="7" y1="15" x2="7.01" y2="15"></line>
-                    <line x1="11" y1="15" x2="13" y2="15"></line>
-                  </svg>
-                </span>
-                <span class="tool-rail-body">
-                  <span class="tool-rail-name">Imposto de Renda</span>
-                  <span class="tool-rail-tagline">Retenção na fonte, INSS, deduções legais e alíquota efetiva</span>
-                </span>
-                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </a>
-
-              <!-- 04: Fundos Imobiliários -->
-              <a href="./fundos-imobiliarios/" class="tool-rail-item" data-tool-id="fundos-imobiliarios" data-category="investimentos">
-                <span class="tool-rail-index">04</span>
-                <span class="tool-rail-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
-                    <line x1="9" y1="22" x2="9" y2="22.01"></line>
-                    <line x1="15" y1="22" x2="15" y2="22.01"></line>
-                    <line x1="9" y1="6" x2="9" y2="6.01"></line>
-                    <line x1="15" y1="6" x2="15" y2="6.01"></line>
-                    <line x1="9" y1="10" x2="9" y2="10.01"></line>
-                    <line x1="15" y1="10" x2="15" y2="10.01"></line>
-                    <line x1="9" y1="14" x2="9" y2="14.01"></line>
-                    <line x1="15" y1="14" x2="15" y2="14.01"></line>
-                  </svg>
-                </span>
-                <span class="tool-rail-body">
-                  <span class="tool-rail-name">Fundos Imobiliários</span>
-                  <span class="tool-rail-tagline">Efeito bola de neve, dividendos isentos e Magic Number</span>
-                </span>
-                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </a>
-
-              <!-- 05: Financiamento Price -->
-              <a href="./financiamento/" class="tool-rail-item" data-tool-id="financiamento" data-category="credito-negocios">
-                <span class="tool-rail-index">05</span>
-                <span class="tool-rail-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 21h18"></path>
-                    <path d="M3 10h18"></path>
-                    <path d="M5 6l7-3 7 3"></path>
-                    <path d="M4 10v11"></path>
-                    <path d="M20 10v11"></path>
-                    <path d="M8 14v4"></path>
-                    <path d="M12 14v4"></path>
-                    <path d="M16 14v4"></path>
-                  </svg>
-                </span>
-                <span class="tool-rail-body">
-                  <span class="tool-rail-name">Financiamento Price</span>
-                  <span class="tool-rail-tagline">Tabela Price (Banco Central) com resolução de 4 variáveis</span>
-                </span>
-                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </a>
-
-              <!-- 06: Margem de Lucro -->
-              <a href="./margem-de-lucro/" class="tool-rail-item" data-tool-id="margem-de-lucro" data-category="credito-negocios">
-                <span class="tool-rail-index">06</span>
-                <span class="tool-rail-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="19" y1="5" x2="5" y2="19"></line>
-                    <circle cx="6.5" cy="6.5" r="2.5"></circle>
-                    <circle cx="17.5" cy="17.5" r="2.5"></circle>
-                  </svg>
-                </span>
-                <span class="tool-rail-body">
-                  <span class="tool-rail-name">Margem de Lucro</span>
-                  <span class="tool-rail-tagline">Formação de preço de venda, lucro bruto e tabela de faixas</span>
-                </span>
-                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </a>
-
-              <!-- 07: Regra 50/30/20 -->
-              <a href="./regra-50-30-20/" class="tool-rail-item" data-tool-id="regra-50-30-20" data-category="orcamento">
-                <span class="tool-rail-index">07</span>
-                <span class="tool-rail-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
-                    <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
-                  </svg>
-                </span>
-                <span class="tool-rail-body">
-                  <span class="tool-rail-name">Regra 50/30/20</span>
-                  <span class="tool-rail-tagline">Divisão equilibrada do salário, lista de gastos e PDF A4</span>
-                </span>
-                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </a>
-
-              <!-- 08: Independência Financeira (FIRE) -->
-              <a href="./independencia-financeira/" class="tool-rail-item" data-tool-id="independencia-financeira" data-category="investimentos">
-                <span class="tool-rail-index">08</span>
-                <span class="tool-rail-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-                  </svg>
-                </span>
-                <span class="tool-rail-body">
-                  <span class="tool-rail-name">Independência (FIRE)</span>
-                  <span class="tool-rail-tagline">Número FIRE, Regra dos 4% (Trinity Study) e anos até viver de renda</span>
-                </span>
-                <svg class="tool-rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </a>
-            </nav>
-
-            <!-- ESTADO VAZIO QUANDO A BUSCA NÃO ENCONTRA RESULTADOS -->
-            <div id="portal-empty-state" class="portal-empty-state" hidden>
-              <p class="portal-empty-title">Nenhuma calculadora encontrada</p>
-              <p class="portal-empty-desc">Tente outro termo como "juros", "IR", "parcela" ou "50/30/20".</p>
-              <button type="button" id="portal-reset-filters" class="btn btn-secondary portal-empty-btn">
-                Limpar filtros
-              </button>
-            </div>
-          </div>
-
-          <!-- RODAPÉ DO TRILHO (CONTADOR DINÂMICO + DICA DE TECLADO) -->
-          <div class="tool-rail-footer">
-            <span id="portal-rail-count">8 ferramentas</span>
-            <span class="tool-rail-keys" aria-hidden="true">↑ ↓ navegar · Enter abrir</span>
-          </div>
-        </div>
-
-        <!-- LADO DIREITO: PALCO PROTAGONISTA DINÂMICO (DESKTOP > 900px) -->
-        <aside class="portal-stage" aria-label="Detalhes da calculadora selecionada">
-          <div id="portal-stage-content" class="portal-stage-content" aria-live="polite">
-            <div class="stage-meta">
-              <span id="stage-category" class="stage-category-tag">Investimentos</span>
-              <span id="stage-counter" class="stage-counter">01 / 07</span>
+                </button>
+              </div>
             </div>
 
-            <div class="stage-heading">
-              <h2 id="stage-title" class="stage-title">Calculadora de Juros Compostos</h2>
-              <p id="stage-description" class="stage-description">
-                Simule o efeito multiplicador do tempo e dos aportes recorrentes. Compare o capital investido com os juros acumulados em gráficos interativos e tabela detalhada.
+            <div class="bento-preview-head">
+              <h2 id="stage-title" class="bento-preview-title">Calculadora de Juros Compostos</h2>
+              <p id="stage-description" class="bento-preview-desc">
+                Simule o efeito multiplicador do tempo e dos aportes recorrentes em gráficos interativos e tabela detalhada.
               </p>
             </div>
 
-            <div id="stage-preview" class="stage-preview-wrap">
+            <!-- MINI-SIMULADOR INTERATIVO 60FPS DIRETO NA HOME -->
+            <div class="bento-mini-sim">
+              <div class="bento-mini-sim-output">
+                <span id="bento-demo-metric-label" class="bento-demo-label">Patrimônio em 15 anos</span>
+                <strong id="bento-demo-metric-value" class="bento-demo-value">R$ 528.887,00</strong>
+                <span id="bento-demo-metric-sub" class="bento-demo-sub">+R$ 343.887,00 só em juros compostos</span>
+              </div>
+
+              <div class="bento-mini-sim-control">
+                <div class="bento-demo-control-head">
+                  <label for="bento-demo-slider" id="bento-demo-control-label" class="bento-demo-control-label">
+                    Aporte mensal (15 anos a 12% a.a.)
+                  </label>
+                  <span id="bento-demo-control-val" class="bento-demo-control-val">R$ 1.000,00/mês</span>
+                </div>
+                <input
+                  type="range"
+                  id="bento-demo-slider"
+                  class="bento-demo-slider"
+                  min="200"
+                  max="5000"
+                  step="100"
+                  value="1000"
+                  aria-label="Ajustar valor da prévia interativa"
+                />
+                <div class="bento-demo-scale">
+                  <span id="bento-demo-min">R$ 200</span>
+                  <span id="bento-demo-max">R$ 5 mil</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="stage-preview" class="bento-specimen-wrap">
               <div class="stage-specimen specimen-curve" aria-hidden="true">
                 <div class="specimen-header">
                   <span class="specimen-label">Evolução Exponencial</span>
@@ -520,33 +427,288 @@
                       <stop offset="100%" stop-color="currentColor" stop-opacity="0.01" />
                     </linearGradient>
                   </defs>
-                  <path class="specimen-curve-baseline" d="M 8 68 L 408 46" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4" />
+                  <path class="specimen-curve-baseline" d="M 8 68 L 408 46" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="4 4" />
                   <path class="specimen-curve-area" d="M 8 68 C 125 66, 255 52, 408 10 L 408 72 L 8 72 Z" fill="url(#sp-curve-fill-init)" />
                   <path class="specimen-curve-line" d="M 8 68 C 125 66, 255 52, 408 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-                  <circle class="specimen-curve-pulse" cx="408" cy="10" r="8" fill="var(--lime-dark)" opacity="0.28" />
-                  <circle class="specimen-curve-dot" cx="408" cy="10" r="4.5" fill="var(--lime-dark)" stroke="var(--card-bg)" stroke-width="2" />
+                  <circle class="specimen-curve-pulse" cx="408" cy="10" r="8" fill="#d7f58b" opacity="0.32" />
+                  <circle class="specimen-curve-dot" cx="408" cy="10" r="4.5" fill="#d7f58b" stroke="#13332a" stroke-width="2" />
                 </svg>
               </div>
             </div>
 
-            <ul id="stage-highlights" class="stage-highlights">
-              <li>Aporte inicial, aportes mensais e taxas mensais ou anuais</li>
-              <li>Gráficos de composição patrimonial e evolução ao longo do tempo</li>
-              <li>Tabela completa com alternância mês a mês e ano a ano</li>
-            </ul>
-
-            <div class="stage-footer">
-              <a id="stage-cta" href="./juros-compostos/" class="btn btn-primary stage-cta-btn">
-                <span>Abrir Calculadora</span>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="bento-preview-footer">
+              <a id="stage-cta" href="./juros-compostos/" class="bento-cta-btn">
+                <span>Abrir com esta simulação</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </a>
-              <span class="stage-privacy-note">Cálculo instantâneo no navegador</span>
+              <span class="bento-preview-hint">Passe o mouse nos cards para trocar</span>
             </div>
           </div>
-        </aside>
+        </article>
+
+        <!-- COLUNA DIREITA EMPILHADA AO LADO DO HERO (SPAN 5 × 2 CARDS PROTAGONISTAS) -->
+
+        <!-- 01: Juros Compostos -->
+        <a href="./juros-compostos/" class="bento-card bento-span-5 is-featured is-active" data-tool-id="juros-compostos" data-category="investimentos">
+          <div class="bento-card-top">
+            <span class="bento-card-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                <polyline points="16 7 22 7 22 13"></polyline>
+              </svg>
+            </span>
+            <span class="bento-card-tag">Investimentos · Curva Exponencial</span>
+          </div>
+          <div class="bento-card-body">
+            <h3 class="bento-card-title">Juros Compostos</h3>
+            <p class="bento-card-tagline">Projeção patrimonial com aportes mensais, sliders ao vivo e comparação A vs. B.</p>
+          </div>
+          <div class="bento-card-micro" aria-hidden="true">
+            <svg viewBox="0 0 180 28" fill="none" class="bento-micro-svg">
+              <path d="M 2 24 C 55 23, 115 17, 176 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="176" cy="4" r="3" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="bento-card-foot">
+            <span class="bento-card-index">01</span>
+            <span class="bento-card-go">
+              Abrir
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 08: Independência Financeira (FIRE) -->
+        <a href="./independencia-financeira/" class="bento-card bento-span-5 is-featured" data-tool-id="independencia-financeira" data-category="investimentos">
+          <div class="bento-card-top">
+            <span class="bento-card-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+            </span>
+            <span class="bento-card-tag">Investimentos · Regra dos 4%</span>
+          </div>
+          <div class="bento-card-body">
+            <h3 class="bento-card-title">Independência (FIRE)</h3>
+            <p class="bento-card-tagline">Número FIRE em valores reais, taxa segura de retirada (3%–5%) e ano previsto.</p>
+          </div>
+          <div class="bento-card-micro" aria-hidden="true">
+            <div class="bento-micro-fire">
+              <span class="bento-micro-fire-track"><span class="bento-micro-fire-fill" style="width: 72%"></span></span>
+              <span class="bento-micro-fire-badge">25× anual</span>
+            </div>
+          </div>
+          <div class="bento-card-foot">
+            <span class="bento-card-index">02</span>
+            <span class="bento-card-go">
+              Abrir
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- LINHA 3 ASSIMÉTRICA: 5 + 4 + 3 = 12 COLUNAS -->
+
+        <!-- 04: Fundos Imobiliários -->
+        <a href="./fundos-imobiliarios/" class="bento-card bento-span-5" data-tool-id="fundos-imobiliarios" data-category="investimentos">
+          <div class="bento-card-top">
+            <span class="bento-card-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                <line x1="9" y1="6" x2="9" y2="6.01"></line>
+                <line x1="15" y1="6" x2="15" y2="6.01"></line>
+                <line x1="9" y1="10" x2="9" y2="10.01"></line>
+                <line x1="15" y1="10" x2="15" y2="10.01"></line>
+                <line x1="9" y1="14" x2="9" y2="14.01"></line>
+                <line x1="15" y1="14" x2="15" y2="14.01"></line>
+              </svg>
+            </span>
+            <span class="bento-card-tag">Investimentos · Magic Number</span>
+          </div>
+          <div class="bento-card-body">
+            <h3 class="bento-card-title">Fundos Imobiliários (FIIs)</h3>
+            <p class="bento-card-tagline">Efeito bola de neve com reinvestimento de dividendos isentos e ponto de autossuficiência.</p>
+          </div>
+          <div class="bento-card-foot">
+            <span class="bento-card-index">03</span>
+            <span class="bento-card-go">
+              Abrir
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 07: Regra 50/30/20 -->
+        <a href="./regra-50-30-20/" class="bento-card bento-span-4" data-tool-id="regra-50-30-20" data-category="orcamento">
+          <div class="bento-card-top">
+            <span class="bento-card-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+              </svg>
+            </span>
+            <span class="bento-card-tag">Orçamento · 50 / 30 / 20</span>
+          </div>
+          <div class="bento-card-body">
+            <h3 class="bento-card-title">Regra 50/30/20</h3>
+            <p class="bento-card-tagline">Divisão equilibrada do salário com lista interativa de gastos e PDF A4.</p>
+          </div>
+          <div class="bento-micro-split" aria-hidden="true">
+            <span style="width: 50%; background: var(--green);"></span>
+            <span style="width: 30%; background: var(--lime-dark);"></span>
+            <span style="width: 20%; background: var(--lime);"></span>
+          </div>
+          <div class="bento-card-foot">
+            <span class="bento-card-index">04</span>
+            <span class="bento-card-go">
+              Abrir
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 02: Reserva de Emergência -->
+        <a href="./reserva-emergencia/" class="bento-card bento-span-3" data-tool-id="reserva-emergencia" data-category="orcamento">
+          <div class="bento-card-top">
+            <span class="bento-card-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </span>
+            <span class="bento-card-tag">3 · 6 · 12m</span>
+          </div>
+          <div class="bento-card-body">
+            <h3 class="bento-card-title">Reserva de Emergência</h3>
+            <p class="bento-card-tagline">Colchão ideal para CLT, Servidor ou Autônomo.</p>
+          </div>
+          <div class="bento-card-foot">
+            <span class="bento-card-index">05</span>
+            <span class="bento-card-go">
+              Abrir
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- LINHA 4 EQUILIBRADA: 4 + 4 + 4 = 12 COLUNAS -->
+
+        <!-- 05: Financiamento Price -->
+        <a href="./financiamento/" class="bento-card bento-span-4" data-tool-id="financiamento" data-category="credito-negocios">
+          <div class="bento-card-top">
+            <span class="bento-card-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"></path>
+                <path d="M3 10h18"></path>
+                <path d="M5 6l7-3 7 3"></path>
+                <path d="M4 10v11"></path>
+                <path d="M20 10v11"></path>
+                <path d="M8 14v4"></path>
+                <path d="M12 14v4"></path>
+                <path d="M16 14v4"></path>
+              </svg>
+            </span>
+            <span class="bento-card-tag">Crédito · Tabela Price</span>
+          </div>
+          <div class="bento-card-body">
+            <h3 class="bento-card-title">Financiamento Price</h3>
+            <p class="bento-card-tagline">Fórmula oficial do Banco Central com resolução de 4 variáveis e amortização.</p>
+          </div>
+          <div class="bento-card-foot">
+            <span class="bento-card-index">06</span>
+            <span class="bento-card-go">
+              Abrir
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 03: Imposto de Renda -->
+        <a href="./imposto-de-renda/" class="bento-card bento-span-4" data-tool-id="imposto-de-renda" data-category="credito-negocios">
+          <div class="bento-card-top">
+            <span class="bento-card-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+                <line x1="7" y1="15" x2="7.01" y2="15"></line>
+                <line x1="11" y1="15" x2="13" y2="15"></line>
+              </svg>
+            </span>
+            <span class="bento-card-tag">Tributos · INSS &amp; IRRF</span>
+          </div>
+          <div class="bento-card-body">
+            <h3 class="bento-card-title">Imposto de Renda</h3>
+            <p class="bento-card-tagline">Retenção na fonte, deduções legais, alíquota efetiva e auditoria em 3 tabelas.</p>
+          </div>
+          <div class="bento-card-foot">
+            <span class="bento-card-index">07</span>
+            <span class="bento-card-go">
+              Abrir
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 06: Margem de Lucro -->
+        <a href="./margem-de-lucro/" class="bento-card bento-span-4" data-tool-id="margem-de-lucro" data-category="credito-negocios">
+          <div class="bento-card-top">
+            <span class="bento-card-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="5" x2="5" y2="19"></line>
+                <circle cx="6.5" cy="6.5" r="2.5"></circle>
+                <circle cx="17.5" cy="17.5" r="2.5"></circle>
+              </svg>
+            </span>
+            <span class="bento-card-tag">Negócios · Margem × Markup</span>
+          </div>
+          <div class="bento-card-body">
+            <h3 class="bento-card-title">Margem de Lucro</h3>
+            <p class="bento-card-tagline">Formação de preço de venda, alertas de prejuízo e tabela de faixas de 10% a 80%.</p>
+          </div>
+          <div class="bento-card-foot">
+            <span class="bento-card-index">08</span>
+            <span class="bento-card-go">
+              Abrir
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- ESTADO VAZIO QUANDO A BUSCA NÃO ENCONTRA RESULTADOS -->
+        <div id="portal-empty-state" class="portal-empty-state bento-empty-state" hidden>
+          <p class="portal-empty-title">Nenhuma calculadora encontrada</p>
+          <p class="portal-empty-desc">Tente outro termo como "juros", "FIRE", "IR", "parcela" ou "50/30/20".</p>
+          <button type="button" id="portal-reset-filters" class="btn btn-secondary portal-empty-btn">
+            Limpar filtros
+          </button>
+        </div>
       </section>
 
       <!-- LINHA DISCRETA DE CONFIANÇA -->
@@ -593,48 +755,60 @@
 </footer>
 
 <!-- MODAL "APOIE O PROJETO" -->
-<dialog id="donate-dialog" class="donate-dialog">
-  <div class="dialog-top">
-    <div class="donate-title-group">
-      <span class="donate-icon-badge">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-        </svg>
-      </span>
-      <h3 class="donate-title">Apoie o CaniveteFinanceiro</h3>
-    </div>
-    <button type="button" id="close-donate-btn" class="close" aria-label="Fechar modal">✕</button>
-  </div>
-
-  <div class="donate-body">
-    <p class="donate-intro">
-      O <strong>CaniveteFinanceiro</strong> é uma plataforma 100% gratuita, de código aberto e sem anúncios. Se estas ferramentas te ajudaram em suas decisões patrimoniais, considere apoiar para manter o projeto vivo e evoluindo!
-    </p>
-
-    <div class="donate-card">
-      <div class="donate-card-header">
-        <span class="donate-tag">Chave Pix</span>
-        <span class="donate-card-hint">Qualquer valor incentiva muito 💚</span>
+<dialog id="donate-dialog" class="donate-dialog" aria-labelledby="donate-modal-title">
+  <div class="donate-sheet">
+    <div class="donate-head">
+      <div class="donate-eyebrow">
+        <i class="donate-brand-mark" aria-hidden="true"></i>
+        <span>Projeto independente · Open Source</span>
       </div>
-      <div class="donate-pix-box">
-        <input type="text" id="pix-key-input" value="arthurramos7890@gmail.com" readonly aria-label="Chave Pix" />
-        <button type="button" id="copy-pix-btn" class="btn btn-primary donate-copy-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button type="button" id="close-donate-btn" class="donate-close" aria-label="Fechar modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="donate-main">
+      <h3 id="donate-modal-title" class="donate-title">Apoie o CaniveteFinanceiro</h3>
+      <p class="donate-copy">
+        Sem anúncios, sem cadastro e 100% gratuito. Se alguma calculadora te ajudou hoje, você pode contribuir com qualquer valor via Pix.
+      </p>
+
+      <div class="donate-pix-row">
+        <div class="donate-pix-info">
+          <span class="donate-pix-label">Chave Pix · E-mail</span>
+          <input
+            type="text"
+            id="pix-key-input"
+            class="donate-pix-value"
+            value="arthurramos7890@gmail.com"
+            readonly
+            aria-label="Chave Pix por e-mail"
+          />
+        </div>
+        <button type="button" id="copy-pix-btn" class="donate-copy-btn">
+          <svg class="donate-copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
-          <span id="copy-pix-text">Copiar Chave Pix</span>
+          <span id="copy-pix-text">Copiar</span>
         </button>
       </div>
     </div>
 
-    <div>
-      <p style="font-size: 13px; color: var(--muted); margin-bottom: 0.75rem;">Ou fortaleça dando uma estrela no repositório:</p>
-      <a href="https://github.com/arthun01/CaniveteFinanceiro" target="_blank" rel="noopener noreferrer" class="btn btn-secondary donate-github-btn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+    <div class="donate-foot">
+      <span class="donate-foot-note">Prefere apoiar sem custo?</span>
+      <a href="https://github.com/arthun01/CaniveteFinanceiro" target="_blank" rel="noopener noreferrer" class="donate-gh-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
         </svg>
-        <span>CaniveteFinanceiro</span>
+        <span>Estrela no GitHub</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
       </a>
     </div>
   </div>
