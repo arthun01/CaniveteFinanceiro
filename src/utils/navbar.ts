@@ -196,36 +196,42 @@ export function setupNavbar(): void {
 
   closeDonateBtn?.addEventListener('click', closeDonate);
 
-  // Fecha dialog ao clicar no backdrop
+  // Fecha dialog somente ao clicar diretamente no backdrop (seguro para teclado/Enter em botões internos)
   donateDialog?.addEventListener('click', (e) => {
-    const rect = donateDialog.getBoundingClientRect();
-    const isInDialog =
-      rect.top <= e.clientY &&
-      e.clientY <= rect.top + rect.height &&
-      rect.left <= e.clientX &&
-      e.clientX <= rect.left + rect.width;
-    if (!isInDialog) {
+    if (e.target === donateDialog) {
       closeDonate();
     }
   });
 
-  // Copiar Chave Pix
-  copyPixBtn?.addEventListener('click', async () => {
+  // Copiar Chave Pix (botão ou clique direto na chave)
+  let copyResetTimer: number | null = null;
+
+  async function handleCopyPix(): Promise<void> {
     if (!pixKeyInput) return;
     try {
       await navigator.clipboard.writeText(pixKeyInput.value);
-      if (copyPixText) copyPixText.textContent = 'Copiado! ✓';
-      setTimeout(() => {
-        if (copyPixText) copyPixText.textContent = 'Copiar';
-      }, 2500);
     } catch {
       pixKeyInput.select();
       document.execCommand('copy');
-      if (copyPixText) copyPixText.textContent = 'Copiado! ✓';
-      setTimeout(() => {
-        if (copyPixText) copyPixText.textContent = 'Copiar';
-      }, 2500);
+      window.getSelection()?.removeAllRanges();
     }
+
+    copyPixBtn?.classList.add('is-copied');
+    if (copyPixText) copyPixText.textContent = 'Copiado';
+    if (copyResetTimer !== null) window.clearTimeout(copyResetTimer);
+    copyResetTimer = window.setTimeout(() => {
+      copyPixBtn?.classList.remove('is-copied');
+      if (copyPixText) copyPixText.textContent = 'Copiar';
+      copyResetTimer = null;
+    }, 2200);
+  }
+
+  copyPixBtn?.addEventListener('click', () => {
+    void handleCopyPix();
+  });
+
+  pixKeyInput?.addEventListener('click', () => {
+    void handleCopyPix();
   });
 
   // 4. Command Palette Global (Ctrl+K / ⌘K)
