@@ -8,7 +8,7 @@ Construído com **HTML5**, **CSS3 Moderno** e **TypeScript** estruturado com **V
 
 ## 🧭 Ferramentas Disponíveis no Portal
 
-O portal inicial (`index.html`) oferece acesso direto a sete ferramentas essenciais:
+O portal inicial (`index.html`) oferece acesso direto a oito ferramentas essenciais:
 
 ### 1. 📈 [Calculadora de Juros Compostos](./juros-compostos/)
 - **Projeção Exponencial:** Simulação de juros sobre juros com valor inicial e aportes mensais recorrentes.
@@ -93,6 +93,19 @@ O portal inicial (`index.html`) oferece acesso direto a sete ferramentas essenci
   - **Gráfico de Barras Agrupadas:** Comparativo direto entre a Meta da Regra (%) vs Seu Planejamento Real (%), com alerta visual caso o teto seja estourado.
   - **Tabela Anual Acumulada (12 Meses):** Projeção de 1 ano com destaque estilístico na coluna de *Investir ou Reduzir Dívidas* para incentivar o olhar sobre a construção de patrimônio.
 - **Guia Didático:** Explicação dos benefícios da metodologia de Elizabeth Warren e dicas de equilíbrio orçamentário.
+
+---
+
+### 8. 🧭 [Calculadora de Independência Financeira & Regra dos 4% (FIRE)](./independencia-financeira/)
+- **Número FIRE & Poder de Compra Real:** Calcula o patrimônio investido necessário para viver de renda em valores de hoje (descontando a inflação), com Taxa Segura de Retirada (SWR) ajustável (`2,5%` a `6,0%` a.a.) e sliders táteis a 60fps.
+- **KPIs & Comparação de Cenários:**
+  - **Número FIRE (Meta Patrimonial)**, **Tempo até a Independência** (anos/meses + ano previsto), **Renda Passiva Alvo** e **Juros Reais Acumulados**.
+  - **Comparar Cenário A vs. B:** Fixe uma referência e ajuste aportes, rentabilidade real ou SWR vendo os deltas ao vivo.
+- **Visualizações Dinâmicas:**
+  - **Gráfico de Rosca:** Origem do patrimônio FIRE (*Patrimônio Inicial* vs. *Aportes Futuros* vs. *Juros Reais*).
+  - **Gráfico Misto (Barras + Meta):** Evolução do patrimônio empilhado ano a ano com linha tracejada horizontal da **Meta FIRE**.
+  - **Tabela Alternável:** *Trajetória Ano a Ano* (destacando o ano da conquista) e *Sensibilidade das Taxas de Retirada (3% a 5%)* clicável para aplicar diretamente no simulador.
+- **Guia Didático:** Explicação da Regra dos 4% (*Trinity Study*), rentabilidade real vs. nominal e perfis *Lean FIRE*, *FIRE Clássico* e *Fat FIRE*.
 
 ---
 

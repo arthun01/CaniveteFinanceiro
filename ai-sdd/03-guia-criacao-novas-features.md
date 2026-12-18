@@ -148,12 +148,12 @@ O projeto utiliza injeção de partials via plugin Vite (`<include-navbar />` e 
 ---
 
 ## Passo 8: Registrar a Nova Calculadora no Portal (`src/data/portalTools.ts` + `index.html`)
-A Home utiliza a arquitetura escalável **Command Hub + Palco Canivete** (detalhada em [`features/10-refatoracao-home.md`](./features/10-refatoracao-home.md)). Para adicionar uma nova ferramenta (8ª, 9ª, 20ª...):
+A Home utiliza o layout **Bento Grid Assimétrico com Prévia Interativa Ao Vivo** (detalhado em [`features/10-refatoracao-home.md`](./features/10-refatoracao-home.md)). Para adicionar uma nova ferramenta (9ª, 10ª, 20ª...):
 1. **Catálogo Tipado (`src/data/portalTools.ts`):**
-   - Adicione um novo objeto em `PORTAL_TOOLS` com `id`, `href`, `title`, `shortTitle`, `category`, `categoryLabel`, `tagline` (1 linha), `description`, `highlights` (até 3 itens), `keywords` (sinônimos de busca) e `previewType`.
+   - Adicione um novo objeto em `PORTAL_TOOLS` com `id`, `href`, `title`, `shortTitle`, `category`, `categoryLabel`, `tagline`, `description`, `highlights`, `keywords`, `previewType` e `liveDemo` (mini-simulador com slider 60fps e `queryString` para deep-link).
    - Contadores de categoria e numeração (`01 / N`) são atualizados automaticamente.
-2. **Link Estático para SEO (`index.html`):**
-   - Insira 1 bloco `<a href="./<slug>/" class="tool-rail-item" data-tool-id="<slug>" data-category="<categoria>">` dentro de `#tool-rail-list` com ícone SVG limpo, título curto e tagline (1 linha). Isso garante rastreamento estático imediato no Googlebot sem depender de JS.
+2. **Card Estático para SEO (`index.html`):**
+   - Insira 1 card `<a href="./<slug>/" class="bento-card bento-span-4" data-tool-id="<slug>" data-category="<categoria>">` dentro de `#bento-grid` com ícone SVG limpo, tag, título curto e tagline. Isso garante rastreamento estático imediato no Googlebot sem depender de JS e encaixe automático em 3 colunas no desktop, 2 no tablet e 1 no mobile.
 
 ---
 

@@ -1,9 +1,16 @@
-# Feature Spec — Refatoração Visual da Home (Command Hub & Palco Canivete)
+# Feature Spec — Refatoração Visual da Home (Bento Grid Assimétrico com Prévia Interativa)
 
-> **Origem:** Baseado em [`sources/ideia-refatoracao-visual.md`](../sources/ideia-refatoracao-visual.md) e alinhamento AI-SDD.  
+> **Evolução v2 (Ativo em Produção):** A Home evoluiu do split-view original para um **Bento Grid Assimétrico de 12 colunas com Prévia Interativa Ao Vivo (Mini-Simulador 60fps)** — preservando 100% da busca instantânea (`/`), filtros de categoria, links estáticos SEO, animações GSAP e spotlight radial.
+> - **Tile Protagonista (`7×2` no desktop):** Card escuro verde floresta com mini-simulador funcional (slider tátil 60fps para todas as 8 ferramentas), espécime visual animado e botão **"Abrir com esta simulação →"** que passa os parâmetros diretamente via Query Params para a calculadora escolhida.
+> - **Composição Assimétrica (`5+5` empilhados ao lado do Hero, `5+4+3` na linha 3, `4+4+4` na linha 4):** Cada card é um `<a class="bento-card">` crawlável; passar o mouse ou focar troca a prévia ao vivo no desktop; no tablet (`<= 1024px`) vira grade limpa de 2 colunas com a prévia em largura total e botões `‹ ›`; no mobile (`<= 640px`) empilha em 1 coluna fluida.
+> - **Escalabilidade:** Quando filtrado (`.bento-grid.is-filtered`) ou ao adicionar novas ferramentas (9ª, 10ª, 20ª...), novos cards assumem `grid-column: span 4` automaticamente.
+
+---
+
+> **Origem Histórica (v1):** Baseado em [`sources/ideia-refatoracao-visual.md`](../sources/ideia-refatoracao-visual.md) e alinhamento AI-SDD.  
 > **Rota:** `/` (`index.html`)  
 > **Substitui/Evolui:** Seção 2.3 (*Grid de Ferramentas do Portal*) de [`features/04-portal-e-navegacao.md`](./04-portal-e-navegacao.md).  
-> **Arquivos-Alvo:** `index.html`, `src/data/portalTools.ts` (novo), `src/portalMain.ts`, `src/styles/components.css`, `src/styles/responsive.css`.
+> **Arquivos-Alvo:** `index.html`, `src/data/portalTools.ts`, `src/portalMain.ts`, `src/styles/components.css`, `src/styles/responsive.css`.
 
 ---
 
