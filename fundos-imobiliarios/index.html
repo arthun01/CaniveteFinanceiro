@@ -89,14 +89,14 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="../assets/fundosImobiliarios-qCUaw7DH.js"></script>
-    <link rel="modulepreload" crossorigin href="../assets/navbar-p4is83fF.js">
+    <script type="module" crossorigin src="../assets/fundosImobiliarios-f0j7To48.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/navbar-UFRLBEEc.js">
     <link rel="modulepreload" crossorigin href="../assets/masks-DGj0oehr.js">
-    <link rel="modulepreload" crossorigin href="../assets/scenarioCompare-DCumYUXx.js">
+    <link rel="modulepreload" crossorigin href="../assets/scenarioCompare-Bss6Mpkh.js">
     <link rel="modulepreload" crossorigin href="../assets/tactileSlider-B-G0Hk1_.js">
     <link rel="modulepreload" crossorigin href="../assets/chart-DjhcCK2z.js">
     <link rel="modulepreload" crossorigin href="../assets/index-DdEiTQuA.js">
-    <link rel="stylesheet" crossorigin href="../assets/navbar-Cvva_xHx.css">
+    <link rel="stylesheet" crossorigin href="../assets/navbar-DID_GwEH.css">
   </head>
   <body>
     <!-- BARRA DE NAVEGAÇÃO -->
@@ -287,14 +287,46 @@
 
         <form id="fii-form" class="calc-form" novalidate>
           <div class="form-grid">
-            <!-- Nome / Ticker (Opcional) -->
-            <div class="input-group">
+            <!-- Nome / Ticker (Busca na Base Diária B3 ou Manual) -->
+            <div class="input-group fii-ticker-group">
               <label for="fii-ticker" class="input-label">
                 <span>Nome / Ticker do Fundo</span>
-                <span style="font-weight: 400; color: var(--muted); font-size: 11px;">(opcional)</span>
+                <span id="fii-catalog-badge" class="fii-catalog-hint">(opcional · base B3)</span>
               </label>
-              <div class="input-wrapper">
-                <input type="text" id="fii-ticker" class="form-input" placeholder="Ex: MXRF11, HGLG11" maxlength="10" />
+              <div class="fii-combobox" id="fii-combobox">
+                <div class="input-wrapper fii-combobox-input-wrap">
+                  <svg class="fii-combobox-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input
+                    type="text"
+                    id="fii-ticker"
+                    class="form-input fii-combobox-input"
+                    placeholder="Buscar ticker ou nome (ex: MXRF11)"
+                    maxlength="24"
+                    autocomplete="off"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="fii-ticker-listbox"
+                    aria-haspopup="listbox"
+                  />
+                </div>
+                <ul
+                  id="fii-ticker-listbox"
+                  class="fii-listbox"
+                  role="listbox"
+                  aria-label="Fundos Imobiliários disponíveis"
+                  hidden
+                ></ul>
+              </div>
+              <div id="fii-quote-pill" class="fii-quote-pill" hidden>
+                <span class="fii-quote-dot" aria-hidden="true"></span>
+                <span id="fii-quote-text" class="fii-quote-text"></span>
+                <button type="button" id="fii-quote-restore" class="fii-quote-restore" hidden>
+                  Restaurar cotação
+                </button>
               </div>
             </div>
 
