@@ -36,3 +36,20 @@ export interface FiiResult {
   mesMagicNumber?: number;           // Mês em que atingiu o número mágico (se aplicável)
   cronograma: FiiMesRecord[];
 }
+
+export interface FiiMarketQuote {
+  ticker: string;
+  name: string;
+  segment: string;
+  price: number;
+  dy12m: number;
+  lastDividend: number;
+  dividends12m: number;
+}
+
+export interface FiiCatalogData {
+  updatedAt: string;
+  source: string;
+  count: number;
+  fiis: FiiMarketQuote[];
+}

@@ -1,0 +1,68 @@
+name: Atualizar Base Diária de FIIs
+
+on:
+  schedule:
+    # Segunda a Sexta às 21:30 UTC (18:30 BRT, após o fechamento da B3)
+    - cron: '30 21 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-fiis-data
+  cancel-in-progress: false
+
+jobs:
+  update-fiis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Atualizar cotações e DY 12m dos FIIs
+        run: npm run update:fiis
+
+      - name: Configurar Git Bot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Commit e push em main (se houver alteração)
+        id: commit_main
+        run: |
+          if git diff --quiet public/data/fiis.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nenhuma alteração em public/data/fiis.json."
+          else
+            git add public/data/fiis.json
+            git commit -m "chore(fiis): atualiza cotacoes e DY diarios dos FIIs [skip ci]"
+            git push origin main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sincronizar data/fiis.json na branch gh-pages
+        if: steps.commit_main.outputs.changed == 'true'
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            cp public/data/fiis.json /tmp/fiis.json
+            git fetch origin gh-pages
+            git checkout -B gh-pages origin/gh-pages
+            mkdir -p data
+            cp /tmp/fiis.json data/fiis.json
+            if ! git diff --quiet data/fiis.json || [ -n "$(git status --porcelain data/fiis.json)" ]; then
+              git add data/fiis.json
+              git commit -m "chore(fiis): atualiza data/fiis.json no GitHub Pages [skip ci]"
+              git push origin gh-pages
+            fi
+          else
+            echo "Branch gh-pages não encontrada; pulando sincronização."
+          fi

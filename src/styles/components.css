@@ -1482,6 +1482,265 @@
   color: var(--ink);
 }
 
+/* --- COMBOBOX DE FIIs (BASE DIÁRIA B3) --- */
+.fii-catalog-hint {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fii-combobox {
+  position: relative;
+}
+
+.fii-combobox-input-wrap {
+  position: relative;
+}
+
+.fii-combobox-icon {
+  margin-left: 12px;
+  color: var(--muted);
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.fii-combobox-input {
+  padding-left: 8px;
+}
+
+.fii-combobox-input:focus,
+.fii-combobox-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.fii-listbox {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  min-width: min(330px, calc(100vw - 48px));
+  z-index: 65;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  max-height: 310px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid rgba(24, 63, 53, 0.16);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -12px rgba(15, 36, 30, 0.18), 0 4px 12px rgba(15, 36, 30, 0.06);
+}
+
+.fii-listbox[hidden] {
+  display: none;
+}
+
+.fii-listbox-header {
+  padding: 6px 10px 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4px;
+}
+
+.fii-listbox-empty {
+  padding: 14px 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.fii-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.fii-option:hover,
+.fii-option.is-active {
+  background: rgba(24, 63, 53, 0.07);
+}
+
+.fii-option-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fii-option-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.fii-option-ticker {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.fii-option-segment {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--green);
+  background: var(--green-soft);
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.fii-option-name {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fii-option-metrics {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.fii-option-price {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fii-option-dy {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--positive);
+}
+
+.fii-quote-pill {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(24, 63, 53, 0.05);
+  border: 1px solid rgba(24, 63, 53, 0.11);
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.fii-quote-pill[hidden] {
+  display: none;
+}
+
+.fii-quote-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--positive);
+  flex-shrink: 0;
+}
+
+.fii-quote-pill.is-modified .fii-quote-dot {
+  background: #c28518;
+}
+
+.fii-quote-text {
+  flex: 1;
+  min-width: 140px;
+}
+
+.fii-quote-restore {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fii-quote-restore[hidden] {
+  display: none;
+}
+
+.fii-quote-restore:hover {
+  opacity: 0.8;
+}
+
+.input-wrapper:has(.form-input.is-autofilled) {
+  animation: fiiAutofillFlash 0.7s ease-out;
+}
+
+@keyframes fiiAutofillFlash {
+  0% {
+    border-color: var(--positive);
+    box-shadow: 0 0 0 3px rgba(34, 134, 79, 0.18);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 134, 79, 0);
+  }
+}
+
+[data-theme="dark"] .fii-listbox {
+  background: #13211c;
+  border-color: rgba(215, 245, 139, 0.16);
+  box-shadow: 0 22px 44px -10px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .fii-option:hover,
+[data-theme="dark"] .fii-option.is-active {
+  background: rgba(215, 245, 139, 0.1);
+}
+
+[data-theme="dark"] .fii-option-segment {
+  color: var(--lime);
+  background: rgba(215, 245, 139, 0.11);
+}
+
+[data-theme="dark"] .fii-option-dy {
+  color: var(--lime);
+}
+
+[data-theme="dark"] .fii-quote-pill {
+  background: rgba(215, 245, 139, 0.05);
+  border-color: rgba(215, 245, 139, 0.14);
+}
+
+[data-theme="dark"] .fii-quote-restore {
+  color: var(--lime);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input-wrapper:has(.form-input.is-autofilled) {
+    animation: none;
+  }
+}
+
 /* --- SLIDERS TÁTEIS (LIVE FEEDBACK 60FPS) --- */
 .tactile-slider-wrap {
   display: flex;
@@ -5739,6 +5998,7 @@ dialog.donate-dialog::backdrop {
   .seg,
   .table-scroll-hint,
   .share-toast,
+  .fii-listbox,
   .portal-intro-curtain,
   .cmd-palette-backdrop,
   .cmd-trigger-btn,

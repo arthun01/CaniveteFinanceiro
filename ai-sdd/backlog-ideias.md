@@ -207,6 +207,13 @@
 
 ---
 
+### 16-B. Base Diária de FIIs (IFIX) & Autocomplete no Simulador de FIIs *(Concluído)*
+- **Status Atual:** Implementado em [`scripts/update-fiis-data.mjs`](../scripts/update-fiis-data.mjs), [`.github/workflows/update-fiis-data.yml`](../.github/workflows/update-fiis-data.yml), [`public/data/fiis.json`](../public/data/fiis.json), [`src/services/fiiCatalogService.ts`](../src/services/fiiCatalogService.ts), [`src/fiiMain.ts`](../src/fiiMain.ts) e documentado em [`features/15-base-diaria-fiis-ifix.md`](./features/15-base-diaria-fiis-ifix.md).
+- **Categoria:** Evolução de `/fundos-imobiliarios/`
+- **Proposta:** Gerar e atualizar automaticamente todos os dias úteis após o fechamento da B3 (via GitHub Actions, custo R$ 0) um arquivo estático `public/data/fiis.json` com cotação e Dividend Yield 12 meses dos principais FIIs líquidos da B3, alimentando um combobox com busca instantânea por ticker/nome/segmento e autopreenchimento editável no simulador.
+
+---
+
 ## P3 — Próxima Onda (Cauda Longa & Ferramentas Virais)
 
 ### 17. Independência Financeira & Regra dos 4% (FIRE) *(Concluído)*

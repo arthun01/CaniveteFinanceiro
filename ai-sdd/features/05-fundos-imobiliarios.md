@@ -1,8 +1,9 @@
 # 🏢 Feature Spec — Simulador de Fundos Imobiliários (FIIs)
 
 > **Origem:** Baseado em [`sources/ideia-4.md`](../sources/ideia-4.md).  
+> **Evolução Integrada:** Base diária automática de FIIs (IFIX) & Autocomplete especificada em [`features/15-base-diaria-fiis-ifix.md`](./15-base-diaria-fiis-ifix.md).  
 > **Rota no Portal:** `/fundos-imobiliarios/`  
-> **Arquivos:** `fundos-imobiliarios/index.html`, `src/fiiMain.ts`, `src/services/fiiCalculator.ts`, `src/charts/fiiChartManager.ts`, `src/animations/fiiAnimManager.ts`, `src/types/fii.ts`.
+> **Arquivos:** `fundos-imobiliarios/index.html`, `src/fiiMain.ts`, `src/services/fiiCalculator.ts`, `src/services/fiiCatalogService.ts`, `src/charts/fiiChartManager.ts`, `src/animations/fiiAnimManager.ts`, `src/types/fii.ts`, `public/data/fiis.json`.
 
 ---
 
