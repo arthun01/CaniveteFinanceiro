@@ -1,256 +1,152 @@
-# 💰 CaniveteFinanceiro — Suíte de Simuladores & Calculadoras Financeiras Online
+# CaniveteFinanceiro
 
-> Uma suíte moderna, estática e de alta performance de ferramentas financeiras para planejamento de patrimônio, investimentos e segurança financeira.
+**Suíte estática de simuladores e calculadoras financeiras para planejamento patrimonial, investimentos, orçamento e crédito.**
 
-Construído com **HTML5**, **CSS3 Moderno** e **TypeScript** estruturado com **Vite** em arquitetura multi-página (MPA), adotando a estética **Dark Glassmorphism** com animações fluidas via **GSAP** e gráficos interativos com **Chart.js**.
+Acesse em produção: **[arthurrv.me/CaniveteFinanceiro](https://arthurrv.me/CaniveteFinanceiro/)**
 
----
-
-## 🧭 Ferramentas Disponíveis no Portal
-
-O portal inicial (`index.html`) oferece acesso direto a oito ferramentas essenciais:
-
-### 1. 📈 [Calculadora de Juros Compostos](./juros-compostos/)
-- **Projeção Exponencial:** Simulação de juros sobre juros com valor inicial e aportes mensais recorrentes.
-- **Flexibilidade:** Taxas de juros anuais (% a.a.) ou mensais (% a.m.) e prazos em anos ou meses.
-- **Resultados Tridimensionais:**
-  - **KPIs Animados:** Total Investido, Total em Juros e Valor Final Acumulado com odômetro GSAP.
-  - **Gráfico de Rosca (Donut):** Proporção entre o capital do próprio bolso vs. rendimento gerado pelos juros.
-  - **Gráfico de Barras Empilhadas:** Evolução temporal da curva de crescimento do patrimônio.
-  - **Tabela de Amortização:** Alternância dinâmica entre **Mês a Mês** e **Ano a Ano**.
-- **Guia Didático:** Explicação da fórmula matemática $M = C \times (1 + i)^t$ e dicas financeiras.
+Construído com **TypeScript**, **Vite (MPA)**, **Chart.js** e **GSAP 3**, sem backend e sem coleta de dados — todos os cálculos rodam localmente no navegador com suporte completo a **Light & Dark Mode** e exportação profissional.
 
 ---
 
-### 2. 🛡️ [Calculadora de Reserva de Emergência](./reserva-emergencia/)
-- **Cálculo por Estabilidade Profissional:**
-  - 🏛️ **Servidor Público:** 3 meses de despesas fixas.
-  - 🏢 **Trabalhador CLT:** 6 meses de despesas fixas.
-  - 💼 **Autônomo / MEI / PJ:** 12 meses de despesas fixas.
-- **Planejamento de Metas & Prazos:**
-  - **Meta da Reserva Ideal (R$):** Valor total necessário para cobrir os custos fixos essenciais.
-  - **Tempo Estimado:** Em quantos meses/anos você atingirá a meta com seu aporte atual.
-  - **Taxa de Poupança:** Percentual do salário líquido direcionado à reserva.
-- **Visualizações Dinâmicas:**
-  - **Gráfico de Rosca:** Distribuição do salário mensal (Custo Fixo vs Aporte da Reserva vs Margem Livre).
-  - **Gráfico de Barras:** Evolução do saldo acumulado até ultrapassar a meta de proteção.
-  - **Tabela de Acúmulo:** Acompanhamento do progresso mês a mês com indicador de meta atingida.
-- **Guia Didático:** Explicação dos critérios de estabilidade e recomendações de onde alocar a reserva com liquidez diária (Tesouro Selic e CDB 100% CDI).
+## Ferramentas Disponíveis
+
+| # | Ferramenta | Categoria | Destaques |
+| :- | :--- | :--- | :--- |
+| 01 | **[Juros Compostos](./juros-compostos/)** | Investimentos | Projeção exponencial com aportes mensais, sliders 60fps, gráficos de composição/evolução e tabela mês a mês ou ano a ano. |
+| 02 | **[Independência Financeira (FIRE)](./independencia-financeira/)** | Investimentos | Cálculo do Número FIRE em valores reais (descontada a inflação), Regra dos 4% ajustável (SWR 2,5%–6%), linha de meta no gráfico e tabela de sensibilidade. |
+| 03 | **[Fundos Imobiliários (FIIs)](./fundos-imobiliarios/)** | Investimentos | Efeito Bola de Neve com reinvestimento de cotas inteiras, Magic Number e **busca automática em base diária B3 (56 FIIs)** atualizada via GitHub Actions. |
+| 04 | **[Regra 50/30/20](./regra-50-30-20/)** | Orçamento | Divisão do salário líquido (50% fixos, 30% variáveis, 20% investimentos), lista interativa para rabiscar gastos e projeção anual de 12 meses. |
+| 05 | **[Reserva de Emergência](./reserva-emergencia/)** | Orçamento | Meta automática por estabilidade profissional (Servidor 3m, CLT 6m, Autônomo/MEI 12m), tempo de acúmulo e acompanhamento mês a mês. |
+| 06 | **[Imposto de Renda (IRRF)](./imposto-de-renda/)** | Crédito & Negócios | Retenção na fonte pela tabela progressiva oficial, deduções legais (dependentes, pensão, saúde e educação) e auditoria em 3 tabelas contábeis. |
+| 07 | **[Financiamento (Tabela Price)](./financiamento/)** | Crédito & Negócios | Recriação da Calculadora do Cidadão (Banco Central) com resolução das 4 variáveis ($p, q_0, j, n$) e tabela de amortização completa. |
+| 08 | **[Margem de Lucro & Markup](./margem-de-lucro/)** | Crédito & Negócios | Cálculo bidirecional (margem sobre venda ou formação de preço), alerta visual para vendas inviáveis e tabela de sensibilidade (10% a 80%). |
 
 ---
 
-### 3. 🧾 [Calculadora de Imposto de Renda](./imposto-de-renda/)
-- **Cálculo de Retenção na Fonte (IRRF):**
-  - Apuração exata do imposto devido com base na Tabela Progressiva Mensal oficial.
-  - Dedução legal fixa de R$ 189,59 por dependente/mês.
-  - Deduções completas de pensão alimentícia, despesas médicas e gastos com ensino.
-- **Relatório em Três Tabelas Auditáveis:**
-  - 1. **Entrada e Valores:** Salário bruto e rendimentos tributáveis.
-  - 2. **Deduções e Valores:** Detalhamento de cada dedução aplicada.
-  - 3. **Base de Cálculo, Alíquota e Imposto:** Parcela a deduzir, alíquota nominal, imposto retido e alíquota efetiva real.
-- **Sem Gráficos:** Focado 100% em números, clareza contábil e tabelas diretas.
-- **Guia Didático:** Tabela progressiva de referência com todas as faixas e alíquotas oficiais.
+## Recursos de Plataforma
+
+Todas as ferramentas compartilham uma camada unificada de experiência e produtividade:
+
+- **100% Local & Privado:** Nenhum valor digitado sai do navegador; sem cadastro, sem rastreamento invasivo e com páginas dedicadas de [Política de Privacidade](./privacidade/) e [Termos de Uso](./termos/).
+- **Exportação em PDF Executivo (A4):** Relatório pronto para impressão/salvamento em todas as calculadoras, com gráficos convertidos em snapshots nítidos em modo claro (`src/utils/pdfExport.ts`).
+- **Card Resumo em PNG:** Geração local via HTML5 Canvas de cards prontos para compartilhar no WhatsApp (`1:1`) ou Stories (`9:16`) (`src/utils/shareCardImage.ts`).
+- **Link Compartilhável:** Serialização dos parâmetros da simulação na URL via query params com hidratação automática (`src/utils/shareUrl.ts`).
+- **Comparador Cenário A vs. B:** Fixe uma simulação como referência e ajuste parâmetros vendo deltas semânticos ao vivo nos KPIs (`src/utils/scenarioCompare.ts`).
+- **Navegação Rápida (`Ctrl+K` / `⌘K`):** Command Palette global para abrir calculadoras, trocar tema ou acionar exportações pelo teclado (`src/utils/commandPalette.ts`).
+- **Sliders Táteis & Exemplos Rápidos:** Controles interativos a 60fps (`src/utils/tactileSlider.ts`) e chips de cenários pré-configurados em 1 clique.
+- **Identidade Visual & Acessibilidade:** Paleta verde-floresta + verde-lima, tipografia Manrope + DM Sans, Light/Dark Mode com contraste WCAG AA, responsividade completa e respeito a `prefers-reduced-motion`.
 
 ---
 
-### 4. 🏢 [Simulador de Fundos Imobiliários (FIIs)](./fundos-imobiliarios/)
-- **Efeito Bola de Neve:** Simulação de 2 anos (24 meses) reinvestindo 100% dos proventos recebidos na compra de novas cotas.
-- **Número Mágico (Magic Number):** Identificação de quantas cotas são necessárias para que o dividendo compre 1 cota nova todo mês sozinho.
-- **Visualizações Dinâmicas:**
-  - **Gráfico de Rosca:** Proporção entre cotas compradas com dinheiro do bolso vs. cotas ganhas de graça com os proventos.
-  - **Tabela Mês a Mês:** Acompanhamento de 24 meses com colunas de cotas acumuladas, patrimônio em R$, rendimento, cotas compradas e aporte.
-- **Guia Didático:** Explicação da isenção de IR para pessoas físicas e mecânica de reinvestimento.
+## Stack Técnica
 
----
-
-### 5. 🏦 [Simulador de Financiamento com Prestações Fixas (Tabela Price)](./financiamento/)
-- **Calculadora do Cidadão (Banco Central):** Recriação do simulador oficial para financiamentos de veículos, CDC e empréstimos bancários.
-- **Resolução de 4 Parâmetros:** Calcule o Valor da Prestação ($p$), Valor Financiado ($q_0$), Taxa de Juros Real ($j$) via bisseção ou Prazo em Meses ($n$).
-- **Visualizações Dinâmicas:**
-  - **Gráfico de Rosca:** Proporção entre o valor amortizado da dívida vs. juros pagos ao credor.
-  - **Tabela de Amortização Price:** Cronograma mês a mês detalhando prestação, juros decrescentes, amortização crescente e saldo devedor.
-- **Guia Didático:** Explicação do Sistema Francês de Amortização e direito a desconto na liquidação antecipada.
-
----
-
-### 6. 🏷️ [Calculadora de Margem de Lucro & Markup](./margem-de-lucro/)
-- **Precificação Inteligente:** Cálculo de Lucro Bruto, Margem de Lucro sobre a Venda e Markup Multiplicador / Percentual sobre o Custo.
-- **Dois Modos de Operação:**
-  - *Calcular Margem:* a partir do custo de compra e preço de venda.
-  - *Formar Preço de Venda:* a partir do custo de compra e margem de lucro desejada ($M < 100\%$).
-- **Visualizações Dinâmicas:**
-  - **Gráfico de Rosca:** Proporção entre o custo de aquisição da mercadoria e o lucro bruto gerado.
-  - **Tabela de Sensibilidade:** Simulação instantânea de precificação para 8 faixas de margem (10% a 80%) com clique interativo para aplicar.
-- **Guia Didático:** Desmistificação da diferença crítica entre Margem (de cima para baixo) e Markup (de baixo para cima), ilustrado com o caso clássico de R$ 5,00 e R$ 15,00.
-
----
-
-### 7. 🍰 [Calculadora 50/30/20 de Orçamento Pessoal](./regra-50-30-20/)
-- **Divisão Equilibrada do Salário:** 50% para Custos Fixos & Necessidades, 30% para Custos Variáveis & Lazer e 20% para Investir ou Reduzir Dívidas.
-- **Rabiscar Gastos Detalhados:** Listas dinâmicas personalizáveis com acompanhamento do limite, total gasto e saldo restante por categoria.
-- **Visualizações Dinâmicas:**
-  - **Gráfico de Rosca:** Proporção 50/30/20 do salário líquido mensal.
-  - **Gráfico de Barras Agrupadas:** Comparativo direto entre a Meta da Regra (%) vs Seu Planejamento Real (%), com alerta visual caso o teto seja estourado.
-  - **Tabela Anual Acumulada (12 Meses):** Projeção de 1 ano com destaque estilístico na coluna de *Investir ou Reduzir Dívidas* para incentivar o olhar sobre a construção de patrimônio.
-- **Guia Didático:** Explicação dos benefícios da metodologia de Elizabeth Warren e dicas de equilíbrio orçamentário.
-
----
-
-### 8. 🧭 [Calculadora de Independência Financeira & Regra dos 4% (FIRE)](./independencia-financeira/)
-- **Número FIRE & Poder de Compra Real:** Calcula o patrimônio investido necessário para viver de renda em valores de hoje (descontando a inflação), com Taxa Segura de Retirada (SWR) ajustável (`2,5%` a `6,0%` a.a.) e sliders táteis a 60fps.
-- **KPIs & Comparação de Cenários:**
-  - **Número FIRE (Meta Patrimonial)**, **Tempo até a Independência** (anos/meses + ano previsto), **Renda Passiva Alvo** e **Juros Reais Acumulados**.
-  - **Comparar Cenário A vs. B:** Fixe uma referência e ajuste aportes, rentabilidade real ou SWR vendo os deltas ao vivo.
-- **Visualizações Dinâmicas:**
-  - **Gráfico de Rosca:** Origem do patrimônio FIRE (*Patrimônio Inicial* vs. *Aportes Futuros* vs. *Juros Reais*).
-  - **Gráfico Misto (Barras + Meta):** Evolução do patrimônio empilhado ano a ano com linha tracejada horizontal da **Meta FIRE**.
-  - **Tabela Alternável:** *Trajetória Ano a Ano* (destacando o ano da conquista) e *Sensibilidade das Taxas de Retirada (3% a 5%)* clicável para aplicar diretamente no simulador.
-- **Guia Didático:** Explicação da Regra dos 4% (*Trinity Study*), rentabilidade real vs. nominal e perfis *Lean FIRE*, *FIRE Clássico* e *Fat FIRE*.
-
----
-
-## 🎨 Design System & Skills Aplicadas
-
-- **Skill `glass-dark-ui`:**
-  - Superfícies com efeito de vidro fosco (`backdrop-filter: blur(20px)`).
-  - Bordas com contorno iluminado sutil através de máscara gradiente (`mask-composite: exclude`).
-  - Paleta Slate/Navy dark com contraste certificado (WCAG AA).
-- **Skill `gsap-frameworks`:**
-  - Animação de contagem numérica contínua tipo odômetro nos cards de resultado.
-  - Transições suaves e revelação em cascata (*stagger*).
-- **100% Responsivo (Mobile-First):**
-  - Adaptação completa de grids, gráficos e tabelas para smartphones, tablets e desktops.
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-- **Linguagem:** [TypeScript](https://www.typescriptlang.org/)
-- **Bundler & Build Tool:** [Vite](https://vitejs.dev/) (Multi-Page App com caminhos relativos)
-- **Estilização:** CSS3 puro com Custom Properties, Flexbox e CSS Grid
+- **Core:** [TypeScript](https://www.typescriptlang.org/) (strict) + HTML5 + CSS3 (Custom Properties, Grid, Flexbox)
+- **Build:** [Vite 6](https://vitejs.dev/) configurado como Multi-Page App (`base: './'`) com plugin próprio de injeção de partials HTML (`<include-navbar />`, `<include-footer />`)
+- **Gráficos:** [Chart.js 4](https://www.chartjs.org/)
 - **Animações:** [GSAP 3](https://greensock.com/gsap/)
-- **Gráficos:** [Chart.js](https://www.chartjs.org/)
+- **Automação de Dados:** Node.js nativo + GitHub Actions (zero dependências extras)
 
 ---
 
-## 🚀 Como Rodar Localmente
+## Como Rodar Localmente
 
-### Pré-requisitos
-Ter o [Node.js](https://nodejs.org/) instalado (versão 18 ou superior).
+**Pré-requisito:** [Node.js](https://nodejs.org/) 18 ou superior.
 
-### Passo a Passo
+```bash
+# 1. Clone o repositório
+git clone https://github.com/arthun01/CaniveteFinanceiro.git
+cd CaniveteFinanceiro
 
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/arthun01/CaniveteFinanceiro
-   cd CaniveteFinanceiro
-   ```
+# 2. Instale as dependências
+npm install
 
-2. **Instale as dependências:**
-   ```bash
-   npm install
-   ```
+# 3. Inicie o servidor de desenvolvimento (http://localhost:5173/)
+npm run dev
+```
 
-3. **Inicie o servidor de desenvolvimento:**
-   ```bash
-   npm run dev
-   ```
-   Acesse no navegador:
-   👉 **`http://localhost:5173/`**
+### Scripts Disponíveis
 
-4. **Gerar build de produção:**
-   ```bash
-   npm run build
-   ```
-   Os arquivos finais otimizados de todas as páginas serão gerados na pasta `dist/`.
-
-5. **Visualizar o build localmente:**
-   ```bash
-   npm run preview
-   ```
+| Comando | Descrição |
+| :--- | :--- |
+| `npm run dev` | Inicia o servidor local de desenvolvimento com HMR. |
+| `npm run build` | Executa checagem TypeScript (`tsc`) e gera o bundle otimizado em `dist/`. |
+| `npm run preview` | Serve localmente o build de produção gerado em `dist/`. |
+| `npm run update:fiis` | Atualiza `public/data/fiis.json` com cotações de fechamento e DY 12m da B3. |
+| `npm run deploy` | Executa `npm run build` e publica `dist/` na branch `gh-pages`. |
 
 ---
 
-## 🌐 Deploy no GitHub Pages
+## Deploy & Automação (GitHub Pages)
 
-O projeto está configurado com `base: './'` no [`vite.config.ts`](./vite.config.ts), permitindo que todas as páginas e assets funcionem perfeitamente no GitHub Pages sem depender de runners do GitHub Actions.
+### Publicação do Site
+O projeto utiliza `base: './'` no [`vite.config.ts`](./vite.config.ts) e publica via [`gh-pages`](https://www.npmjs.com/package/gh-pages):
 
-### Como Publicar com 1 Comando (`npm run deploy`)
+```bash
+npm run deploy
+```
 
-O projeto utiliza a biblioteca [`gh-pages`](https://www.npmjs.com/package/gh-pages) para compilar e subir os arquivos da pasta `dist/` diretamente para a branch de publicação `gh-pages`:
+No GitHub (**Settings → Pages**), configure **Source: Deploy from a branch** apontando para `gh-pages` / `/(root)`.
 
-1. **Execute o comando de deploy:**
-   ```bash
-   npm run deploy
-   ```
-   *(Este comando roda automaticamente o `npm run build` e publica a pasta `dist/` na branch `gh-pages` do seu repositório).*
+### Base Diária de FIIs (GitHub Actions)
+O workflow [`.github/workflows/update-fiis-data.yml`](./.github/workflows/update-fiis-data.yml) executa automaticamente de **segunda a sexta às 18h30 BRT** (`21:30 UTC`) — ou sob demanda via **Run workflow** — para:
+1. Coletar cotação de fechamento, último provento e Dividend Yield 12m dos 56 FIIs em [`scripts/fii-catalog.json`](./scripts/fii-catalog.json).
+2. Atualizar `public/data/fiis.json` na `main` (com preservação de cache em caso de falha pontual).
+3. Sincronizar cirurgicamente `data/fiis.json` na branch `gh-pages` sem alterar outras páginas já publicadas.
 
-2. **Configure o GitHub Pages (apenas na 1ª vez):**
-   - Acesse: **[Settings > Pages](https://github.com/arthun01/CaniveteFinanceiro/settings/pages)**
-   - Em **Build and deployment > Source**, selecione: **`Deploy from a branch`**
-   - Em **Branch**, selecione: **`gh-pages`** / pasta **`/(root)`**
-   - Clique em **Save**.
+> Para a automação commitar no repositório, mantenha habilitada em **Settings → Actions → General → Workflow permissions** a opção **Read and write permissions**.
 
-3. **Pronto!** Em poucos instantes seu site estará disponível no ar em:  
-   👉 **`https://arthurrv.me/CaniveteFinanceiro/`**
-
-4. **SEO & Rastreamento nos Buscadores:**
-   - **Sitemap XML:** `https://arthurrv.me/CaniveteFinanceiro/sitemap.xml`
-   - **Robots.txt:** `https://arthurrv.me/CaniveteFinanceiro/robots.txt`
-   - **Open Graph Banner:** `https://arthurrv.me/CaniveteFinanceiro/og-image.png` (1200x630)
-   - Metadados canônicos, Open Graph, Twitter Cards e Schema.org (JSON-LD) prontos para indexação no Google Search Console e Bing Webmaster Tools.
+### SEO Técnico
+Configurado com URLs canônicas HTTPS, Open Graph (`public/og-image.png`), Twitter Cards, Schema.org (JSON-LD), [`public/robots.txt`](./public/robots.txt) e [`public/sitemap.xml`](./public/sitemap.xml).
 
 ---
 
-## 🤖 AI-SDD — System Design Documents para IAs & Devs
+## Documentação de Engenharia (AI-SDD)
 
-O projeto conta com uma pasta dedicada de especificações e design system para Agentes de IA e desenvolvedores em [`ai-sdd/`](./ai-sdd/):
-- **[`ai-sdd/01-visao-e-arquitetura.md`](./ai-sdd/01-visao-e-arquitetura.md):** Princípios de privacidade, arquitetura MPA e convenções.
-- **[`ai-sdd/02-design-system-e-ui.md`](./ai-sdd/02-design-system-e-ui.md):** Tokens de cor, tipografia Manrope + DM Sans, dark mode e componentes.
-- **[`ai-sdd/03-guia-criacao-novas-features.md`](./ai-sdd/03-guia-criacao-novas-features.md):** Checklist de 10 passos para criar uma nova calculadora em minutos.
-- **[`ai-sdd/04-padroes-de-codigo.md`](./ai-sdd/04-padroes-de-codigo.md):** Tipagem TypeScript estrita, ciclo de vida do Chart.js e funções puras.
-- **[`ai-sdd/roadmap-backlog.md`](./ai-sdd/roadmap-backlog.md):** Backlog estruturado para próximas calculadoras (SAC vs Price, CLT vs PJ, etc.).
-- **[`ai-sdd/sources/`](./ai-sdd/sources/):** Histórico e ideias originais preservadas.
+Toda a arquitetura, design system, especificações matemáticas e backlog priorizado são mantidos em [`ai-sdd/`](./ai-sdd/):
+
+- [`ai-sdd/README.md`](./ai-sdd/README.md) — Índice completo das 15 especificações implementadas.
+- [`ai-sdd/01-visao-e-arquitetura.md`](./ai-sdd/01-visao-e-arquitetura.md) — Arquitetura MPA, privacidade e organização de módulos.
+- [`ai-sdd/02-design-system-e-ui.md`](./ai-sdd/02-design-system-e-ui.md) — Tokens, tipografia, temas e biblioteca de componentes.
+- [`ai-sdd/03-guia-criacao-novas-features.md`](./ai-sdd/03-guia-criacao-novas-features.md) — Checklist passo a passo para novas calculadoras.
+- [`ai-sdd/04-padroes-de-codigo.md`](./ai-sdd/04-padroes-de-codigo.md) — Convenções TypeScript, motores puros e Chart.js.
+- [`ai-sdd/backlog-ideias.md`](./ai-sdd/backlog-ideias.md) — Backlog priorizado (P0 a P3) de próximas evoluções.
 
 ---
 
-## 📁 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```text
-├── ai-sdd/                         # AI-SDD: Especificações, Design System e Roadmap
-├── index.html                      # Portal inicial com cards de ferramentas
-├── juros-compostos/
-│   └── index.html                  # Calculadora de Juros Compostos
-├── reserva-emergencia/
-│   └── index.html                  # Calculadora de Reserva de Emergência
-├── imposto-de-renda/
-│   └── index.html                  # Calculadora de Imposto de Renda (IRRF)
-├── fundos-imobiliarios/
-│   └── index.html                  # Simulador de Fundos Imobiliários (FIIs)
+├── .github/workflows/              # Automação diária da base de FIIs (GitHub Actions)
+├── ai-sdd/                         # Especificações técnicas, Design System e Backlog
+├── public/                         # Assets estáticos (CNAME, favicon, OG, sitemap, data/fiis.json)
+├── scripts/                        # Catálogo curado e coletor diário de FIIs (Node.js)
+├── index.html                      # Portal inicial (Command Hub + Palco Interativo)
+├── juros-compostos/                # Calculadora de Juros Compostos
+├── independencia-financeira/       # Calculadora FIRE & Regra dos 4%
+├── fundos-imobiliarios/            # Simulador de Fundos Imobiliários (FIIs)
+├── regra-50-30-20/                 # Calculadora 50/30/20 de Orçamento
+├── reserva-emergencia/             # Calculadora de Reserva de Emergência
+├── imposto-de-renda/               # Calculadora de Imposto de Renda (IRRF)
+├── financiamento/                  # Simulador de Financiamento (Tabela Price)
+├── margem-de-lucro/                # Calculadora de Margem de Lucro & Markup
+├── privacidade/                    # Política de Privacidade
+├── termos/                         # Termos de Uso
 ├── src/
-│   ├── animations/                 # Animações de odômetro GSAP
-│   ├── charts/                     # Gerenciadores de gráficos Chart.js
-│   ├── services/                   # Motores de cálculo financeiro puros
-│   ├── styles/                     # Tokens, componentes e responsividade
-│   ├── types/                      # Tipagens TypeScript por domínio
-│   ├── utils/                      # Formatação, máscaras e navbar global
-│   ├── main.ts                     # Controller de Juros Compostos
-│   ├── portalMain.ts               # Controller do Portal
-│   ├── reservaMain.ts              # Controller de Reserva de Emergência
-│   └── impostoRendaMain.ts         # Controller de Imposto de Renda
-├── vite.config.ts                  # Configuração Vite Multi-Página
-└── README.md                       # Documentação principal
+│   ├── animations/                 # Controladores GSAP por página
+│   ├── charts/                     # Gerenciadores Chart.js e snapshots para PDF
+│   ├── data/                       # Metadados do portal (portalTools.ts)
+│   ├── partials/                   # Partials HTML compartilhados (navbar e footer)
+│   ├── services/                   # Motores matemáticos puros e catálogo de FIIs
+│   ├── styles/                     # tokens.css, glass.css, base.css, components.css, responsive.css
+│   ├── types/                      # Interfaces TypeScript por domínio
+│   ├── utils/                      # Máscaras, PDF, PNG card, Share URL, A vs B, Ctrl+K, sliders
+│   └── *Main.ts                    # Entrypoints/controllers de cada página
+├── vite.config.ts                  # Configuração Vite MPA e plugin de partials
+└── package.json
 ```
 
 ---
 
-## 👨‍💻 Autor
+## Autor & Licença
 
-Desenvolvido por **Arthur**  
-- GitHub: [@arthun01](https://github.com/arthun01)
-
----
-
-## 📄 Licença
-
-Este projeto está sob a licença [MIT](https://opensource.org/licenses/MIT).
+Desenvolvido por **Arthur** ([@arthun01](https://github.com/arthun01)) · Licenciado sob a licença [MIT](https://opensource.org/licenses/MIT).
