@@ -1,6 +1,6 @@
 # Feature Spec — Link Compartilhável de Simulação (Query Params)
 
-> **Origem:** Item P0 #2 de [`backlog-ideias.md`](../backlog-ideias.md).  
+> **Origem:** Item P0 #2 de [`backlog.md`](../backlog.md).  
 > **Escopo:** Todas as 7 calculadoras do CaniveteFinanceiro (`juros-compostos`, `reserva-emergencia`, `imposto-de-renda`, `fundos-imobiliarios`, `financiamento`, `margem-de-lucro`, `regra-50-30-20`) + padrão para futuras ferramentas.  
 > **Arquivos Centrais:** `src/utils/shareUrl.ts`, `src/styles/components.css` (`.share-toast`, `.btn.is-copied`) e controladores `*Main.ts`.
 

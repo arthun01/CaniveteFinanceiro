@@ -100,16 +100,15 @@ Configurado com URLs canônicas HTTPS, Open Graph (`public/og-image.png`), Twitt
 
 ---
 
-## Documentação de Engenharia (AI-SDD)
+## Documentação de Engenharia (AI-SDD & Skills)
 
-Toda a arquitetura, design system, especificações matemáticas e backlog priorizado são mantidos em [`ai-sdd/`](./ai-sdd/):
+As regras globais, playbooks para agentes e especificações de produto são mantidos de forma unificada:
 
+- [`AGENTS.md`](./AGENTS.md) — Regras globais sempre ativas (princípios, padrões TypeScript, motores puros e critério de pronto).
+- [`.agents/skills/`](./.agents/skills/) — Skills sob demanda (`nova-calculadora`, `design-system-canivete`, `ai-sdd-workflow`, `review-canivete`).
 - [`ai-sdd/README.md`](./ai-sdd/README.md) — Índice completo das 15 especificações implementadas.
-- [`ai-sdd/01-visao-e-arquitetura.md`](./ai-sdd/01-visao-e-arquitetura.md) — Arquitetura MPA, privacidade e organização de módulos.
-- [`ai-sdd/02-design-system-e-ui.md`](./ai-sdd/02-design-system-e-ui.md) — Tokens, tipografia, temas e biblioteca de componentes.
-- [`ai-sdd/03-guia-criacao-novas-features.md`](./ai-sdd/03-guia-criacao-novas-features.md) — Checklist passo a passo para novas calculadoras.
-- [`ai-sdd/04-padroes-de-codigo.md`](./ai-sdd/04-padroes-de-codigo.md) — Convenções TypeScript, motores puros e Chart.js.
-- [`ai-sdd/backlog-ideias.md`](./ai-sdd/backlog-ideias.md) — Backlog priorizado (P0 a P3) de próximas evoluções.
+- [`ai-sdd/arquitetura.md`](./ai-sdd/arquitetura.md) — Visão de produto, arquitetura MPA e camada de plataforma.
+- [`ai-sdd/backlog.md`](./ai-sdd/backlog.md) — Backlog único priorizado (P0 a P3) de próximas evoluções.
 
 ---
 

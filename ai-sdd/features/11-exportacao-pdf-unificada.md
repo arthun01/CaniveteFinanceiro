@@ -1,6 +1,6 @@
 # Feature Spec — Exportação em PDF Executivo Unificada (A4 Nativo)
 
-> **Origem:** Item P0 #1 de [`backlog-ideias.md`](../backlog-ideias.md).  
+> **Origem:** Item P0 #1 de [`backlog.md`](../backlog.md).  
 > **Escopo:** Todas as 7 calculadoras do CaniveteFinanceiro (`juros-compostos`, `reserva-emergencia`, `imposto-de-renda`, `fundos-imobiliarios`, `financiamento`, `margem-de-lucro`, `regra-50-30-20`) + padrão obrigatório para futuras ferramentas.  
 > **Arquivos Centrais:** `src/utils/pdfExport.ts`, `src/styles/components.css` (`@media print`), ChartManagers e controladores `*Main.ts`.
 

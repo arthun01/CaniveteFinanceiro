@@ -1,7 +1,7 @@
 # 13 — Evolução Visual, UX & Polimento Global (Onda P1)
 
 > **Status:** Concluído em produção (`main`)  
-> **Escopo:** Itens P1 #3 a #9 de [`backlog-ideias.md`](../backlog-ideias.md) + Pacote de Polimento Visual Global.  
+> **Escopo:** Itens P1 #3 a #9 de [`backlog.md`](../backlog.md) + Pacote de Polimento Visual Global.  
 > **Princípios Preservados:** 100% client-side (GitHub Pages), zero backend, zero emojis na UI (somente SVG limpo), WCAG AA em Light/Dark Mode, respeito integral a `prefers-reduced-motion` e limpeza absoluta em `@media print`.
 
 ---
