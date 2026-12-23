@@ -162,7 +162,8 @@ export function initPortal(): void {
         break;
       }
 
-      case 'emergency-tiers': {
+      case 'emergency-tiers':
+      case 'clt-pj-compare': {
         const fills = stagePreview.querySelectorAll('.specimen-bar-fill');
         if (fills.length > 0) {
           tl.fromTo(

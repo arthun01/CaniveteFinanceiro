@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora CLT vs. PJ — Comparador Salarial Líquido | CaniveteFinanceiro</title>
+    <meta
+      name="description"
+      content="Compare salário CLT vs. faturamento PJ com precisão: INSS, IRRF, 13º, férias + 1/3, FGTS, benefícios, Simples Nacional (Anexo III com Fator R e Anexo V) e ponto de equivalência."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Arthur (@arthun01)" />
+    <meta name="theme-color" content="#183f35" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://arthurrv.me/CaniveteFinanceiro/clt-vs-pj/" />
+
+    <!-- Favicon & PWA Manifest -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../favicon.svg" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaniveteFinanceiro" />
+    <meta property="og:url" content="https://arthurrv.me/CaniveteFinanceiro/clt-vs-pj/" />
+    <meta property="og:title" content="Calculadora CLT vs. PJ — Qual Compensa Mais no Seu Caso?" />
+    <meta
+      property="og:description"
+      content="Descubra quanto faturar como PJ para empatar com a CLT considerando INSS, IRRF, 13º, férias, FGTS, benefícios e Simples Nacional com Fator R."
+    />
+    <meta property="og:image" content="https://arthurrv.me/CaniveteFinanceiro/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="pt_BR" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://arthurrv.me/CaniveteFinanceiro/clt-vs-pj/" />
+    <meta name="twitter:title" content="Calculadora CLT vs. PJ — Comparador Salarial Líquido" />
+    <meta
+      name="twitter:description"
+      content="Compare ganho líquido mensal equivalente e anual entre CLT e PJ (Simples Anexo III Fator R, Anexo V ou alíquota personalizada)."
+    />
+    <meta name="twitter:image" content="https://arthurrv.me/CaniveteFinanceiro/og-image.png" />
+
+    <!-- Preconnect Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos Estruturais -->
+    <link rel="stylesheet" href="../src/styles/tokens.css" />
+    <link rel="stylesheet" href="../src/styles/glass.css" />
+    <link rel="stylesheet" href="../src/styles/base.css" />
+    <link rel="stylesheet" href="../src/styles/components.css" />
+    <link rel="stylesheet" href="../src/styles/responsive.css" />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Calculadora CLT vs. PJ — Comparador Salarial",
+            "url": "https://arthurrv.me/CaniveteFinanceiro/clt-vs-pj/",
+            "description": "Comparador salarial gratuito entre CLT e PJ com tabelas progressivas oficiais de INSS, IRRF, Simples Nacional (Anexo III com Fator R e Anexo V), benefícios, 13º, férias, FGTS e ponto de equivalência.",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "All",
+            "inLanguage": "pt-BR",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Arthur",
+              "url": "https://github.com/arthun01"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Início",
+                "item": "https://arthurrv.me/CaniveteFinanceiro/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "CLT vs. PJ",
+                "item": "https://arthurrv.me/CaniveteFinanceiro/clt-vs-pj/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Quanto um PJ precisa faturar para empatar com um salário CLT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Depende dos benefícios CLT (VR/VA, plano de saúde, PLR, FGTS), do regime tributário PJ e da provisão de férias. Em geral, no Simples Nacional Anexo III (Fator R), o ponto de equilíbrio fica entre 1,25x e 1,55x o salário bruto CLT."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Como funciona o Fator R no Simples Nacional para PJ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Atividades de prestação de serviços intelectuais sujeitas ao Anexo V (alíquota inicial de 15,5%) podem migrar para o Anexo III (a partir de 6%) quando a folha de pagamento / pró-labore representa pelo menos 28% do faturamento bruto."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <include-navbar />
+
+    <!-- HERO SECTION -->
+    <header class="hero container">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v18"></path>
+          <path d="M5 7h14"></path>
+          <path d="M5 7l-2 7a3 3 0 0 0 6 0L7 7"></path>
+          <path d="M19 7l-2 7a3 3 0 0 0 6 0l-2-7"></path>
+        </svg>
+        COMPARADOR SALARIAL • CLT VS. PJ
+      </div>
+      <h1 class="hero-title">
+        Comparador <span class="hero-title-gradient">CLT vs. PJ</span>
+      </h1>
+      <p class="hero-subtitle">
+        Coloque na ponta do lápis INSS, IRRF, 13º, 1/3 de férias, FGTS, benefícios e Simples Nacional (Fator R) para descobrir qual proposta rende mais líquido no ano — e quanto pedir como PJ para empatar.
+      </p>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+      <!-- 1. FORMULÁRIO -->
+      <section class="calculator-form-card" aria-label="Parâmetros da comparação CLT vs. PJ">
+        <form id="clt-pj-form" novalidate>
+          <div class="clt-pj-columns">
+            <!-- PAINEL CLT -->
+            <div class="clt-pj-panel">
+              <div class="clt-pj-panel-head">
+                <span class="clt-pj-pill clt-pj-pill-clt">CLT</span>
+                <h2 class="clt-pj-panel-title">Proposta CLT (Carteira Assinada)</h2>
+              </div>
+
+              <div class="clt-pj-fields">
+                <div class="input-group">
+                  <label for="clt-gross" class="input-label">Salário bruto mensal CLT</label>
+                  <div class="input-wrapper">
+                    <input
+                      type="text"
+                      id="clt-gross"
+                      class="form-input"
+                      inputmode="numeric"
+                      placeholder="R$ 0,00"
+                      aria-label="Salário bruto mensal CLT"
+                    />
+                  </div>
+                  <div class="tactile-slider-wrap">
+                    <input
+                      type="range"
+                      id="slider-clt-gross"
+                      class="tactile-slider"
+                      min="0"
+                      max="30000"
+                      step="250"
+                      value="0"
+                      aria-label="Ajustar salário bruto CLT"
+                    />
+                    <div class="tactile-slider-scale">
+                      <span class="slider-min-label">R$ 0</span>
+                      <span class="slider-max-label">R$ 30 mil</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="clt-pj-inline-row">
+                  <div class="input-group">
+                    <label for="clt-benefits" class="input-label">Benefícios mensais (VR/VA, Saúde)</label>
+                    <div class="input-wrapper">
+                      <input
+                        type="text"
+                        id="clt-benefits"
+                        class="form-input"
+                        inputmode="numeric"
+                        placeholder="R$ 0,00"
+                        aria-label="Benefícios mensais CLT"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="input-group">
+                    <label for="clt-plr" class="input-label">PLR / Bônus anual</label>
+                    <div class="input-wrapper">
+                      <input
+                        type="text"
+                        id="clt-plr"
+                        class="form-input"
+                        inputmode="numeric"
+                        placeholder="R$ 0,00"
+                        aria-label="PLR ou bônus anual CLT"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="clt-pj-inline-row">
+                  <div class="input-group">
+                    <label for="clt-dependents" class="input-label">Dependentes (IRRF)</label>
+                    <div class="input-wrapper">
+                      <input
+                        type="number"
+                        id="clt-dependents"
+                        class="form-input"
+                        min="0"
+                        max="20"
+                        step="1"
+                        value="0"
+                        aria-label="Número de dependentes legais no IRRF"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="input-group">
+                    <span class="input-label" id="fgts-toggle-label">Incluir FGTS (8%) no pacote?</span>
+                    <div class="seg clt-pj-seg-full" id="seg-fgts" role="group" aria-labelledby="fgts-toggle-label">
+                      <button type="button" class="active" data-val="yes">Sim (8%)</button>
+                      <button type="button" data-val="no">Não</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAINEL PJ -->
+            <div class="clt-pj-panel">
+              <div class="clt-pj-panel-head">
+                <span class="clt-pj-pill clt-pj-pill-pj">PJ</span>
+                <h2 class="clt-pj-panel-title">Proposta PJ (Pessoa Jurídica)</h2>
+              </div>
+
+              <div class="clt-pj-fields">
+                <div class="input-group">
+                  <label for="pj-revenue" class="input-label">Faturamento bruto mensal PJ</label>
+                  <div class="input-wrapper">
+                    <input
+                      type="text"
+                      id="pj-revenue"
+                      class="form-input"
+                      inputmode="numeric"
+                      placeholder="R$ 0,00"
+                      aria-label="Faturamento bruto mensal PJ"
+                    />
+                  </div>
+                  <div class="tactile-slider-wrap">
+                    <input
+                      type="range"
+                      id="slider-pj-revenue"
+                      class="tactile-slider"
+                      min="0"
+                      max="45000"
+                      step="250"
+                      value="0"
+                      aria-label="Ajustar faturamento mensal PJ"
+                    />
+                    <div class="tactile-slider-scale">
+                      <span class="slider-min-label">R$ 0</span>
+                      <span class="slider-max-label">R$ 45 mil</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="input-group">
+                  <span class="input-label" id="regime-toggle-label">Regime tributário PJ</span>
+                  <div class="seg clt-pj-seg-full" id="seg-pj-regime" role="group" aria-labelledby="regime-toggle-label">
+                    <button type="button" class="active" data-val="simples-iii-fator-r">Anexo III (Fator R)</button>
+                    <button type="button" data-val="simples-v">Anexo V</button>
+                    <button type="button" data-val="personalizado">Personalizado</button>
+                  </div>
+                </div>
+
+                <div class="input-group" id="pj-custom-tax-group" hidden>
+                  <label for="pj-custom-tax" class="input-label">Alíquota sobre faturamento (NF)</label>
+                  <div class="input-wrapper">
+                    <input
+                      type="text"
+                      id="pj-custom-tax"
+                      class="form-input"
+                      inputmode="decimal"
+                      placeholder="11,33"
+                      aria-label="Alíquota personalizada sobre faturamento PJ"
+                    />
+                    <span class="input-suffix">% NF</span>
+                  </div>
+                  <div class="tactile-slider-wrap">
+                    <input
+                      type="range"
+                      id="slider-pj-custom-tax"
+                      class="tactile-slider"
+                      min="2"
+                      max="30"
+                      step="0.5"
+                      value="11.33"
+                      aria-label="Ajustar alíquota personalizada PJ"
+                    />
+                    <div class="tactile-slider-scale">
+                      <span class="slider-min-label">2%</span>
+                      <span class="slider-max-label">30%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="clt-pj-inline-row">
+                  <div class="input-group">
+                    <label for="pj-costs" class="input-label">Custos fixos PJ (Contador, Saúde)</label>
+                    <div class="input-wrapper">
+                      <input
+                        type="text"
+                        id="pj-costs"
+                        class="form-input"
+                        inputmode="numeric"
+                        placeholder="R$ 0,00"
+                        aria-label="Custos fixos mensais PJ"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="input-group">
+                    <span class="input-label" id="months-toggle-label">Meses faturados/ano</span>
+                    <div class="seg clt-pj-seg-full" id="seg-pj-months" role="group" aria-labelledby="months-toggle-label">
+                      <button type="button" class="active" data-val="12">12 meses</button>
+                      <button type="button" data-val="11">11 (c/ férias)</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="clt-pj-limit-alert" class="clt-pj-alert" role="status" hidden>
+            Atenção: o faturamento anual informado ultrapassa o teto de R$ 4,8 milhões do Simples Nacional. Considere o modo <strong>Personalizado</strong> (Lucro Presumido ou Real) com seu contador.
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="btn-clear" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"></path>
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+              </svg>
+              Limpar
+            </button>
+            <button type="button" id="btn-share-link" class="btn btn-secondary" title="Copiar link compartilhável desta simulação">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span>Compartilhar</span>
+            </button>
+            <button type="button" id="btn-share-card" class="btn btn-secondary" title="Gerar imagem resumo em PNG para WhatsApp ou Stories">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Imagem</span>
+            </button>
+            <button type="button" id="btn-export-pdf" class="btn btn-secondary" title="Exportar comparativo CLT vs. PJ em PDF">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              Exportar PDF
+            </button>
+            <button type="submit" id="btn-calculate" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18"></path>
+                <path d="M5 7h14"></path>
+                <path d="M5 7l-2 7a3 3 0 0 0 6 0L7 7"></path>
+                <path d="M19 7l-2 7a3 3 0 0 0 6 0l-2-7"></path>
+              </svg>
+              Comparar Regimes
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2. RESULTADOS EM NÚMEROS (4 KPI CARDS) -->
+      <section class="results-section" aria-label="Resultados da comparação CLT vs. PJ">
+        <div class="results-grid">
+          <!-- 1. Veredito / Diferença Mensal (Hero Card) -->
+          <div class="kpi-card kpi-final balance-card">
+            <div class="kpi-header">
+              <span id="kpi-verdict-title" class="kpi-title">Resultado da Comparação</span>
+              <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v18"></path>
+                  <path d="M5 7h14"></path>
+                  <path d="M5 7l-2 7a3 3 0 0 0 6 0L7 7"></path>
+                  <path d="M19 7l-2 7a3 3 0 0 0 6 0l-2-7"></path>
+                </svg>
+              </div>
+            </div>
+            <div id="kpi-verdict-value" class="kpi-value amount">R$ 0,00/mês</div>
+            <div id="kpi-verdict-sub" class="kpi-footer">Preencha os valores ou escolha um exemplo acima</div>
+          </div>
+
+          <!-- 2. Líquido Equivalente CLT -->
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Líquido Equivalente CLT</span>
+              <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </div>
+            </div>
+            <div id="kpi-clt-net" class="kpi-value amount">R$ 0,00/mês</div>
+            <div id="kpi-clt-sub" class="kpi-footer">Holerite + 13º, 1/3 férias, benefícios e FGTS ÷ 12</div>
+          </div>
+
+          <!-- 3. Líquido Equivalente PJ -->
+          <div class="kpi-card kpi-profit">
+            <div class="kpi-header">
+              <span class="kpi-title">Líquido Equivalente PJ</span>
+              <div class="kpi-icon" style="background: var(--green-soft); color: var(--positive);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23"></line>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              </div>
+            </div>
+            <div id="kpi-pj-net" class="kpi-value amount" style="color: var(--positive);">R$ 0,00/mês</div>
+            <div id="kpi-pj-sub" class="kpi-footer">Após DAS, INSS/IRRF pró-labore e custos fixos</div>
+          </div>
+
+          <!-- 4. Ponto de Equivalência Salarial -->
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">PJ para Empatar c/ CLT</span>
+              <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <circle cx="12" cy="12" r="6"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                </svg>
+              </div>
+            </div>
+            <div id="kpi-equivalent-pj" class="kpi-value amount">R$ 0,00/mês</div>
+            <div id="kpi-equivalent-sub" class="kpi-footer">Faturamento mínimo para igualar o pacote CLT</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. GRÁFICOS INTERATIVOS -->
+      <section class="charts-section" aria-label="Gráficos comparativos CLT vs. PJ">
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">Para Onde Vai o Dinheiro (Mensal Equivalente)</h3>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-breakdown"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">Pacote Anual: Líquido vs. Impostos</h3>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-annual"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TABELA ALTERNÁVEL (RAIO-X vs. SENSIBILIDADE) -->
+      <section class="table-section" aria-label="Auditoria contábil e sensibilidade CLT vs. PJ">
+        <div class="table-card">
+          <div class="table-header">
+            <div>
+              <h3 class="table-title">Auditoria Detalhada CLT vs. PJ</h3>
+              <span id="clt-pj-table-badge" style="font-size: 12px; color: var(--muted);">Aguardando simulação</span>
+            </div>
+            <div class="table-toggles" role="group" aria-label="Modo de exibição da tabela">
+              <button type="button" id="tab-breakdown" class="table-toggle-btn active">Raio-X Linha a Linha</button>
+              <button type="button" id="tab-sensitivity" class="table-toggle-btn">Propostas PJ (1,1×–2,0×)</button>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="evolution-table">
+              <thead id="clt-pj-table-head"></thead>
+              <tbody id="clt-pj-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SEÇÃO EDUCACIONAL -->
+      <section class="education-section" aria-label="Guia sobre comparação CLT vs. PJ">
+        <h2 class="edu-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          Como Comparar CLT vs. PJ Sem Cair em Armadilhas?
+        </h2>
+        <div class="edu-content">
+          <p>
+            Comparar apenas o salário líquido do holerite CLT com a nota fiscal mensal do PJ distorce a conta. Para uma
+            análise justa, o comparador traz tudo para a <strong>base anual dividida por 12</strong> — incorporando
+            <strong>13º salário, adicional de 1/3 de férias, FGTS (8%), VR/VA, plano de saúde e PLR</strong> na CLT,
+            enquanto desconta <strong>DAS, INSS + IRRF do pró-labore, custos fixos mensais e eventuais férias sem faturar</strong> no PJ.
+          </p>
+
+          <div class="formula-box">
+            Líquido Equivalente Mensal = (Total Líquido Recebido no Ano − Impostos − Custos Fixos) ÷ 12
+          </div>
+
+          <div class="edu-grid">
+            <div class="edu-card">
+              <h3>Anexo III (Fator R) vs. Anexo V</h3>
+              <p>
+                Profissões intelectuais (TI, engenharia, consultoria, design) iniciam no <strong>Anexo V (15,5%)</strong>,
+                mas podem migrar para o <strong>Anexo III (a partir de 6%)</strong> ao manter um pró-labore de pelo menos
+                <strong>28% do faturamento (Fator R)</strong>. Mesmo pagando INSS (11%) e eventual IRRF sobre o pró-labore,
+                a carga tributária efetiva costuma cair bastante.
+              </p>
+            </div>
+            <div class="edu-card">
+              <h3>FGTS, Férias e Reserva de Segurança</h3>
+              <p>
+                Na CLT, o FGTS acumula 8% do bruto todo mês (mais multa de 40% em demissão sem justa causa) e há 30 dias
+                remunerados de férias. Como PJ, vale usar o botão <strong>"11 (c/ férias)"</strong> se o contrato não
+                remunerar descanso, incluir o custo do seu plano de saúde em <em>Custos Fixos PJ</em> e manter uma
+                <a href="../reserva-emergencia/" style="color: var(--positive); font-weight: 600;">Reserva de Emergência</a> robusta.
+              </p>
+            </div>
+          </div>
+
+          <p style="font-size: 12.5px; color: var(--muted); margin-top: 12px;">
+            <strong>Nota educacional:</strong> Os cálculos usam as tabelas progressivas oficiais de INSS, IRRF e Simples Nacional (LC 123/2006) para fins de estimativa. Enquadramento de CNAE, ISS municipal e benefícios específicos devem ser validados com um contador.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <include-footer />
+
+    <script type="module" src="../src/cltPjMain.ts"></script>
+  </body>
+</html>

@@ -29,7 +29,7 @@ Cada ferramenta possui uma rota estática própria na raiz (`/<slug>/index.html`
         ┌───────────────────────────────┼───────────────────────────────┐
         ▼                               ▼                               ▼
    /index.html                 /<calculadora>/index.html        /privacidade/ & /termos/
-   (Portal Bento Grid)         (8 calculadoras independentes)   (Páginas institucionais)
+   (Portal Bento Grid)         (9 calculadoras independentes)   (Páginas institucionais)
         │                               │                               │
         ▼                               ▼                               ▼
   src/portalMain.ts            src/<feature>Main.ts             src/legalMain.ts

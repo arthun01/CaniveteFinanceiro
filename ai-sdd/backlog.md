@@ -19,7 +19,7 @@
 | **P1 — Concluído** | 8 | ~~Card Resumo em PNG para WhatsApp / Stories (Canvas Local)~~ *(Concluído)* | Design & UX | Médio | Muito Alto (Viral) |
 | **P1 — Concluído** | 9 | ~~Modo "Comparar Cenário A vs. B" com Delta Visual ao Vivo~~ *(Concluído)* | Design & UX | Médio | Muito Alto (Decisão) |
 | **P1 — Concluído** | 10 | ~~Política de Privacidade & Termos de Uso (Links Ultraminimalistas)~~ *(Concluído)* | Plataforma / Legal | Baixo | Alto (Confiança & SEO) |
-| **P2 — Expansão** | 11 | Comparador Salarial: CLT vs. PJ | Nova Calculadora | Alto | Muito Alto (SEO) |
+| **P2 — Concluído** | 11 | ~~Comparador Salarial: CLT vs. PJ~~ *(Concluído)* | Nova Calculadora | Alto | Muito Alto (SEO) |
 | **P2 — Expansão** | 12 | Comparador Renda Fixa (CDB vs. LCI/LCA vs. Tesouro Selic) | Nova Calculadora | Baixo | Alto (SEO) |
 | **P2 — Expansão** | 13 | Amortização Extraordinária & SAC vs. Price | Evolução | Médio | Alto |
 | **P2 — Expansão** | 14 | Quitação de Dívidas (Avalanche vs. Bola de Neve) | Nova Calculadora | Médio | Alto |
@@ -44,8 +44,9 @@
 
 ## P2 — Expansão Estratégica (Próximo Ciclo)
 
-### 11. Comparador Salarial: CLT vs. PJ
-- **Categoria na Home:** `Crédito & Negócios`
+### 11. Comparador Salarial: CLT vs. PJ *(Concluído)*
+- **Status Atual:** Implementado em [`clt-vs-pj/index.html`](../clt-vs-pj/index.html), [`src/services/cltPjCalculator.ts`](../src/services/cltPjCalculator.ts), [`src/charts/cltPjChartManager.ts`](../src/charts/cltPjChartManager.ts), [`src/cltPjMain.ts`](../src/cltPjMain.ts) e documentado em [`features/16-clt-vs-pj.md`](./features/16-clt-vs-pj.md).
+- **Categoria na Home:** `Crédito & Negócios` • **Rota:** `/clt-vs-pj/`
 - **Proposta:** Mostrar quanto um profissional precisa faturar como PJ para empatar (ou superar) o ganho líquido real da CLT — e vice-versa.
 - **Inputs Principais:** Salário bruto CLT (ou valor/hora mensal PJ), benefícios CLT (VR/VA, plano de saúde, PLR, VT), provisão de 13º, férias + 1/3 e FGTS; no lado PJ: faturamento mensal, Simples Nacional (Anexo III / V ou Fator R), contador, emissão de nota, pró-labore/INSS e provisão própria de 13º/férias.
 - **Outputs & Gráficos:** Ganho líquido mensal e anualizado lado a lado, gráfico de barras (*Líquido no bolso vs. Impostos vs. Benefícios*), tabela comparativa e ponto de equivalência salarial.

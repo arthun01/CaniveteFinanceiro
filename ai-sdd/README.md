@@ -14,7 +14,7 @@
 | **[`.agents/skills/`](../.agents/skills/)** | Skills sob demanda: [`nova-calculadora`](../.agents/skills/nova-calculadora/SKILL.md), [`design-system-canivete`](../.agents/skills/design-system-canivete/SKILL.md), [`ai-sdd-workflow`](../.agents/skills/ai-sdd-workflow/SKILL.md) e [`review-canivete`](../.agents/skills/review-canivete/SKILL.md). |
 | **[`arquitetura.md`](./arquitetura.md)** | Visão de produto, arquitetura MPA estática, partials Vite e camada de plataforma. |
 | **[`backlog.md`](./backlog.md)** | Backlog único priorizado (P0–P3) de evoluções e novas calculadoras. |
-| **[`features/`](./features/)** | Especificações detalhadas das 15 funcionalidades implementadas. |
+| **[`features/`](./features/)** | Especificações detalhadas das 16 funcionalidades implementadas. |
 | **[`sources/`](./sources/)** | Fontes originais históricas de concepção (preservadas somente como referência). |
 
 ---
@@ -36,6 +36,7 @@
 - **[`features/13-evolucao-ux-ui-onda-p1.md`](./features/13-evolucao-ux-ui-onda-p1.md):** Onda P1 de UX/UI + Polimento Visual Global — palco animado + spotlight, transição circular de tema + dot-grid, logo viva, sliders 60fps, Command Palette `Ctrl+K`, Card Resumo PNG, Comparador Cenário A vs. B e polimento global (`uiPolish.ts`).
 - **[`features/14-independencia-financeira-fire.md`](./features/14-independencia-financeira-fire.md):** Calculadora de Independência Financeira & Regra dos 4% (FIRE) (`/independencia-financeira/`), com Número FIRE em valores reais, sliders 60fps, linha de meta no gráfico e sensibilidade SWR (3%–5%).
 - **[`features/15-base-diaria-fiis-ifix.md`](./features/15-base-diaria-fiis-ifix.md):** Base Diária de FIIs (IFIX) & Autocomplete via GitHub Actions (`/fundos-imobiliarios/`), com atualização automática em `public/data/fiis.json` e combobox acessível por teclado.
+- **[`features/16-clt-vs-pj.md`](./features/16-clt-vs-pj.md):** Comparador Salarial CLT vs. PJ (`/clt-vs-pj/`), com INSS/IRRF oficiais, 13º, 1/3 de férias, FGTS, benefícios, Simples Nacional (Anexo III com Fator R 28% e Anexo V), ponto de equivalência exato e tabela de propostas PJ.
 
 ---
 

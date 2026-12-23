@@ -1,4 +1,5 @@
 import { formatCurrency } from '../utils/formatters';
+import { calculateCltVsPj } from '../services/cltPjCalculator';
 
 export type PortalCategoryId =
   | 'todas'
@@ -52,7 +53,8 @@ export interface PortalTool {
     | 'price-amortization'
     | 'profit-margin'
     | 'budget-503020'
-    | 'fire-milestone';
+    | 'fire-milestone'
+    | 'clt-pj-compare';
 }
 
 export const PORTAL_CATEGORIES: readonly PortalCategoryDef[] = [
@@ -523,6 +525,70 @@ export const PORTAL_TOOLS: readonly PortalTool[] = [
       },
     },
   },
+  {
+    id: 'clt-vs-pj',
+    href: './clt-vs-pj/',
+    title: 'Comparador Salarial: CLT vs. PJ',
+    shortTitle: 'CLT vs. PJ',
+    category: 'credito-negocios',
+    categoryLabel: 'Crédito & Negócios',
+    tagline: 'Compare líquido anualizado, Simples Nacional (Fator R) e ponto de equivalência',
+    description:
+      'Compare salário bruto CLT (com 13º, 1/3 de férias, benefícios, PLR e FGTS) contra proposta PJ no Simples Nacional (Anexo III com Fator R ou Anexo V) e descubra quanto faturar para empatar.',
+    highlights: [
+      'INSS, IRRF, 13º, 1/3 de férias, benefícios, PLR e FGTS anualizados',
+      'Simples Nacional Anexo III (Fator R 28%), Anexo V ou alíquota personalizada',
+      'Ponto de equivalência exato e tabela clicável de propostas PJ (1,1× a 2,0×)',
+    ],
+    keywords: [
+      'clt',
+      'pj',
+      'salario',
+      'comparador',
+      'simples nacional',
+      'fator r',
+      'anexo iii',
+      'anexo v',
+      'pro-labore',
+      'fgts',
+      'decimo terceiro',
+      'ferias',
+      'beneficios',
+      'nota fiscal',
+    ],
+    previewType: 'clt-pj-compare',
+    liveDemo: {
+      controlLabel: 'Salário bruto CLT (+ R$ 1.200 benefícios + FGTS)',
+      min: 3000,
+      max: 25000,
+      step: 500,
+      defaultValue: 10000,
+      minLabel: 'R$ 3 mil',
+      maxLabel: 'R$ 25 mil',
+      formatControl: (v) => `${formatCurrency(v)} CLT`,
+      compute: (cltGross) => {
+        const pjSuggested = Math.round((cltGross * 1.45) / 100) * 100;
+        const sim = calculateCltVsPj({
+          cltGrossSalary: cltGross,
+          cltBenefits: 1200,
+          cltAnnualPlr: 0,
+          dependentsCount: 0,
+          includeFgts: true,
+          pjMonthlyRevenue: pjSuggested,
+          pjRegime: 'simples-iii-fator-r',
+          pjCustomTaxRatePct: 11.33,
+          pjMonthlyCosts: 500,
+          pjBilledMonths: 12,
+        });
+        return {
+          metricLabel: 'PJ mínimo para empatar com a CLT',
+          metricValue: `${formatCurrency(sim.equivalentPjMonthlyRevenue)}/mês`,
+          metricSub: `${sim.equivalentMultiplier.toFixed(2).replace('.', ',')}× o bruto CLT (Anexo III Fator R • Equiv. CLT ${formatCurrency(sim.clt.totalNetMonthlyEquivalent)}/mês)`,
+          queryString: `?clt=${cltGross}&benef=1200&fgts=1&pj=${pjSuggested}&regime=simples-iii-fator-r&custos=500&meses=12`,
+        };
+      },
+    },
+  },
 ] as const;
 
 /**
@@ -694,6 +760,33 @@ export function renderToolPreview(previewType: PortalTool['previewType']): strin
             <circle class="specimen-curve-pulse" cx="336" cy="22" r="9" fill="var(--lime-dark)" opacity="0.3" />
             <circle class="specimen-curve-dot" cx="336" cy="22" r="4.5" fill="var(--lime-dark)" stroke="var(--card-bg)" stroke-width="2" />
           </svg>
+        </div>
+      `;
+
+    case 'clt-pj-compare':
+      return `
+        <div class="stage-specimen specimen-tiers" aria-hidden="true">
+          <div class="specimen-header">
+            <span class="specimen-label">Líquido Anualizado ÷ 12</span>
+            <span class="specimen-metric">CLT vs. PJ (Fator R)</span>
+          </div>
+          <div class="specimen-tier-list">
+            <div class="specimen-tier-row">
+              <span>CLT Total</span>
+              <div class="specimen-bar-track"><div class="specimen-bar-fill" style="width: 68%"></div></div>
+              <strong>1,00×</strong>
+            </div>
+            <div class="specimen-tier-row">
+              <span>PJ Empate</span>
+              <div class="specimen-bar-track"><div class="specimen-bar-fill is-accent" style="width: 78%"></div></div>
+              <strong>~1,3×</strong>
+            </div>
+            <div class="specimen-tier-row">
+              <span>PJ 1,5×</span>
+              <div class="specimen-bar-track"><div class="specimen-bar-fill is-strong" style="width: 96%"></div></div>
+              <strong>+18%</strong>
+            </div>
+          </div>
         </div>
       `;
   }

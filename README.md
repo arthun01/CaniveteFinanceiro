@@ -20,6 +20,7 @@ Construído com **TypeScript**, **Vite (MPA)**, **Chart.js** e **GSAP 3**, sem b
 | 06 | **[Imposto de Renda (IRRF)](./imposto-de-renda/)** | Crédito & Negócios | Retenção na fonte pela tabela progressiva oficial, deduções legais (dependentes, pensão, saúde e educação) e auditoria em 3 tabelas contábeis. |
 | 07 | **[Financiamento (Tabela Price)](./financiamento/)** | Crédito & Negócios | Recriação da Calculadora do Cidadão (Banco Central) com resolução das 4 variáveis ($p, q_0, j, n$) e tabela de amortização completa. |
 | 08 | **[Margem de Lucro & Markup](./margem-de-lucro/)** | Crédito & Negócios | Cálculo bidirecional (margem sobre venda ou formação de preço), alerta visual para vendas inviáveis e tabela de sensibilidade (10% a 80%). |
+| 09 | **[CLT vs. PJ](./clt-vs-pj/)** | Crédito & Negócios | Comparador salarial anualizado com INSS, IRRF, 13º, 1/3 de férias, FGTS, benefícios, Simples Nacional (Anexo III Fator R e Anexo V) e ponto de equivalência PJ. |
 
 ---
 
@@ -106,7 +107,7 @@ As regras globais, playbooks para agentes e especificações de produto são man
 
 - [`AGENTS.md`](./AGENTS.md) — Regras globais sempre ativas (princípios, padrões TypeScript, motores puros e critério de pronto).
 - [`.agents/skills/`](./.agents/skills/) — Skills sob demanda (`nova-calculadora`, `design-system-canivete`, `ai-sdd-workflow`, `review-canivete`).
-- [`ai-sdd/README.md`](./ai-sdd/README.md) — Índice completo das 15 especificações implementadas.
+- [`ai-sdd/README.md`](./ai-sdd/README.md) — Índice completo das 16 especificações implementadas.
 - [`ai-sdd/arquitetura.md`](./ai-sdd/arquitetura.md) — Visão de produto, arquitetura MPA e camada de plataforma.
 - [`ai-sdd/backlog.md`](./ai-sdd/backlog.md) — Backlog único priorizado (P0 a P3) de próximas evoluções.
 
@@ -128,6 +129,7 @@ As regras globais, playbooks para agentes e especificações de produto são man
 ├── imposto-de-renda/               # Calculadora de Imposto de Renda (IRRF)
 ├── financiamento/                  # Simulador de Financiamento (Tabela Price)
 ├── margem-de-lucro/                # Calculadora de Margem de Lucro & Markup
+├── clt-vs-pj/                      # Comparador Salarial CLT vs. PJ
 ├── privacidade/                    # Política de Privacidade
 ├── termos/                         # Termos de Uso
 ├── src/
