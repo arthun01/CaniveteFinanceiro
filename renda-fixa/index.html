@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comparador de Renda Fixa: CDB vs. LCI/LCA vs. Tesouro Selic | CaniveteFinanceiro</title>
+    <meta
+      name="description"
+      content="Compare CDB, LCI/LCA (isento de IR) e Tesouro Selic com tabela regressiva oficial de IR (22,5% a 15%), IOF, taxa B3 e descubra a taxa exata de equivalência (% do CDI)."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Arthur (@arthun01)" />
+    <meta name="theme-color" content="#183f35" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://arthurrv.me/CaniveteFinanceiro/renda-fixa/" />
+
+    <!-- Favicon & PWA Manifest -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../favicon.svg" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaniveteFinanceiro" />
+    <meta property="og:url" content="https://arthurrv.me/CaniveteFinanceiro/renda-fixa/" />
+    <meta property="og:title" content="Comparador de Renda Fixa: CDB vs. LCI/LCA vs. Tesouro Selic" />
+    <meta
+      property="og:description"
+      content="Descubra qual investimento de renda fixa rende mais líquido no bolso e qual % do CDI uma LCI/LCA precisa pagar para vencer um CDB."
+    />
+    <meta property="og:image" content="https://arthurrv.me/CaniveteFinanceiro/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="pt_BR" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://arthurrv.me/CaniveteFinanceiro/renda-fixa/" />
+    <meta name="twitter:title" content="Comparador de Renda Fixa: CDB vs. LCI/LCA vs. Tesouro Selic" />
+    <meta
+      name="twitter:description"
+      content="Compare CDB, LCI/LCA e Tesouro Selic com IR regressivo, IOF e taxa exata de equivalência."
+    />
+    <meta name="twitter:image" content="https://arthurrv.me/CaniveteFinanceiro/og-image.png" />
+
+    <!-- Preconnect Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos Estruturais -->
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Comparador de Renda Fixa: CDB vs. LCI/LCA vs. Tesouro Selic",
+            "url": "https://arthurrv.me/CaniveteFinanceiro/renda-fixa/",
+            "description": "Simulador gratuito para comparar CDB tributado, LCI/LCA isenta de IR e Tesouro Selic com cálculo exato de IR regressivo, IOF, custódia B3 e taxa de equivalência do CDI.",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "All",
+            "inLanguage": "pt-BR",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Arthur",
+              "url": "https://github.com/arthun01"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Início",
+                "item": "https://arthurrv.me/CaniveteFinanceiro/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "CDB vs. LCI/LCA",
+                "item": "https://arthurrv.me/CaniveteFinanceiro/renda-fixa/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Quanto uma LCI ou LCA precisa pagar para vencer um CDB de 110% do CDI?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Depende do prazo da tabela regressiva de Imposto de Renda. Em 1 ano (IR de 17,5% após 360 dias), um CDB a 110% do CDI equivale a uma LCI/LCA de 90,75% do CDI. Acima de 720 dias (IR de 15%), a equivalência sobe para cerca de 93,5% do CDI."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Como funciona a taxa de custódia da B3 no Tesouro Selic?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Investidores pessoa física têm isenção total da taxa de custódia da B3 para aplicações de até R$ 10.000 no Tesouro Selic. Sobre o saldo que exceder R$ 10.000, incide 0,20% ao ano."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="../assets/rendaFixa-BVsn2H9l.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/navbar-1cIXgdFg.js">
+    <link rel="modulepreload" crossorigin href="../assets/masks-D619hrtP.js">
+    <link rel="modulepreload" crossorigin href="../assets/scenarioCompare-DKP2gfYc.js">
+    <link rel="modulepreload" crossorigin href="../assets/tactileSlider-B-G0Hk1_.js">
+    <link rel="modulepreload" crossorigin href="../assets/chart-BNsyL_cK.js">
+    <link rel="modulepreload" crossorigin href="../assets/index-DdEiTQuA.js">
+    <link rel="stylesheet" crossorigin href="../assets/navbar-DCzFzpLP.css">
+  </head>
+  <body>
+    <!-- BARRA DE NAVEGAÇÃO -->
+<div class="container navbar-wrapper">
+  <nav class="navbar" data-root=".." aria-label="Navegação Principal">
+    <a href="../" class="logo">
+      <i class="logo-icon"></i>
+      CaniveteFinanceiro
+    </a>
+
+    <!-- Ações: Busca Rápida (Ctrl+K) + Apoie + Dark Mode Toggle & Botão Hambúrguer Mobile -->
+    <div class="navbar-right">
+      <button
+        type="button"
+        class="cmd-trigger-btn"
+        id="open-cmd-palette-btn"
+        aria-label="Busca rápida e comandos (Ctrl+K)"
+        aria-keyshortcuts="Control+K Meta+K"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="cmd-trigger-label">Buscar...</span>
+        <kbd class="cmd-trigger-kbd" id="cmd-trigger-kbd">Ctrl K</kbd>
+      </button>
+      <button type="button" class="btn-donate" id="open-donate-btn" aria-label="Apoiar o projeto">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span>Apoie</span>
+      </button>
+      <button type="button" class="theme-toggle-btn" aria-label="Alternar tema"></button>
+      <button type="button" id="hamburger-btn" class="hamburger-btn" aria-label="Abrir menu mobile" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- MENU MOBILE (DRAWER & BACKDROP) -->
+<div id="mobile-menu-backdrop" class="mobile-menu-backdrop"></div>
+<aside id="mobile-menu" class="mobile-menu" aria-label="Menu Mobile">
+  <div>
+    <div class="mobile-menu-header">
+      <a href="../" class="logo">
+        <i class="logo-icon"></i>
+        CaniveteFinanceiro
+      </a>
+      <button type="button" id="close-menu-btn" class="mobile-menu-close" aria-label="Fechar menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="../" class="mobile-nav-link " data-nav="home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        Início
+      </a>
+      <a href="../juros-compostos/" class="mobile-nav-link " data-nav="juros-compostos">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+          <polyline points="16 7 22 7 22 13"></polyline>
+        </svg>
+        Juros Compostos
+      </a>
+      <a href="../reserva-emergencia/" class="mobile-nav-link " data-nav="reserva-emergencia">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        Reserva de Emergência
+      </a>
+      <a href="../imposto-de-renda/" class="mobile-nav-link " data-nav="imposto-de-renda">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <line x1="2" y1="10" x2="22" y2="10"></line>
+          <line x1="7" y1="15" x2="7.01" y2="15"></line>
+          <line x1="11" y1="15" x2="13" y2="15"></line>
+        </svg>
+        Imposto de Renda
+      </a>
+      <a href="../fundos-imobiliarios/" class="mobile-nav-link " data-nav="fundos-imobiliarios">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+          <line x1="9" y1="22" x2="9" y2="22.01"></line>
+          <line x1="15" y1="22" x2="15" y2="22.01"></line>
+          <line x1="9" y1="6" x2="9" y2="6.01"></line>
+          <line x1="15" y1="6" x2="15" y2="6.01"></line>
+          <line x1="9" y1="10" x2="9" y2="10.01"></line>
+          <line x1="15" y1="10" x2="15" y2="10.01"></line>
+          <line x1="9" y1="14" x2="9" y2="14.01"></line>
+          <line x1="15" y1="14" x2="15" y2="14.01"></line>
+        </svg>
+        Fundos Imobiliários
+      </a>
+      <a href="../financiamento/" class="mobile-nav-link " data-nav="financiamento">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21h18"></path>
+          <path d="M3 10h18"></path>
+          <path d="M5 6l7-3 7 3"></path>
+          <path d="M4 10v11"></path>
+          <path d="M20 10v11"></path>
+          <path d="M8 14v4"></path>
+          <path d="M12 14v4"></path>
+          <path d="M16 14v4"></path>
+        </svg>
+        Financiamento
+      </a>
+      <a href="../margem-de-lucro/" class="mobile-nav-link " data-nav="margem-de-lucro">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="5" x2="5" y2="19"></line>
+          <circle cx="6.5" cy="6.5" r="2.5"></circle>
+          <circle cx="17.5" cy="17.5" r="2.5"></circle>
+        </svg>
+        Margem de Lucro
+      </a>
+      <a href="../regra-50-30-20/" class="mobile-nav-link " data-nav="regra-50-30-20">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+          <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+        </svg>
+        Regra 50/30/20
+      </a>
+      <a href="../independencia-financeira/" class="mobile-nav-link " data-nav="independencia-financeira">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+        Independência (FIRE)
+      </a>
+      <a href="../clt-vs-pj/" class="mobile-nav-link " data-nav="clt-vs-pj">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v18"></path>
+          <path d="M5 7h14"></path>
+          <path d="M5 7l-2 7a3 3 0 0 0 6 0L7 7"></path>
+          <path d="M19 7l-2 7a3 3 0 0 0 6 0l-2-7"></path>
+        </svg>
+        CLT vs. PJ
+      </a>
+      <a href="../renda-fixa/" class="mobile-nav-link active" data-nav="renda-fixa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="M9 12l2 2 4-4"></path>
+        </svg>
+        CDB vs. LCI/LCA
+      </a>
+      <div class="mobile-menu-divider"></div>
+      <button type="button" id="mobile-donate-btn" class="mobile-nav-link mobile-nav-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color: #e11d48;">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        Apoie o Projeto
+      </button>
+      <a href="https://github.com/arthun01/CaniveteFinanceiro" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+        </svg>
+        <span>CaniveteFinanceiro</span>
+      </a>
+    </div>
+  </div>
+  <div class="mobile-menu-footer">
+    <span>Alternar Tema</span>
+    <button type="button" class="theme-toggle-btn" aria-label="Alternar tema"></button>
+  </div>
+</aside>
+
+
+    <!-- HERO SECTION -->
+    <header class="hero container">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="M9 12l2 2 4-4"></path>
+        </svg>
+        RENDA FIXA • CDB VS. LCI/LCA VS. TESOURO SELIC
+      </div>
+      <h1 class="hero-title">
+        Comparador de <span class="hero-title-gradient">Renda Fixa</span>
+      </h1>
+      <p class="hero-subtitle">
+        Compare aplicações tributadas (CDB e Tesouro Selic com IR regressivo de 22,5% a 15%) contra títulos isentos (LCI/LCA) e descubra a taxa exata de equivalência em % do CDI.
+      </p>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+      <!-- 1. FORMULÁRIO -->
+      <section class="calculator-form-card" aria-label="Parâmetros do Comparador de Renda Fixa">
+        <form id="rf-form" novalidate>
+          <div class="form-grid">
+            <!-- 1. Valor a Investir -->
+            <div class="input-group">
+              <label for="rf-amount" class="input-label">Valor a investir</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="rf-amount"
+                  class="form-input"
+                  inputmode="numeric"
+                  placeholder="R$ 0,00"
+                  aria-label="Valor a investir em reais"
+                />
+              </div>
+              <div class="tactile-slider-wrap">
+                <input
+                  type="range"
+                  id="slider-rf-amount"
+                  class="tactile-slider"
+                  min="0"
+                  max="200000"
+                  step="1000"
+                  value="0"
+                  aria-label="Ajustar valor a investir"
+                />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">R$ 0</span>
+                  <span class="slider-max-label">R$ 200 mil</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Prazo da Aplicação -->
+            <div class="input-group">
+              <label for="rf-term" class="input-label">
+                <span>Prazo da aplicação</span>
+                <span id="rf-term-ir-hint" style="font-size: 11px; color: var(--muted); font-weight: 500;">IR 17,5%</span>
+              </label>
+              <div class="rf-term-row">
+                <div class="input-wrapper">
+                  <input
+                    type="number"
+                    id="rf-term"
+                    class="form-input"
+                    min="1"
+                    max="36500"
+                    step="1"
+                    value="12"
+                    aria-label="Prazo da aplicação"
+                  />
+                </div>
+                <div class="seg" id="seg-rf-unit" role="group" aria-label="Unidade do prazo">
+                  <button type="button" data-val="days">Dias</button>
+                  <button type="button" class="active" data-val="months">Meses</button>
+                  <button type="button" data-val="years">Anos</button>
+                </div>
+              </div>
+              <div class="tactile-slider-wrap">
+                <input
+                  type="range"
+                  id="slider-rf-term"
+                  class="tactile-slider"
+                  min="1"
+                  max="60"
+                  step="1"
+                  value="12"
+                  aria-label="Ajustar prazo da aplicação"
+                />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">1 mês</span>
+                  <span class="slider-max-label">60 meses</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Taxa CDI / Selic Anual -->
+            <div class="input-group">
+              <label for="rf-cdi" class="input-label">Taxa CDI / Selic anual</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="rf-cdi"
+                  class="form-input"
+                  inputmode="decimal"
+                  placeholder="12,00"
+                  aria-label="Taxa CDI ou Selic anual"
+                />
+                <span class="input-suffix">% a.a.</span>
+              </div>
+              <div class="tactile-slider-wrap">
+                <input
+                  type="range"
+                  id="slider-rf-cdi"
+                  class="tactile-slider"
+                  min="4"
+                  max="20"
+                  step="0.25"
+                  value="12"
+                  aria-label="Ajustar taxa CDI anual"
+                />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">4% a.a.</span>
+                  <span class="slider-max-label">20% a.a.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Rentabilidade do CDB (% do CDI) -->
+            <div class="input-group">
+              <label for="rf-cdb-pct" class="input-label">CDB / RDB (tributado)</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="rf-cdb-pct"
+                  class="form-input"
+                  inputmode="decimal"
+                  placeholder="110"
+                  aria-label="Rentabilidade do CDB em percentual do CDI"
+                />
+                <span class="input-suffix">% CDI</span>
+              </div>
+              <div class="tactile-slider-wrap">
+                <input
+                  type="range"
+                  id="slider-rf-cdb"
+                  class="tactile-slider"
+                  min="80"
+                  max="140"
+                  step="1"
+                  value="110"
+                  aria-label="Ajustar percentual do CDI do CDB"
+                />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">80% CDI</span>
+                  <span class="slider-max-label">140% CDI</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Rentabilidade da LCI / LCA (% do CDI) -->
+            <div class="input-group">
+              <label for="rf-lci-pct" class="input-label">LCI / LCA (isento de IR)</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="rf-lci-pct"
+                  class="form-input"
+                  inputmode="decimal"
+                  placeholder="90"
+                  aria-label="Rentabilidade da LCI ou LCA em percentual do CDI"
+                />
+                <span class="input-suffix">% CDI</span>
+              </div>
+              <div class="tactile-slider-wrap">
+                <input
+                  type="range"
+                  id="slider-rf-lci"
+                  class="tactile-slider"
+                  min="70"
+                  max="120"
+                  step="1"
+                  value="90"
+                  aria-label="Ajustar percentual do CDI da LCI ou LCA"
+                />
+                <div class="tactile-slider-scale">
+                  <span class="slider-min-label">70% CDI</span>
+                  <span class="slider-max-label">120% CDI</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. Spread Tesouro Selic (+% a.a.) -->
+            <div class="input-group">
+              <label for="rf-selic-spread" class="input-label">
+                <span>Tesouro Selic (taxa extra)</span>
+                <span style="font-size: 11px; color: var(--muted); font-weight: 500;">B3 0,20% &gt; R$ 10k</span>
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="rf-selic-spread"
+                  class="form-input"
+                  inputmode="decimal"
+                  placeholder="0,10"
+                  aria-label="Taxa extra anual do Tesouro Selic"
+                />
+                <span class="input-suffix">+% a.a.</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="rf-notice-banner" class="rf-notice" role="status" hidden></div>
+
+          <div class="form-actions">
+            <button type="button" id="btn-clear" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"></path>
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+              </svg>
+              Limpar
+            </button>
+            <button type="button" id="btn-share-link" class="btn btn-secondary" title="Copiar link compartilhável desta simulação">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span>Compartilhar</span>
+            </button>
+            <button type="button" id="btn-share-card" class="btn btn-secondary" title="Gerar imagem resumo em PNG para WhatsApp ou Stories">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Imagem</span>
+            </button>
+            <button type="button" id="btn-export-pdf" class="btn btn-secondary" title="Exportar comparativo de Renda Fixa em PDF">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              Exportar PDF
+            </button>
+            <button type="submit" id="btn-calculate" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+              Comparar Títulos
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2. RESULTADOS EM NÚMEROS (4 KPI CARDS) -->
+      <section class="results-section" aria-label="Resultados do Comparador de Renda Fixa">
+        <div class="results-grid">
+          <!-- 1. Melhor Opção (Hero Card) -->
+          <div class="kpi-card kpi-final balance-card">
+            <div class="kpi-header">
+              <span id="kpi-winner-title" class="kpi-title">Melhor Opção Líquida</span>
+              <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+            </div>
+            <div id="kpi-winner-value" class="kpi-value amount">R$ 0,00</div>
+            <div id="kpi-winner-sub" class="kpi-footer">Informe o valor ou clique em um exemplo acima</div>
+          </div>
+
+          <!-- 2. Resgate Líquido CDB -->
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Líquido — CDB / RDB</span>
+              <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+              </div>
+            </div>
+            <div id="kpi-cdb-net" class="kpi-value amount">R$ 0,00</div>
+            <div id="kpi-cdb-sub" class="kpi-footer">Lucro líquido após tabela regressiva de IR</div>
+          </div>
+
+          <!-- 3. Resgate Líquido LCI / LCA -->
+          <div class="kpi-card kpi-profit">
+            <div class="kpi-header">
+              <span class="kpi-title">Líquido — LCI / LCA</span>
+              <div class="kpi-icon" style="background: var(--green-soft); color: var(--positive);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                  <polyline points="17 6 23 6 23 12"></polyline>
+                </svg>
+              </div>
+            </div>
+            <div id="kpi-lci-net" class="kpi-value amount" style="color: var(--positive);">R$ 0,00</div>
+            <div id="kpi-lci-sub" class="kpi-footer">100% isento de Imposto de Renda e IOF</div>
+          </div>
+
+          <!-- 4. Taxa de Equivalência -->
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">LCI Equivalente ao CDB</span>
+              <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <circle cx="12" cy="12" r="6"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                </svg>
+              </div>
+            </div>
+            <div id="kpi-equiv-lci" class="kpi-value amount">0,00% CDI</div>
+            <div id="kpi-equiv-sub" class="kpi-footer">Mínimo na LCI/LCA para vencer o CDB informado</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. GRÁFICOS INTERATIVOS -->
+      <section class="charts-section" aria-label="Gráficos comparativos de Renda Fixa">
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">Composição do Resgate (Líquido vs. Impostos)</h3>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-composition"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">Evolução do Valor Líquido no Tempo</h3>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-evolution"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TABELA ALTERNÁVEL -->
+      <section class="table-section" aria-label="Detalhamento tributário e tabela de equivalência">
+        <div class="table-card">
+          <div class="table-header">
+            <div>
+              <h3 class="table-title">Auditoria de Rentabilidade &amp; Equivalência</h3>
+              <span id="rf-table-badge" style="font-size: 12px; color: var(--muted);">Aguardando simulação</span>
+            </div>
+            <div class="table-toggles" role="group" aria-label="Modo de exibição da tabela">
+              <button type="button" id="tab-comparison" class="table-toggle-btn active">Raio-X dos 3 Títulos</button>
+              <button type="button" id="tab-equivalence" class="table-toggle-btn">Equivalência por Faixa de IR</button>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="evolution-table">
+              <thead id="rf-table-head"></thead>
+              <tbody id="rf-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SEÇÃO EDUCACIONAL -->
+      <section class="education-section" aria-label="Guia sobre CDB, LCI/LCA e Tabela Regressiva de IR">
+        <h2 class="edu-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          Como Comparar CDB, LCI/LCA e Tesouro Selic?
+        </h2>
+        <div class="edu-content">
+          <p>
+            Na renda fixa brasileira, <strong>CDBs e Tesouro Selic</strong> sofrem incidência da <strong>tabela regressiva
+            de Imposto de Renda</strong> sobre o lucro no resgate: <strong>22,5%</strong> até 180 dias, <strong>20,0%</strong>
+            de 181 a 360 dias, <strong>17,5%</strong> de 361 a 720 dias e <strong>15,0%</strong> acima de 720 dias (além de
+            IOF regressivo para resgates abaixo de 30 dias). Já <strong>LCI, LCA, CRI e CRA</strong> são isentos de IR para
+            pessoa física.
+          </p>
+
+          <div class="formula-box">
+            Equivalência Aproximada (1 ano): % CDI da LCI ≈ % CDI do CDB × (1 − Alíquota IR)
+          </div>
+
+          <div class="edu-grid">
+            <div class="edu-card">
+              <h3>Por que o Prazo Muda a Equivalência?</h3>
+              <p>
+                Além de a alíquota de IR cair de 22,5% para 15% após 2 anos, no CDB o imposto só é descontado no
+                <strong>vencimento (diferimento fiscal)</strong>. Por isso, quanto mais longo o prazo, menor precisa ser a
+                taxa do CDB para empatar com uma LCI — efeito calculado com precisão composta neste simulador.
+              </p>
+            </div>
+            <div class="edu-card">
+              <h3>Liquidez, FGC e Tesouro Selic</h3>
+              <p>
+                CDB, LCI e LCA contam com garantia do <strong>FGC</strong> (até R$ 250 mil por CPF/instituição), mas
+                LCI/LCA possuem <strong>carência mínima de 9 meses (270 dias)</strong>. Já o <strong>Tesouro Selic</strong>
+                tem liquidez diária, risco soberano e isenção da taxa B3 (0,20% a.a.) até R$ 10 mil investidos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-left footer-legal" aria-label="Documentos institucionais">
+      <a href="../privacidade/" class="footer-legal-link">Privacidade</a>
+      <span class="footer-legal-sep" aria-hidden="true">·</span>
+      <a href="../termos/" class="footer-legal-link">Termos</a>
+    </div>
+    <div class="footer-right">
+      <span>Desenvolvido <span class="footer-carinho">com carinho </span>por</span>
+      <a href="https://github.com/arthun01" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+        </svg>
+        Arthur (@arthun01)
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL "APOIE O PROJETO" -->
+<dialog id="donate-dialog" class="donate-dialog" aria-labelledby="donate-modal-title">
+  <div class="donate-sheet">
+    <div class="donate-head">
+      <div class="donate-eyebrow">
+        <i class="donate-brand-mark" aria-hidden="true"></i>
+        <span>Projeto independente · Open Source</span>
+      </div>
+      <button type="button" id="close-donate-btn" class="donate-close" aria-label="Fechar modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="donate-main">
+      <h3 id="donate-modal-title" class="donate-title">Apoie o CaniveteFinanceiro</h3>
+      <p class="donate-copy">
+        Sem anúncios, sem cadastro e 100% gratuito. Se alguma calculadora te ajudou hoje, você pode contribuir com qualquer valor via Pix.
+      </p>
+
+      <div class="donate-pix-row">
+        <div class="donate-pix-info">
+          <span class="donate-pix-label">Chave Pix · E-mail</span>
+          <input
+            type="text"
+            id="pix-key-input"
+            class="donate-pix-value"
+            value="arthurramos7890@gmail.com"
+            readonly
+            aria-label="Chave Pix por e-mail"
+          />
+        </div>
+        <button type="button" id="copy-pix-btn" class="donate-copy-btn">
+          <svg class="donate-copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copy-pix-text">Copiar</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="donate-foot">
+      <span class="donate-foot-note">Prefere apoiar sem custo?</span>
+      <a href="https://github.com/arthun01/CaniveteFinanceiro" target="_blank" rel="noopener noreferrer" class="donate-gh-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+        </svg>
+        <span>Estrela no GitHub</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </a>
+    </div>
+  </div>
+</dialog>
+
+
+  </body>
+</html>
