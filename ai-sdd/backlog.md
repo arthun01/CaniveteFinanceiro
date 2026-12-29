@@ -20,7 +20,7 @@
 | **P1 — Concluído** | 9 | ~~Modo "Comparar Cenário A vs. B" com Delta Visual ao Vivo~~ *(Concluído)* | Design & UX | Médio | Muito Alto (Decisão) |
 | **P1 — Concluído** | 10 | ~~Política de Privacidade & Termos de Uso (Links Ultraminimalistas)~~ *(Concluído)* | Plataforma / Legal | Baixo | Alto (Confiança & SEO) |
 | **P2 — Concluído** | 11 | ~~Comparador Salarial: CLT vs. PJ~~ *(Concluído)* | Nova Calculadora | Alto | Muito Alto (SEO) |
-| **P2 — Expansão** | 12 | Comparador Renda Fixa (CDB vs. LCI/LCA vs. Tesouro Selic) | Nova Calculadora | Baixo | Alto (SEO) |
+| **P2 — Concluído** | 12 | ~~Comparador Renda Fixa (CDB vs. LCI/LCA vs. Tesouro Selic)~~ *(Concluído)* | Nova Calculadora | Baixo | Alto (SEO) |
 | **P2 — Expansão** | 13 | Amortização Extraordinária & SAC vs. Price | Evolução | Médio | Alto |
 | **P2 — Expansão** | 14 | Quitação de Dívidas (Avalanche vs. Bola de Neve) | Nova Calculadora | Médio | Alto |
 | **P2 — Expansão** | 15 | Alugar vs. Financiar Imóvel | Nova Calculadora | Médio | Alto (Viral) |
@@ -54,8 +54,9 @@
 
 ---
 
-### 12. Comparador de Renda Fixa: CDB vs. LCI/LCA vs. Tesouro Selic
-- **Categoria na Home:** `Investimentos`
+### 12. Comparador de Renda Fixa: CDB vs. LCI/LCA vs. Tesouro Selic *(Concluído)*
+- **Status Atual:** Implementado em [`renda-fixa/index.html`](../renda-fixa/index.html), [`src/services/rendaFixaCalculator.ts`](../src/services/rendaFixaCalculator.ts), [`src/charts/rendaFixaChartManager.ts`](../src/charts/rendaFixaChartManager.ts), [`src/rendaFixaMain.ts`](../src/rendaFixaMain.ts) e documentado em [`features/17-renda-fixa-cdb-lci-lca.md`](./features/17-renda-fixa-cdb-lci-lca.md).
+- **Categoria na Home:** `Investimentos` • **Rota:** `/renda-fixa/`
 - **Proposta:** Comparar aplicações tributadas (tabela regressiva de IR: 22,5% até 180 dias, 20% até 360, 17,5% até 720, 15% acima de 720 dias) contra títulos isentos (LCI, LCA, CRI, CRA).
 - **Inputs Principais:** Valor aplicado, prazo (dias/meses), taxa CDI/Selic anual, % do CDI do CDB e % do CDI da LCI/LCA.
 - **Outputs & Gráficos:** Rendimento líquido final de cada opção, imposto retido, diferença em reais e **taxa de equivalência / ponto de indiferença** (ex.: *"Para vencer este CDB de 110% do CDI, a LCI precisa pagar pelo menos 90,75% do CDI"*).

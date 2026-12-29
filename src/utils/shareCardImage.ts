@@ -419,7 +419,7 @@ export function renderShareCardCanvas(
   ctx.textAlign = 'left';
   ctx.fillStyle = '#d7f58b';
   ctx.font = `700 ${isStory ? 24 : 20}px ${FONT_SANS}`;
-  ctx.fillText('arthurrv.me/CaniveteFinanceiro', padX, footerTextY);
+  ctx.fillText('canivetefinanceiro.com.br', padX, footerTextY);
 
   const today = new Date().toLocaleDateString('pt-BR', {
     day: '2-digit',

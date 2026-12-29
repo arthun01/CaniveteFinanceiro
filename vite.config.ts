@@ -32,6 +32,7 @@ function htmlPartialsPlugin(): Plugin {
         else if (normalized.includes('regra-50-30-20')) activePage = 'regra-50-30-20';
         else if (normalized.includes('independencia-financeira')) activePage = 'independencia-financeira';
         else if (normalized.includes('clt-vs-pj')) activePage = 'clt-vs-pj';
+        else if (normalized.includes('renda-fixa')) activePage = 'renda-fixa';
         else if (normalized.includes('privacidade')) activePage = 'privacidade';
         else if (normalized.includes('termos')) activePage = 'termos';
 
@@ -83,6 +84,7 @@ export default defineConfig({
         regra503020: resolve(__dirname, 'regra-50-30-20/index.html'),
         independenciaFinanceira: resolve(__dirname, 'independencia-financeira/index.html'),
         cltVsPj: resolve(__dirname, 'clt-vs-pj/index.html'),
+        rendaFixa: resolve(__dirname, 'renda-fixa/index.html'),
         privacidade: resolve(__dirname, 'privacidade/index.html'),
         termos: resolve(__dirname, 'termos/index.html'),
       },

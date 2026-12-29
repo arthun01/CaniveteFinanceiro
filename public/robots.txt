@@ -1,8 +1,8 @@
 # Robots.txt para CaniveteFinanceiro
-# https://arthurrv.me/CaniveteFinanceiro/
+# https://canivetefinanceiro.com.br/
 
 User-agent: *
 Allow: /
 
 # Localização oficial do sitemap XML
-Sitemap: https://arthurrv.me/CaniveteFinanceiro/sitemap.xml
+Sitemap: https://canivetefinanceiro.com.br/sitemap.xml

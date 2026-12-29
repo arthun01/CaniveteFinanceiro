@@ -81,7 +81,7 @@ function ensurePrintChrome(subtitle: string): {
     footerEl.className = 'print-only print-footer';
     footerEl.setAttribute('aria-hidden', 'true');
     footerEl.innerHTML = `
-      <span>Relatório emitido via Canivete Financeiro (arthurrv.me/CaniveteFinanceiro)</span>
+      <span>Relatório emitido via Canivete Financeiro (canivetefinanceiro.com.br)</span>
       <span>Simulação Financeira • Uso Pessoal e Didático</span>
     `;
     mainEl.appendChild(footerEl);

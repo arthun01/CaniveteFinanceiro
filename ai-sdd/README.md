@@ -14,7 +14,7 @@
 | **[`.agents/skills/`](../.agents/skills/)** | Skills sob demanda: [`nova-calculadora`](../.agents/skills/nova-calculadora/SKILL.md), [`design-system-canivete`](../.agents/skills/design-system-canivete/SKILL.md), [`ai-sdd-workflow`](../.agents/skills/ai-sdd-workflow/SKILL.md) e [`review-canivete`](../.agents/skills/review-canivete/SKILL.md). |
 | **[`arquitetura.md`](./arquitetura.md)** | Visão de produto, arquitetura MPA estática, partials Vite e camada de plataforma. |
 | **[`backlog.md`](./backlog.md)** | Backlog único priorizado (P0–P3) de evoluções e novas calculadoras. |
-| **[`features/`](./features/)** | Especificações detalhadas das 16 funcionalidades implementadas. |
+| **[`features/`](./features/)** | Especificações detalhadas das 17 funcionalidades implementadas. |
 | **[`sources/`](./sources/)** | Fontes originais históricas de concepção (preservadas somente como referência). |
 
 ---
@@ -37,6 +37,7 @@
 - **[`features/14-independencia-financeira-fire.md`](./features/14-independencia-financeira-fire.md):** Calculadora de Independência Financeira & Regra dos 4% (FIRE) (`/independencia-financeira/`), com Número FIRE em valores reais, sliders 60fps, linha de meta no gráfico e sensibilidade SWR (3%–5%).
 - **[`features/15-base-diaria-fiis-ifix.md`](./features/15-base-diaria-fiis-ifix.md):** Base Diária de FIIs (IFIX) & Autocomplete via GitHub Actions (`/fundos-imobiliarios/`), com atualização automática em `public/data/fiis.json` e combobox acessível por teclado.
 - **[`features/16-clt-vs-pj.md`](./features/16-clt-vs-pj.md):** Comparador Salarial CLT vs. PJ (`/clt-vs-pj/`), com INSS/IRRF oficiais, 13º, 1/3 de férias, FGTS, benefícios, Simples Nacional (Anexo III com Fator R 28% e Anexo V), ponto de equivalência exato e tabela de propostas PJ.
+- **[`features/17-renda-fixa-cdb-lci-lca.md`](./features/17-renda-fixa-cdb-lci-lca.md):** Comparador de Renda Fixa CDB vs. LCI/LCA vs. Tesouro Selic (`/renda-fixa/`), com tabela regressiva oficial de IR (22,5%–15%), IOF (< 30 dias), custódia B3, taxa exata de equivalência do CDI e tabela clicável por faixa de prazo.
 
 ---
 

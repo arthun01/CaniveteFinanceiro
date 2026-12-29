@@ -123,5 +123,5 @@ O usuário pode clicar diretamente em qualquer linha da tabela para carregar aut
    - Explicação minuciosa de por que somar $X\%$ ao custo não resulta em $X\%$ de margem.
    - Exemplo clássico ilustrado passo a passo.
 6. **SEO & Indexação:**
-   - Canonical `https://arthurrv.me/CaniveteFinanceiro/margem-de-lucro/`
+   - Canonical `https://canivetefinanceiro.com.br/margem-de-lucro/`
    - Open Graph, Twitter Cards e Schema.org (`WebApplication` + `BreadcrumbList`).

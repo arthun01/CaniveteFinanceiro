@@ -2,7 +2,7 @@
 
 **Suíte estática de simuladores e calculadoras financeiras para planejamento patrimonial, investimentos, orçamento e crédito.**
 
-Acesse em produção: **[arthurrv.me/CaniveteFinanceiro](https://arthurrv.me/CaniveteFinanceiro/)**
+Acesse em produção: **[canivetefinanceiro.com.br](https://canivetefinanceiro.com.br/)**
 
 Construído com **TypeScript**, **Vite (MPA)**, **Chart.js** e **GSAP 3**, sem backend e sem coleta de dados — todos os cálculos rodam localmente no navegador com suporte completo a **Light & Dark Mode** e exportação profissional.
 
@@ -21,6 +21,7 @@ Construído com **TypeScript**, **Vite (MPA)**, **Chart.js** e **GSAP 3**, sem b
 | 07 | **[Financiamento (Tabela Price)](./financiamento/)** | Crédito & Negócios | Recriação da Calculadora do Cidadão (Banco Central) com resolução das 4 variáveis ($p, q_0, j, n$) e tabela de amortização completa. |
 | 08 | **[Margem de Lucro & Markup](./margem-de-lucro/)** | Crédito & Negócios | Cálculo bidirecional (margem sobre venda ou formação de preço), alerta visual para vendas inviáveis e tabela de sensibilidade (10% a 80%). |
 | 09 | **[CLT vs. PJ](./clt-vs-pj/)** | Crédito & Negócios | Comparador salarial anualizado com INSS, IRRF, 13º, 1/3 de férias, FGTS, benefícios, Simples Nacional (Anexo III Fator R e Anexo V) e ponto de equivalência PJ. |
+| 10 | **[CDB vs. LCI/LCA (Renda Fixa)](./renda-fixa/)** | Investimentos | Comparador líquido entre CDB, LCI/LCA (isenta) e Tesouro Selic com IR regressivo (22,5%–15%), IOF (< 30d), custódia B3 e taxa exata de equivalência do CDI. |
 
 ---
 
@@ -107,7 +108,7 @@ As regras globais, playbooks para agentes e especificações de produto são man
 
 - [`AGENTS.md`](./AGENTS.md) — Regras globais sempre ativas (princípios, padrões TypeScript, motores puros e critério de pronto).
 - [`.agents/skills/`](./.agents/skills/) — Skills sob demanda (`nova-calculadora`, `design-system-canivete`, `ai-sdd-workflow`, `review-canivete`).
-- [`ai-sdd/README.md`](./ai-sdd/README.md) — Índice completo das 16 especificações implementadas.
+- [`ai-sdd/README.md`](./ai-sdd/README.md) — Índice completo das 17 especificações implementadas.
 - [`ai-sdd/arquitetura.md`](./ai-sdd/arquitetura.md) — Visão de produto, arquitetura MPA e camada de plataforma.
 - [`ai-sdd/backlog.md`](./ai-sdd/backlog.md) — Backlog único priorizado (P0 a P3) de próximas evoluções.
 
@@ -130,6 +131,7 @@ As regras globais, playbooks para agentes e especificações de produto são man
 ├── financiamento/                  # Simulador de Financiamento (Tabela Price)
 ├── margem-de-lucro/                # Calculadora de Margem de Lucro & Markup
 ├── clt-vs-pj/                      # Comparador Salarial CLT vs. PJ
+├── renda-fixa/                     # Comparador CDB vs. LCI/LCA vs. Tesouro Selic
 ├── privacidade/                    # Política de Privacidade
 ├── termos/                         # Termos de Uso
 ├── src/

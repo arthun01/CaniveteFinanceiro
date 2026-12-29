@@ -6570,3 +6570,49 @@ dialog.donate-dialog::backdrop {
     color: #ad493a !important;
   }
 }
+
+
+/* ==========================================================================
+   COMPARADOR DE RENDA FIXA (CDB vs. LCI/LCA vs. TESOURO SELIC)
+   ========================================================================== */
+.rf-term-row {
+  display: grid;
+  grid-template-columns: minmax(76px, 0.9fr) auto;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.rf-term-row .seg {
+  height: 100%;
+  align-items: center;
+}
+
+.rf-term-row .seg button {
+  padding: 6px 10px;
+}
+
+.rf-notice {
+  padding: 11px 15px;
+  margin-bottom: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--green-soft);
+  border: 1px solid var(--lime-dark);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+@media (max-width: 480px) {
+  .rf-term-row {
+    grid-template-columns: 1fr;
+  }
+
+  .rf-term-row .seg {
+    width: 100%;
+    display: flex;
+  }
+
+  .rf-term-row .seg button {
+    flex: 1;
+  }
+}

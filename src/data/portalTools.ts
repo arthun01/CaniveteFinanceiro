@@ -1,5 +1,6 @@
-import { formatCurrency } from '../utils/formatters';
+import { formatCurrency, formatPercent } from '../utils/formatters';
 import { calculateCltVsPj } from '../services/cltPjCalculator';
+import { calculateEquivalenceRates } from '../services/rendaFixaCalculator';
 
 export type PortalCategoryId =
   | 'todas'
@@ -54,7 +55,8 @@ export interface PortalTool {
     | 'profit-margin'
     | 'budget-503020'
     | 'fire-milestone'
-    | 'clt-pj-compare';
+    | 'clt-pj-compare'
+    | 'renda-fixa-compare';
 }
 
 export const PORTAL_CATEGORIES: readonly PortalCategoryDef[] = [
@@ -589,6 +591,58 @@ export const PORTAL_TOOLS: readonly PortalTool[] = [
       },
     },
   },
+  {
+    id: 'renda-fixa',
+    href: './renda-fixa/',
+    title: 'Comparador de Renda Fixa: CDB vs. LCI/LCA',
+    shortTitle: 'CDB vs. LCI/LCA',
+    category: 'investimentos',
+    categoryLabel: 'Investimentos',
+    tagline: 'Compare CDB, LCI/LCA isenta e Tesouro Selic com IR regressivo e taxa de equivalência',
+    description:
+      'Descubra qual título de renda fixa deixa mais dinheiro líquido no bolso considerando tabela regressiva de IR (22,5% a 15%), IOF, taxa B3 e ponto de indiferença do CDI.',
+    highlights: [
+      'Tabela regressiva oficial de IR (22,5% a 15%), IOF (< 30 dias) e custódia B3',
+      'Taxa exata de equivalência (% do CDI) entre CDB tributado e LCI/LCA isenta',
+      'Gráficos de composição + evolução líquida e tabela clicável por faixa de IR',
+    ],
+    keywords: [
+      'renda fixa',
+      'cdb',
+      'lci',
+      'lca',
+      'cri',
+      'cra',
+      'tesouro selic',
+      'cdi',
+      'selic',
+      'isento',
+      'imposto de renda',
+      'tabela regressiva',
+      'equivalencia',
+      'fgc',
+    ],
+    previewType: 'renda-fixa-compare',
+    liveDemo: {
+      controlLabel: 'Taxa do CDB ofertado (1 ano · IR 17,5% · CDI 12%)',
+      min: 95,
+      max: 130,
+      step: 1,
+      defaultValue: 110,
+      minLabel: '95% CDI',
+      maxLabel: '130% CDI',
+      formatControl: (v) => `${v}% do CDI`,
+      compute: (cdbPct) => {
+        const { equivalentLciPctOfCdi } = calculateEquivalenceRates(365, 12, cdbPct, 90);
+        return {
+          metricLabel: 'LCI / LCA mínima para empatar',
+          metricValue: `${formatPercent(equivalentLciPctOfCdi, 2)} CDI`,
+          metricSub: `Em 1 ano (IR 17,5%), qualquer LCI/LCA acima de ${formatPercent(equivalentLciPctOfCdi, 2)} vence este CDB`,
+          queryString: `?valor=20000&prazo=12&unid=months&cdi=12&cdb=${cdbPct}&lci=90&spread=0.1`,
+        };
+      },
+    },
+  },
 ] as const;
 
 /**
@@ -785,6 +839,33 @@ export function renderToolPreview(previewType: PortalTool['previewType']): strin
               <span>PJ 1,5×</span>
               <div class="specimen-bar-track"><div class="specimen-bar-fill is-strong" style="width: 96%"></div></div>
               <strong>+18%</strong>
+            </div>
+          </div>
+        </div>
+      `;
+
+    case 'renda-fixa-compare':
+      return `
+        <div class="stage-specimen specimen-tiers" aria-hidden="true">
+          <div class="specimen-header">
+            <span class="specimen-label">Equivalência Líquida · 1 Ano</span>
+            <span class="specimen-metric">IR 17,5% vs. Isento</span>
+          </div>
+          <div class="specimen-tier-list">
+            <div class="specimen-tier-row">
+              <span>Selic</span>
+              <div class="specimen-bar-track"><div class="specimen-bar-fill" style="width: 72%"></div></div>
+              <strong>100%</strong>
+            </div>
+            <div class="specimen-tier-row">
+              <span>CDB</span>
+              <div class="specimen-bar-track"><div class="specimen-bar-fill is-accent" style="width: 84%"></div></div>
+              <strong>110%</strong>
+            </div>
+            <div class="specimen-tier-row">
+              <span>LCI/LCA</span>
+              <div class="specimen-bar-track"><div class="specimen-bar-fill is-strong" style="width: 94%"></div></div>
+              <strong>92% ★</strong>
             </div>
           </div>
         </div>

@@ -42,7 +42,7 @@ Ative a skill `ai-sdd-workflow` e crie `ai-sdd/features/<NN>-<slug>.md` definind
 ## Passo 3 — Página HTML (`<slug>/index.html`)
 
 Use `independencia-financeira/index.html` como base semântica:
-1. `<head>`: `<title>`, `meta description`, `<link rel="canonical" href="https://arthurrv.me/CaniveteFinanceiro/<slug>/">`, Open Graph, Twitter Card, Schema.org (`JSON-LD` `WebApplication`), Google Fonts (`DM Sans` + `Manrope`) e folhas `../src/styles/{tokens,glass,base,components,responsive}.css`.
+1. `<head>`: `<title>`, `meta description`, `<link rel="canonical" href="https://canivetefinanceiro.com.br/<slug>/">`, Open Graph, Twitter Card, Schema.org (`JSON-LD` `WebApplication`), Google Fonts (`DM Sans` + `Manrope`) e folhas `../src/styles/{tokens,glass,base,components,responsive}.css`.
 2. Injeção de partials: `<include-navbar />` no topo e `<include-footer />` no fim (não duplicar HTML de navbar, drawer mobile, rodapé ou modal Pix).
 3. Conteúdo principal (`<main>`):
    - Hero com título, subtítulo e tags contextuais.
@@ -90,7 +90,7 @@ Nenhum desses pode ser esquecido ao publicar uma nova calculadora:
    - Inserir card estático SEO dentro de `#bento-grid`:
      `<a href="./<slug>/" class="bento-card bento-span-4" data-tool-id="<slug>" data-category="<categoria>">`.
 5. **[`public/sitemap.xml`](../../../public/sitemap.xml):**
-   - Adicionar entrada `<url>` com `https://arthurrv.me/CaniveteFinanceiro/<slug>/`.
+   - Adicionar entrada `<url>` com `https://canivetefinanceiro.com.br/<slug>/`.
 
 ## Passo 7 — Validação, Review e Fechamento
 
