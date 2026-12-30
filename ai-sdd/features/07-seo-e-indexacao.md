@@ -2,7 +2,8 @@
 
 > **Origem:** Baseado em [`sources/ideia-indexacao-google-search.md`](../sources/ideia-indexacao-google-search.md).  
 > **Domínio Canônico:** `https://canivetefinanceiro.com.br/`  
-> **Arquivos:** `public/robots.txt`, `public/sitemap.xml`, `public/site.webmanifest`, `public/og-image.png`, `public/og-image.svg`, `public/google993760524e52a627.html`, e as 6 páginas HTML do projeto.
+> **Evolução Recente:** Ver [`18-otimizacao-seo-dominio-proprio.md`](./18-otimizacao-seo-dominio-proprio.md) (migração de domínio próprio, calibração de metadados, FAQ estruturado + visível e interlinking em build-time).  
+> **Arquivos:** `public/CNAME`, `public/robots.txt`, `public/sitemap.xml`, `public/site.webmanifest`, `public/og-image.png`, `public/og-image.svg`, `src/data/seoContent.ts`, `vite.config.ts` e as 13 páginas HTML do projeto.
 
 ---
 
@@ -23,6 +24,13 @@ Todas as páginas possuem URLs canônicas absolutas com protocolo HTTPS e barra 
 | **Calculadora de Imposto de Renda (IRRF)** | `https://canivetefinanceiro.com.br/imposto-de-renda/` |
 | **Simulador de Fundos Imobiliários (FIIs)** | `https://canivetefinanceiro.com.br/fundos-imobiliarios/` |
 | **Simulador de Financiamento (Tabela Price)** | `https://canivetefinanceiro.com.br/financiamento/` |
+| **Calculadora de Margem de Lucro e Markup** | `https://canivetefinanceiro.com.br/margem-de-lucro/` |
+| **Calculadora da Regra 50/30/20** | `https://canivetefinanceiro.com.br/regra-50-30-20/` |
+| **Calculadora de Independência Financeira (FIRE)** | `https://canivetefinanceiro.com.br/independencia-financeira/` |
+| **Comparador Salarial CLT vs. PJ** | `https://canivetefinanceiro.com.br/clt-vs-pj/` |
+| **Comparador de Renda Fixa (CDB vs. LCI/LCA)** | `https://canivetefinanceiro.com.br/renda-fixa/` |
+| **Política de Privacidade** | `https://canivetefinanceiro.com.br/privacidade/` |
+| **Termos de Uso** | `https://canivetefinanceiro.com.br/termos/` |
 
 ---
 
@@ -35,7 +43,7 @@ Todas as páginas possuem URLs canônicas absolutas com protocolo HTTPS e barra 
 
 ### 3.2 `sitemap.xml` (`public/sitemap.xml` -> `dist/sitemap.xml`)
 - Formato padrão XML com namespace `http://www.sitemaps.org/schemas/sitemap/0.9`.
-- Contempla as 6 páginas públicas sem duplicações, com `changefreq` e prioridades ponderadas (1.0 no portal, 0.9 nas calculadoras).
+- Contempla todas as 13 páginas públicas sem duplicações, com `changefreq` e prioridades ponderadas (`1.0` no portal, `0.9` nas calculadoras, `0.3` nas páginas institucionais).
 
 ### 3.3 `site.webmanifest` (`public/site.webmanifest` -> `dist/site.webmanifest`)
 - Configuração PWA com tema `#183f35`, ícones vetoriais SVG e PNG/ICO de alta resolução, modo standalone e idioma `pt-BR`.
@@ -77,14 +85,11 @@ Implementados no `<head>` de cada arquivo:
 
 ### 6.1 Google Search Console
 1. Acesse: **[Google Search Console](https://search.google.com/search-console)**.
-2. Em **Selecionar tipo de propriedade**, escolha **Prefixo do URL** e insira:  
-   `https://canivetefinanceiro.com.br/`
+2. Em **Selecionar tipo de propriedade**, escolha **Domínio** e insira `canivetefinanceiro.com.br`.
 3. **Verificação de Propriedade:**
-   - O arquivo de verificação baixado (`google993760524e52a627.html`) já foi incluído na pasta `public/` e será publicado na raiz do site.
-   - A meta tag `<meta name="google-site-verification" content="google993760524e52a627" />` também foi adicionada ao `<head>` do `index.html`.
-4. Após publicar (`npm run deploy`), clique em **Verificar**.
-5. No menu lateral, acesse **Sitemaps**, digite `sitemap.xml` no campo de envio e clique em **Enviar**.
-6. Em **Inspeção de URL**, teste a URL inicial e clique em **Solicitar Indexação**.
+   - Configurada via registro **DNS TXT** na raiz do domínio (dispensando arquivo HTML ou meta tag de verificação).
+4. Após publicar (`npm run deploy`), acesse **Sitemaps** no menu lateral, digite `sitemap.xml` e clique em **Enviar**.
+5. Em **Inspeção de URL**, teste a URL inicial e as principais calculadoras para acompanhar a indexação.
 
 ### 6.2 Bing Webmaster Tools
 1. Acesse: **[Bing Webmaster Tools](https://www.bing.com/webmasters)**.

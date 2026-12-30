@@ -17,10 +17,10 @@ Use [`independencia-financeira/`](../../../independencia-financeira/index.html),
 - [ ] 1. Spec criada em `ai-sdd/features/<NN>-<slug>.md`
 - [ ] 2. Tipos em `src/types/<feature>.ts`
 - [ ] 3. Motor matemático puro em `src/services/<feature>Calculator.ts`
-- [ ] 4. Página HTML em `<slug>/index.html` (com `<include-navbar />`, `<include-footer />` e SEO)
+- [ ] 4. Página HTML em `<slug>/index.html` (com `<include-navbar />`, `<include-seo-blocks />`, `<include-footer />` e SEO)
 - [ ] 5. Gráficos (`src/charts/<feature>ChartManager.ts`) e animações (`src/animations/<feature>AnimManager.ts`), se aplicável
 - [ ] 6. Controlador em `src/<feature>Main.ts` integrado à camada de plataforma
-- [ ] 7. 5 registros obrigatórios (`vite.config.ts`, `navbar.html`, `portalTools.ts`, `index.html`, `sitemap.xml`)
+- [ ] 7. Registros obrigatórios (`vite.config.ts`, `navbar.html`, `portalTools.ts`, `seoContent.ts`, `index.html`, `sitemap.xml`)
 - [ ] 8. Build verde (`npm run build`) + verificação Light/Dark e mobile
 - [ ] 9. Índices sincronizados (`ai-sdd/README.md`, `ai-sdd/backlog.md`, `README.md`)
 ```
@@ -42,8 +42,8 @@ Ative a skill `ai-sdd-workflow` e crie `ai-sdd/features/<NN>-<slug>.md` definind
 ## Passo 3 — Página HTML (`<slug>/index.html`)
 
 Use `independencia-financeira/index.html` como base semântica:
-1. `<head>`: `<title>`, `meta description`, `<link rel="canonical" href="https://canivetefinanceiro.com.br/<slug>/">`, Open Graph, Twitter Card, Schema.org (`JSON-LD` `WebApplication`), Google Fonts (`DM Sans` + `Manrope`) e folhas `../src/styles/{tokens,glass,base,components,responsive}.css`.
-2. Injeção de partials: `<include-navbar />` no topo e `<include-footer />` no fim (não duplicar HTML de navbar, drawer mobile, rodapé ou modal Pix).
+1. `<head>`: `<title>` (≤ 65 caracteres), `meta description` (130–160 caracteres), `<link rel="canonical" href="https://canivetefinanceiro.com.br/<slug>/">`, Open Graph, Twitter Card, Schema.org (`JSON-LD` `WebApplication` + `BreadcrumbList`), Google Fonts (`DM Sans` + `Manrope`) e folhas `../src/styles/{tokens,glass,base,components,responsive}.css`.
+2. Injeção de partials: `<include-navbar />` no topo, `<include-seo-blocks />` antes de `</main>` (injeta FAQ visível + JSON-LD `FAQPage` sincronizado + calculadoras relacionadas) e `<include-footer />` no fim (não duplicar HTML de navbar, drawer mobile, FAQ/interlinking, rodapé ou modal Pix).
 3. Conteúdo principal (`<main>`):
    - Hero com título, subtítulo e tags contextuais.
    - Grid principal: `.calculator-form-card` (com `.form-actions` contendo `#btn-share-link`, `#btn-share-card` e `#btn-export-pdf`) + coluna de resultados com cards KPI (`.stat`), gráficos `<canvas>` e tabela dentro de `.table-wrapper`.
@@ -91,6 +91,8 @@ Nenhum desses pode ser esquecido ao publicar uma nova calculadora:
      `<a href="./<slug>/" class="bento-card bento-span-4" data-tool-id="<slug>" data-category="<categoria>">`.
 5. **[`public/sitemap.xml`](../../../public/sitemap.xml):**
    - Adicionar entrada `<url>` com `https://canivetefinanceiro.com.br/<slug>/`.
+6. **[`src/data/seoContent.ts`](../../../src/data/seoContent.ts):**
+   - Adicionar resumo da ferramenta em `CALCULATOR_SUMMARIES` e entrada em `CALCULATOR_SEO_BLOCKS` (3 slugs relacionados + 3 perguntas frequentes) para alimentar `<include-seo-blocks />` e o Schema.org `FAQPage`.
 
 ## Passo 7 — Validação, Review e Fechamento
 

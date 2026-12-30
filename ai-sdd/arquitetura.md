@@ -43,10 +43,11 @@ Cada ferramenta possui uma rota estática própria na raiz (`/<slug>/index.html`
   src/types/*.ts               Ctrl+K, A vs B, Sliders)       base,components,responsive}.css
 ```
 
-### Injeção de Partials HTML
-O plugin customizado `htmlPartialsPlugin()` em [`vite.config.ts`](../vite.config.ts) substitui `<include-navbar />` e `<include-footer />` em tempo de build/dev a partir de [`src/partials/navbar.html`](../src/partials/navbar.html) e [`src/partials/footer.html`](../src/partials/footer.html), resolvendo automaticamente:
+### Injeção de Partials HTML & Blocos SEO
+O plugin customizado `htmlPartialsPlugin()` em [`vite.config.ts`](../vite.config.ts) substitui `<include-navbar />`, `<include-footer />` e `<include-seo-blocks />` em tempo de build/dev a partir de [`src/partials/navbar.html`](../src/partials/navbar.html), [`src/partials/footer.html`](../src/partials/footer.html) e [`src/data/seoContent.ts`](../src/data/seoContent.ts), resolvendo automaticamente:
 - `{{root}}` (`.` na raiz ou `..` nas subpastas);
-- `{{active-<slug>}}` para destacar a página atual no menu mobile e habilitar o breadcrumb.
+- `{{active-<slug>}}` para destacar a página atual no menu mobile e habilitar o breadcrumb;
+- Seção de Perguntas Frequentes (`<details>`), Schema.org `FAQPage` sincronizado no `<head>` e cards estáticos de calculadoras relacionadas (interlinking) nas páginas de simuladores.
 
 ### Automação de Dados Estáticos (Zero Backend)
 Para dados de mercado públicos que mudam diariamente (como a base de FIIs da B3 em `/fundos-imobiliarios/`), o projeto usa pipelines agendados no GitHub Actions (ex.: [`.github/workflows/update-fiis-data.yml`](../.github/workflows/update-fiis-data.yml) + [`scripts/update-fiis-data.mjs`](../scripts/update-fiis-data.mjs)) que atualizam arquivos JSON estáticos em `public/data/`, preservando custo zero, ausência de backend e zero problemas de CORS.
@@ -63,7 +64,7 @@ Para dados de mercado públicos que mudam diariamente (como a base de FIIs da B3
 | `src/services/` | Motores matemáticos 100% puros (zero acesso a DOM) e serviços de leitura de dados estáticos. |
 | `src/charts/` | Gerenciadores de ciclo de vida do Chart.js (modo `instant` 60fps, `theme-changed` e `renderChartsForPrint`). |
 | `src/animations/` | Animações GSAP (odômetros numéricos e transições suaves). |
-| `src/data/` | Catálogo tipado do portal (`portalTools.ts`) usado pela Home e pela Command Palette. |
+| `src/data/` | Catálogo tipado do portal (`portalTools.ts`) e fonte única de FAQ/interlinking SEO (`seoContent.ts`). |
 | `src/partials/` | Partials HTML globais (`navbar.html`, `footer.html` + modal Pix). |
 | `src/styles/` | Folhas CSS modulares (`tokens.css`, `glass.css`, `base.css`, `components.css`, `responsive.css`). |
 | `src/utils/` | Camada de plataforma reutilizável em todas as páginas (ver seção 4). |

@@ -19,6 +19,7 @@
 | **P1 — Concluído** | 8 | ~~Card Resumo em PNG para WhatsApp / Stories (Canvas Local)~~ *(Concluído)* | Design & UX | Médio | Muito Alto (Viral) |
 | **P1 — Concluído** | 9 | ~~Modo "Comparar Cenário A vs. B" com Delta Visual ao Vivo~~ *(Concluído)* | Design & UX | Médio | Muito Alto (Decisão) |
 | **P1 — Concluído** | 10 | ~~Política de Privacidade & Termos de Uso (Links Ultraminimalistas)~~ *(Concluído)* | Plataforma / Legal | Baixo | Alto (Confiança & SEO) |
+| **P1 — Concluído** | 10-B | ~~Domínio Próprio (`canivetefinanceiro.com.br`), SEO On-Page, FAQ Estruturado & Interlinking~~ *(Concluído)* | Plataforma / SEO | Baixo/Médio | Muito Alto (Orgânico) |
 | **P2 — Concluído** | 11 | ~~Comparador Salarial: CLT vs. PJ~~ *(Concluído)* | Nova Calculadora | Alto | Muito Alto (SEO) |
 | **P2 — Concluído** | 12 | ~~Comparador Renda Fixa (CDB vs. LCI/LCA vs. Tesouro Selic)~~ *(Concluído)* | Nova Calculadora | Baixo | Alto (SEO) |
 | **P2 — Expansão** | 13 | Amortização Extraordinária & SAC vs. Price | Evolução | Médio | Alto |
@@ -39,6 +40,7 @@
 2. **Link Compartilhável via Query Params:** padronizado via [`src/utils/shareUrl.ts`](../src/utils/shareUrl.ts) — spec [`features/12-link-compartilhavel.md`](./features/12-link-compartilhavel.md).
 3. **Onda P1 de UX/UI + Polimento Visual Global (#3 a #9):** Palco animado + spotlight, transição circular de tema + dot-grid, logo viva, sliders 60fps (`tactileSlider.ts`), Command Palette `Ctrl+K` (`commandPalette.ts`), Card PNG 1:1 e 9:16 (`shareCardImage.ts`), Comparador A vs. B (`scenarioCompare.ts`) e polimento global (`uiPolish.ts`) — spec [`features/13-evolucao-ux-ui-onda-p1.md`](./features/13-evolucao-ux-ui-onda-p1.md).
 4. **Política de Privacidade & Termos de Uso (#10):** implementados em [`privacidade/index.html`](../privacidade/index.html), [`termos/index.html`](../termos/index.html), [`src/legalMain.ts`](../src/legalMain.ts) e micro-links discretos em [`src/partials/footer.html`](../src/partials/footer.html).
+5. **Domínio Próprio, SEO On-Page, FAQ Estruturado & Interlinking (#10-B):** migração para `canivetefinanceiro.com.br` (`public/CNAME`, `sitemap.xml`, `robots.txt`, `og-image`), calibração de `<title>` (≤ 65 chars) e `meta description` (≤ 160 chars) nas 13 páginas, Twitter Cards institucionais e injeção em build-time de FAQ visível + `FAQPage` JSON-LD + calculadoras relacionadas via [`src/data/seoContent.ts`](../src/data/seoContent.ts) e [`vite.config.ts`](../vite.config.ts) — spec [`features/18-otimizacao-seo-dominio-proprio.md`](./features/18-otimizacao-seo-dominio-proprio.md).
 
 ---
 
