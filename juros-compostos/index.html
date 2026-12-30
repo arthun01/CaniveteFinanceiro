@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Calculadora de Juros Compostos Online com Aportes | CaniveteFinanceiro</title>
+    <title>Calculadora de Juros Compostos Online | CaniveteFinanceiro</title>
     <meta
       name="description"
       content="Simule o crescimento do seu patrimônio com juros compostos e aportes mensais. Visualize gráficos interativos de evolução e tabela detalhada mês a mês."
@@ -89,14 +89,47 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="../assets/jurosCompostos-D6EgyQ6N.js"></script>
-    <link rel="modulepreload" crossorigin href="../assets/navbar-1cIXgdFg.js">
+      <!-- Schema.org FAQPage (sincronizado com o FAQ visível da página) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qual a diferença entre juros simples e juros compostos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nos juros simples, a taxa incide apenas sobre o capital inicial. Nos juros compostos, os rendimentos de cada período são incorporados ao saldo e passam a gerar novos rendimentos nos meses seguintes, criando um crescimento exponencial no longo prazo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como converter taxa de juros anual para mensal corretamente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A conversão exata em regime composto usa a fórmula da taxa equivalente: i_mensal = (1 + i_anual)^(1/12) - 1. Dividir a taxa anual por 12 superestima o ganho efetivo, por isso a calculadora utiliza a equivalência composta oficial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Os aportes mensais entram no cálculo de juros desde qual mês?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No modelo padrão de aportes postecipados, o capital inicial rende desde o primeiro mês e cada aporte mensal passa a render juros compostos nos períodos subsequentes, refletindo como funcionam aplicações recorrentes mensais."
+      }
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="../assets/jurosCompostos-B7tSvCdp.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/navbar-CtjTclqj.js">
     <link rel="modulepreload" crossorigin href="../assets/masks-BnVfJQKa.js">
     <link rel="modulepreload" crossorigin href="../assets/chart-BNsyL_cK.js">
     <link rel="modulepreload" crossorigin href="../assets/index-DdEiTQuA.js">
-    <link rel="modulepreload" crossorigin href="../assets/scenarioCompare-D9jLinG4.js">
+    <link rel="modulepreload" crossorigin href="../assets/scenarioCompare-BOj1uCbz.js">
     <link rel="modulepreload" crossorigin href="../assets/tactileSlider-B-G0Hk1_.js">
-    <link rel="stylesheet" crossorigin href="../assets/navbar-DCzFzpLP.css">
+    <link rel="stylesheet" crossorigin href="../assets/navbar-BLzHxz5G.css">
   </head>
   <body>
     <!-- BARRA DE NAVEGAÇÃO -->
@@ -609,6 +642,95 @@
           <p class="education-text" style="margin-top: 1.25rem;">
             Com <strong>aportes regulares</strong>, cada depósito adicional amplia a base de cálculo dos rendimentos futuros, tornando o crescimento patrimonial cada vez mais acelerado no longo prazo.
           </p>
+        </div>
+      </section>
+
+            <!-- PERGUNTAS FREQUENTES (FAQ — SINCRONIZADO COM SCHEMA.ORG FAQPage) -->
+      <section class="faq-section" aria-label="Perguntas frequentes">
+        <div class="faq-header">
+          <h2 class="faq-title">Perguntas Frequentes</h2>
+          <p class="faq-subtitle">Dúvidas comuns sobre metodologia, regras e uso deste simulador.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Qual a diferença entre juros simples e juros compostos?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Nos juros simples, a taxa incide apenas sobre o capital inicial. Nos juros compostos, os rendimentos de cada período são incorporados ao saldo e passam a gerar novos rendimentos nos meses seguintes, criando um crescimento exponencial no longo prazo.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Como converter taxa de juros anual para mensal corretamente?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p>A conversão exata em regime composto usa a fórmula da taxa equivalente: i_mensal = (1 + i_anual)^(1/12) - 1. Dividir a taxa anual por 12 superestima o ganho efetivo, por isso a calculadora utiliza a equivalência composta oficial.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Os aportes mensais entram no cálculo de juros desde qual mês?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p>No modelo padrão de aportes postecipados, o capital inicial rende desde o primeiro mês e cada aporte mensal passa a render juros compostos nos períodos subsequentes, refletindo como funcionam aplicações recorrentes mensais.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- CALCULADORAS RELACIONADAS (INTERLINKING ESTÁTICO) -->
+      <section class="related-tools-section" aria-label="Calculadoras relacionadas">
+        <div class="related-tools-header">
+          <h2 class="related-tools-title">Continue seu planejamento</h2>
+          <a href="../" class="related-tools-all">Ver todas as 10 ferramentas →</a>
+        </div>
+        <div class="related-tools-grid">
+          <a href="../renda-fixa/" class="related-tool-card">
+            <span class="related-tool-category">Investimentos</span>
+            <h3 class="related-tool-title">CDB vs. LCI/LCA e Tesouro Selic</h3>
+            <p class="related-tool-desc">Compare renda fixa com IR regressivo e descubra a taxa exata de equivalência.</p>
+            <span class="related-tool-cta">
+              Abrir simulador
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
+          <a href="../independencia-financeira/" class="related-tool-card">
+            <span class="related-tool-category">Investimentos</span>
+            <h3 class="related-tool-title">Independência Financeira (FIRE)</h3>
+            <p class="related-tool-desc">Calcule seu Número FIRE e em quantos anos pode viver de renda pela Regra dos 4%.</p>
+            <span class="related-tool-cta">
+              Abrir simulador
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
+          <a href="../fundos-imobiliarios/" class="related-tool-card">
+            <span class="related-tool-category">Investimentos</span>
+            <h3 class="related-tool-title">Fundos Imobiliários (FIIs)</h3>
+            <p class="related-tool-desc">Projete dividendos isentos reinvestidos e descubra seu Número Mágico.</p>
+            <span class="related-tool-cta">
+              Abrir simulador
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
         </div>
       </section>
     </main>
